@@ -24,6 +24,13 @@ blog:
     text: "Give your coding agent a clear structure, so it tests your Spring Boot application the way your team does."
     button: "Get the Blueprint"
 
+# Exit intent popup on the course page. Bullets, toolbox and form come from this file too.
+popup:
+  eyebrow: "Before you go"
+  headline: "Don't Leave"
+  highlight: "Empty-Handed"
+  formTitle: "Get a Blueprint of My Agentic Skill Setup"
+
 worksWithLabel: "Made for"
 tools:
   - name: "Claude Code"
