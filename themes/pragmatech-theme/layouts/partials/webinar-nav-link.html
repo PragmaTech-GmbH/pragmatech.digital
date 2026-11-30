@@ -1,0 +1,16 @@
+{{/* Temporary navbar entry for an upcoming webinar, configured in params.webinarNav.
+     Call with: (dict "site" .Site "classes" "...") */}}
+{{ $classes := .classes }}
+{{ with .site.Params.webinarNav }}
+{{ if now.Before (time.AsTime .hideAfter) }}
+<a href="{{ .path | relURL }}" data-webinar-nav data-hide-after="{{ .hideAfter }}"
+   class="{{ $classes }} items-center gap-2 rounded-full border border-red-400/60 bg-red-500/10 font-bold text-white whitespace-nowrap shadow-lg shadow-red-500/20 hover:bg-red-500/25 transition-colors">
+    <span class="relative flex w-2.5 h-2.5" aria-hidden="true">
+        <span class="absolute inline-flex w-full h-full rounded-full bg-red-400 opacity-75 animate-ping motion-reduce:animate-none"></span>
+        <span class="relative inline-flex w-2.5 h-2.5 rounded-full bg-red-500"></span>
+    </span>
+    {{ .label }}
+    <span class="rounded-full bg-yellow-400 px-2 py-0.5 text-[10px] font-bold uppercase text-yellow-900 animate-pulse motion-reduce:animate-none">{{ .badge }}</span>
+</a>
+{{ end }}
+{{ end }}
