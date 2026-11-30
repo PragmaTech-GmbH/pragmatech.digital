@@ -10,7 +10,8 @@
 <main class="{{ block "mainClass" . }}{{ end }}">
     {{ block "main" . }}{{ end }}
 </main>
-{{ if .Params.standalone }}{{ partial "footer-minimal.html" . }}{{ else }}{{ partial "footer.html" . }}{{ end }}
+{{/* hideFooter: the standalone page renders the legal links itself. */}}
+{{ if not .Params.standalone }}{{ partial "footer.html" . }}{{ else if not .Params.hideFooter }}{{ partial "footer-minimal.html" . }}{{ end }}
 {{ partial "analytics.html" . }}
 </body>
 </html>

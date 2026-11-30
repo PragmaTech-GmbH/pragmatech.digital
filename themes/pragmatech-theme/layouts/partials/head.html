@@ -108,7 +108,7 @@
     <script src="{{ $exitPopupJs.RelPermalink }}" defer></script>
     {{ end }}
 
-    {{ if in (slice "lp-lead-magnet" "lp-webinar") .Layout }}
+    {{ if in (slice "lp-lead-magnet" "lp-webinar" "lp-webinar-live") .Layout }}
     {{ $leadJs := resources.Get "js/lead-signup.js" }}
     {{ if hugo.IsProduction }}
     {{ $leadJs = $leadJs | minify | fingerprint }}
