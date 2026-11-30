@@ -43,6 +43,7 @@ params:
     tagId: "1678391" # numeric id of the tag "course-agentic-testing-interest"
     devoxxTagId: "1678426" # numeric id of the tag "lp-devoxx-belgium-2026", triggers the email automation
     webinarTagId: "1678476" # numeric id of the tag "webinar-signup-2026-12-01", triggers the webinar email automation
+    webinarDec17TagId: "1678496" # numeric id of the tag for the live webinar on 2026-12-17, triggers the webinar email automation
     companyField: "COMPANY" # Mailchimp merge tag of the custom "Company" audience field
 
 relativeURLs: true
