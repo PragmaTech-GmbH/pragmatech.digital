@@ -100,6 +100,12 @@
     {{ $demoJs = $demoJs | minify | fingerprint }}
     {{ end }}
     <script src="{{ $demoJs.RelPermalink }}" defer></script>
+    {{ $exitPopupJs := resources.Get "js/exit-popup.js" }}
+    {{ if hugo.IsProduction }}
+    {{ $exitPopupJs = $exitPopupJs | minify }}
+    {{ end }}
+    {{ $exitPopupJs = $exitPopupJs | fingerprint }}
+    <script src="{{ $exitPopupJs.RelPermalink }}" defer></script>
     {{ end }}
 
     {{ if in (slice "lp-lead-magnet" "lp-webinar") .Layout }}
@@ -118,7 +124,8 @@
     {{ end }}
 
     {{/* Blog posts show the bundle signup below the article, see partials/blog/signup.html */}}
-    {{ if or (in (slice "lp-bundle" "lp-blueprint") .Layout) (and (eq .Section "blog") .IsPage) }}
+    {{/* The course page has the blueprint signup in its exit intent popup. */}}
+    {{ if or (in (slice "lp-bundle" "lp-blueprint" "course-landing") .Layout) (and (eq .Section "blog") .IsPage) }}
     {{ $bundleJs := resources.Get "js/lead-bundle.js" }}
     {{ if hugo.IsProduction }}
     {{ $bundleJs = $bundleJs | minify }}
