@@ -34,6 +34,11 @@ params:
     path: "lp/agentic-readiness-bundle/"
     navLabel: "Agentic Development Readiness Bundle"
     navBadge: "Free"
+  webinarNav:
+    path: "lp/agentic-testing-live-webinar/"
+    label: "Webinar"
+    badge: "17 Dec"
+    hideAfter: "2026-12-17T17:00:00Z" # end of the webinar, the navbar entry disappears then
   mailchimp:
     # Action URL from the Mailchimp embed form builder
     # (Audience > Signup forms > Embedded forms)
