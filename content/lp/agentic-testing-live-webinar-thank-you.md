@@ -3,9 +3,8 @@ title: "You are registered - check your inbox"
 description: "You are registered for the free live webinar on 17 December 2026, 16:00 UTC. Confirm your email to receive the meeting invitation."
 layout: "lp-thank-you"
 url: "/lp/agentic-testing-live-webinar/thank-you/"
-image: "/generated/images/courses/agentic-testing-course-thumbnail.webp"
-share_image: "/images/courses/agentic-testing-course-thumbnail.png"
-twitter_image: "/images/courses/agentic-testing-course-thumbnail-x.png"
+image: "/generated/images/webinar/agentic-testing-live-webinar-social.webp"
+share_image: "/images/webinar/agentic-testing-live-webinar-social.png"
 hideBanner: true
 standalone: true
 robots: "noindex, nofollow"

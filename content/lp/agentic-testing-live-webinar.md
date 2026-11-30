@@ -2,9 +2,8 @@
 title: "Free Live Webinar - Agentic Testing with Spring Boot"
 description: "Free live webinar on 17 December 2026, 16:00 UTC. See my agentic development setup and learn why a blazing fast and comprehensive Spring Boot test suite is now non-negotiable. No recording."
 layout: "lp-webinar-live"
-image: "/generated/images/courses/agentic-testing-course-thumbnail.webp"
-share_image: "/images/courses/agentic-testing-course-thumbnail.png"
-twitter_image: "/images/courses/agentic-testing-course-thumbnail-x.png"
+image: "/generated/images/webinar/agentic-testing-live-webinar-social.webp"
+share_image: "/images/webinar/agentic-testing-live-webinar-social.png"
 hideBanner: true
 standalone: true
 hideFooter: true
