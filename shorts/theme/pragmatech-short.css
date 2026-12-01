@@ -1,0 +1,163 @@
+/* @theme pragmatech-short */
+
+/* 9:16 variant of the pragmatech theme for YouTube Shorts.
+   The YouTube UI covers the bottom ~380px, thus all important content
+   stays above y=1540. The zone y=640..1380 stays empty for the Remotion
+   animations. */
+@import 'pragmatech';
+
+/* @size short 1080px 1920px */
+
+section {
+  width: 1080px;
+  height: 1920px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: 150px 80px 0;
+  font-size: 40px;
+  background-color: var(--pt-bg-0);
+  --pt-accent-bar: 14px;
+}
+
+section img.logo {
+  height: 72px;
+  margin: 0 0 44px;
+}
+
+section h1 {
+  font-size: 2.1em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+section h1 strong {
+  font-weight: 700;
+  background: var(--pt-accent-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pt-link);
+  margin-bottom: 24px;
+}
+
+.takeaway {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 1410px;
+  font-size: 1.05em;
+  line-height: 1.4;
+  color: var(--pt-text);
+}
+
+/* ---------- CTA slide ---------- */
+.dateCard {
+  margin-top: 56px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 44px 30px;
+  border-radius: 32px;
+  background: var(--pt-surface);
+  border: 2px solid var(--pt-border);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.dateCard .date {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--pt-heading);
+  line-height: 1.1;
+}
+
+.dateCard .time {
+  font-size: 1.05em;
+  color: var(--pt-link);
+  margin-top: 16px;
+}
+
+.dateCard .format {
+  font-size: 0.9em;
+  color: var(--pt-muted);
+  margin-top: 14px;
+}
+
+/* ---------- Agentic Advent series ---------- */
+section.tip img.logo {
+  height: 60px;
+  margin-bottom: 26px;
+}
+
+section.tip .series {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3em;
+  line-height: 1.2;
+  color: var(--pt-heading);
+}
+
+section.tip .seriesTitle {
+  font-size: 0.9em;
+  line-height: 1.35;
+  color: var(--pt-text);
+  margin-top: 8px;
+}
+
+section.door .series {
+  font-size: 1.8em;
+  background: var(--pt-accent-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Name of the tip below the advent door */
+section.door .teaser {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 1335px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3em;
+  line-height: 1.22;
+  color: var(--pt-heading);
+}
+
+section.door .teaser span {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.6em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pt-link);
+  margin-bottom: 8px;
+}
+
+section.tip .dayBadge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  color: var(--pt-link);
+  border: 3px solid var(--pt-link);
+  border-radius: 999px;
+  padding: 2px 26px;
+  margin: 18px 0 30px;
+}
+
+section.tip h1 {
+  font-size: 1.85em;
+}
+
+section.tip .takeaway strong {
+  font-weight: 700;
+}
