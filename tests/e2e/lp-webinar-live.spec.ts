@@ -75,8 +75,8 @@ test.describe("live webinar thank-you page", () => {
     await expect(page.locator("h1")).toContainText("You are registered");
     const steps = page.locator('[data-lp="steps"] li');
     await expect(steps).toHaveCount(3);
-    await expect(steps.nth(0)).toContainText("double opt-in");
-    await expect(steps.nth(1)).toContainText("in the next days");
+    await expect(steps.nth(0)).toContainText("only if you are not on my newsletter");
+    await expect(steps.nth(1)).toContainText("Zoom invite by email in the next 1-3 days");
     await expect(steps.nth(2)).toContainText("reminders");
   });
 });
