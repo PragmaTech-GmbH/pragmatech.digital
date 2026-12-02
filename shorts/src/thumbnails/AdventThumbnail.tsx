@@ -19,22 +19,50 @@ export type ThumbnailProps = {
   terminal?: TerminalEntry[];
   // ... or an image from the public/ folder (3:2 works best), which wins if both are set
   image?: string;
+  // Optional word on the image (max. 14 characters), in the colour `imageLabelColor`
+  imageLabel?: string;
+  imageLabelColor?: string;
 };
 
-const ImageGraphic: React.FC<{ src: string }> = ({ src }) => (
-  <Img
-    src={staticFile(src)}
-    style={{
-      position: 'absolute',
-      left: 190,
-      top: 812,
-      width: 700,
-      borderRadius: 28,
-      border: `5px solid ${colors.amber}`,
-      boxSizing: 'border-box',
-      boxShadow: '0 0 90px rgba(237, 178, 0, 0.35)',
-    }}
-  />
+const ImageGraphic: React.FC<{ src: string; label?: string; labelColor?: string }> = ({
+  src,
+  label,
+  labelColor = colors.green,
+}) => (
+  <>
+    <Img
+      src={staticFile(src)}
+      style={{
+        position: 'absolute',
+        left: 190,
+        top: 812,
+        width: 700,
+        borderRadius: 28,
+        border: `5px solid ${colors.amber}`,
+        boxSizing: 'border-box',
+        boxShadow: '0 0 90px rgba(237, 178, 0, 0.35)',
+      }}
+    />
+    {label && (
+      <div
+        style={{
+          position: 'absolute',
+          left: 190,
+          width: 700,
+          top: 850,
+          textAlign: 'center',
+          fontFamily: headingFont,
+          fontWeight: 700,
+          fontSize: 92,
+          letterSpacing: 2,
+          color: labelColor,
+          textShadow: `0 0 40px ${labelColor}99`,
+        }}
+      >
+        {label}
+      </div>
+    )}
+  </>
 );
 
 const TerminalGraphic: React.FC<{ entries: TerminalEntry[] }> = ({ entries }) => (
@@ -74,7 +102,7 @@ const TOP_GARLAND: Curve[] = [
 ];
 
 // Some YouTube grids crop the top and bottom, thus all text stays between y=285 and y=1640
-export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, terminal = [], image }) => (
+export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, terminal = [], image, imageLabel, imageLabelColor }) => (
   <AbsoluteFill
     style={{
       backgroundColor: colors.background,
@@ -96,7 +124,7 @@ export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, termi
         </div>
       ))}
     </div>
-    {image ? <ImageGraphic src={image} /> : <TerminalGraphic entries={terminal} />}
+    {image ? <ImageGraphic src={image} label={imageLabel} labelColor={imageLabelColor} /> : <TerminalGraphic entries={terminal} />}
     {/* With an image the door is smaller and lower, so there is a gap above and below it */}
     <div style={image ? { position: 'absolute', left: 400, top: 1350 } : { position: 'absolute', left: 390, top: 1328 }}>
       {image ? <MiniDoor day={day} width={280} height={290} /> : <MiniDoor day={day} width={300} height={325} />}

@@ -9,11 +9,13 @@ export type TipContent = {
   day: number;
   // One entry per content slide. "seconds" applies only to the rendered MP4.
   contentScenes: SceneDefinition[];
+  // Length of the raffle slide in seconds, longer if the voice-over needs more time
+  outroSeconds?: number;
 };
 
 // Fixed story of each tip: advent door -> content slides -> thank you and raffle.
 // 11s door + 34s content + 7s raffle = 52s
-export const createTip = ({ id, day, contentScenes }: TipContent): ShortDefinition => ({
+export const createTip = ({ id, day, contentScenes, outroSeconds = 7 }: TipContent): ShortDefinition => ({
   id,
   scenes: [
     // Presenter mode: the closed door waits (second 2 is the last closed moment), the arrow key opens it
@@ -21,6 +23,6 @@ export const createTip = ({ id, day, contentScenes }: TipContent): ShortDefiniti
     ...contentScenes,
     // Presenter mode: the course image, then the prize, then the call to comment
     // graphicTop is higher than usual: the text below the image is larger
-    { seconds: 7, graphic: <RaffleOutro />, graphicTop: 530, pauses: [1.0, 1.65] },
+    { seconds: outroSeconds, graphic: <RaffleOutro />, graphicTop: 530, pauses: [1.0, 1.65] },
   ],
 });

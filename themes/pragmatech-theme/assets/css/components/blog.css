@@ -358,6 +358,13 @@
     margin-top: 1.25rem;
 }
 
+/* Images smaller than the text column sit in the center */
+.blog-prose img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .blog .blog-prose h2 {
     margin-top: 2.75rem;
     font-size: 1.75rem;

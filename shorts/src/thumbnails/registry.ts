@@ -20,6 +20,33 @@ const tips: Record<`tip-${string}`, Omit<ThumbnailProps, 'day'>> = {
     headline: ['My Spring Boot', 'Testing', 'Skill Library'],
     image: 'course-preview.png',
   },
+  // Posters of the landing page animations
+  'tip-03': {
+    headline: ['The Goal of', 'Our Testing', 'Setup'],
+    image: 'safety-net-poster.png',
+    // Same green as the net in the image
+    imageLabel: 'Safety Net',
+    imageLabelColor: '#3ee184',
+  },
+  // Open chest with the golden key. Render the picture with:
+  // npx remotion still src/index.ts asset-golden-key-chest public/episode-5/chest-thumbnail.png
+  'tip-05': {
+    headline: ['Spring Test\'s', '#1', 'Hidden Gem'],
+    image: 'episode-5/chest-thumbnail.png',
+  },
+  // Top three results of the survey
+  'tip-06': {
+    headline: ['614 Developers', 'on Spring Boot', 'Testing & AI'],
+    terminal: [
+      { label: 'AI wrote their tests last week', result: '● 70%' },
+      { label: 'CI run over 10 minutes', result: '● 58%' },
+      { label: 'no trust in the suite', result: '● 22%' },
+    ],
+  },
+  'tip-04': {
+    headline: ['Spring Boot Test', 'Mistake #1:', 'The Golden Hammer'],
+    image: 'episode-4/hammer-thumbnail.png',
+  },
   'tip-01': {
     headline: ['Composable Docker', 'Environment Per', 'Claude Session'],
     terminal: [

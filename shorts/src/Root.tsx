@@ -2,6 +2,7 @@ import React from 'react';
 import { Composition, Still } from 'remotion';
 import { Short, totalFrames } from './Short';
 import { shorts } from './registry';
+import { GoldenKeyChestArt } from './tips/graphics/GoldenKeyChestArt';
 import { AdventThumbnail } from './thumbnails/AdventThumbnail';
 import { thumbnails } from './thumbnails/registry';
 import { FPS, HEIGHT, WIDTH } from './theme';
@@ -25,6 +26,8 @@ export const RemotionRoot: React.FC = () => (
         height={HEIGHT}
       />
     ))}
+    {/* Picture for the thumbnail of tip 5: npx remotion still src/index.ts asset-golden-key-chest public/episode-5/chest-thumbnail.png */}
+    <Still id="asset-golden-key-chest" component={GoldenKeyChestArt} width={1110} height={740} />
     {Object.entries(thumbnails).map(([thumbnailId, thumbnail]) => (
       <Still
         key={thumbnailId}
