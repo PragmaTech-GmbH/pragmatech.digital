@@ -8,8 +8,9 @@
 | Id               | Content                                      | Length |
 |------------------|----------------------------------------------|--------|
 | `webinar-teaser` | Teaser for the live webinar on 17 December   | 45s    |
-| `tip-01`         | Agentic Advent 01/24: Docker per session     | 45s    |
-| `tip-template`   | Blank template for new tips                  | 45s    |
+| `tip-01`         | Agentic Advent 01/24: Docker per session     | 52s    |
+| `tip-02`         | Agentic Advent 02/24: My Skill Library       | 52s    |
+| `tip-template`   | Blank template for new tips                  | 52s    |
 
 ## Commands
 
@@ -25,9 +26,11 @@ npm run typecheck
 
 Run `npm run slides` again after a change to a deck. The studio does not do this for you.
 
-## Presenter mode (for screen recordings)
+## Presenter mode (for live demos and screen recordings)
 
-Slides change only when you click. Animations run on each slide and the slide stays until your next click.
+Works like classical slides: the arrow key shows the next step, and after the last step the next slide. Nothing changes without a key press or click. The door of an Agentic Advent tip waits closed and opens with the first press.
+
+A slide gets steps with `pauses` (seconds) in its scene, for example `pauses: [1.8, 3.5]` gives 3 steps. A slide without `pauses` plays its animation and the next press goes to the next slide. If an animation still runs, a press finishes the step at once.
 
 ```bash
 npm run present
@@ -37,9 +40,9 @@ Then open `http://127.0.0.1:4455/?id=tip-01` (or `?id=webinar-teaser`).
 
 | Input                       | Action                                            |
 |-----------------------------|---------------------------------------------------|
-| Click, right arrow or space | First time: start slide 1. After that: next slide |
+| Click, right arrow or space | Next step, after the last step the next slide     |
 | Left arrow                  | Previous slide                                    |
-| `r`                         | Restart, slide 1 waits at frame 0                 |
+| `r`                         | Restart with slide 1                              |
 | `f`                         | Full screen                                       |
 
 The scene lengths apply only to the rendered MP4.
@@ -56,6 +59,9 @@ Each tip has a door slide and, by default, three content slides:
 | Content 1 | 7s   | Problem: headline, graphic, takeaway              |
 | Content 2 | 11s  | Solution: headline, graphic, takeaway             |
 | Content 3 | 16s  | How-to: headline, graphic, call to action         |
+| Thank you | 7s   | Course social preview, raffle on 24 December      |
+
+The thank-you slide is the same in every tip. `createTip` adds its animation (`RaffleOutro`) automatically. The Marp deck needs the slide, copy it from `decks/tip-template.md`.
 
 Graphics in `src/tips/graphics/` for the content slides:
 
@@ -66,7 +72,7 @@ Graphics in `src/tips/graphics/` for the content slides:
 | `Terminal`  | How-to with commands and output | approx. 34 characters per line, 8 lines |
 | `Checklist` | Benefits or steps               | 5 items                                 |
 
-Each entry in `contentScenes` needs one slide in the Marp deck, in the same order.
+Each entry in `contentScenes` needs one slide in the Marp deck, in the same order. The deck ends with the thank-you slide.
 
 To add a tip:
 

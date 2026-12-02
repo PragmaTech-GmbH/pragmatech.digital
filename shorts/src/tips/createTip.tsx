@@ -1,6 +1,7 @@
 import React from 'react';
 import type { SceneDefinition, ShortDefinition } from '../Short';
 import { AdventDoor } from './graphics/AdventDoor';
+import { RaffleOutro } from './graphics/RaffleOutro';
 
 export type TipContent = {
   id: string;
@@ -10,8 +11,16 @@ export type TipContent = {
   contentScenes: SceneDefinition[];
 };
 
-// Fixed story of each tip: advent door -> content slides. 11s door + 34s content = 45s
+// Fixed story of each tip: advent door -> content slides -> thank you and raffle.
+// 11s door + 34s content + 7s raffle = 52s
 export const createTip = ({ id, day, contentScenes }: TipContent): ShortDefinition => ({
   id,
-  scenes: [{ seconds: 11, graphic: <AdventDoor day={day} /> }, ...contentScenes],
+  scenes: [
+    // Presenter mode: the closed door waits (second 2 is the last closed moment), the arrow key opens it
+    { seconds: 11, graphic: <AdventDoor day={day} />, presenterStartSecond: 2, pauses: [2] },
+    ...contentScenes,
+    // Presenter mode: the course image, then the prize, then the call to comment
+    // graphicTop is higher than usual: the text below the image is larger
+    { seconds: 7, graphic: <RaffleOutro />, graphicTop: 530, pauses: [1.0, 1.65] },
+  ],
 });

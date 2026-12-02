@@ -9,12 +9,16 @@ export const tipTemplate = createTip({
   id: 'tip-template',
   day: 24,
   contentScenes: [
+    // "pauses" are for the presenter mode: the animation stops at these seconds and
+    // each arrow key press shows the next step. The MP4 ignores them.
     {
       seconds: 7,
+      pauses: [1.5],
       graphic: <Conflict clients={['client A', 'client B', 'client C']} resource="shared thing" verdict="What goes wrong" />,
     },
     {
       seconds: 11,
+      pauses: [1.8, 3.5],
       graphic: (
         <Lanes
           lanes={[
@@ -25,6 +29,11 @@ export const tipTemplate = createTip({
         />
       ),
     },
-    { seconds: 16, graphic: <Checklist items={['Benefit one', 'Benefit two', 'Benefit three', 'Benefit four']} /> },
+    {
+      seconds: 16,
+      // One item for each press
+      pauses: [1.35, 2.35, 3.35],
+      graphic: <Checklist items={['Benefit one', 'Benefit two', 'Benefit three', 'Benefit four']} />,
+    },
   ],
 });

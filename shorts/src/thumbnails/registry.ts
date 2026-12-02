@@ -10,6 +10,16 @@ const tips: Record<`tip-${string}`, Omit<ThumbnailProps, 'day'>> = {
       { label: 'third label', result: '● third result' },
     ],
   },
+  // The image is the hero poster of the course page: "7 SKILLS LOADED" and the resulting tests
+  'tip-02': {
+    headline: ['My Spring Boot', 'Testing', 'Skill Library'],
+    image: 'agentic-overview.png',
+  },
+  // Same thumbnail with the social preview of the course page
+  'tip-02-course': {
+    headline: ['My Spring Boot', 'Testing', 'Skill Library'],
+    image: 'course-preview.png',
+  },
   'tip-01': {
     headline: ['Composable Docker', 'Environment Per', 'Claude Session'],
     terminal: [
@@ -20,7 +30,10 @@ const tips: Record<`tip-${string}`, Omit<ThumbnailProps, 'day'>> = {
   },
 };
 
-// "tip-02" gets door 2, the template shows door 24
+// The first number of the key is the door: "tip-02" and "tip-02-course" get door 2, the template shows door 24
 export const thumbnails: Record<string, ThumbnailProps> = Object.fromEntries(
-  Object.entries(tips).map(([tipId, tip]) => [tipId, { ...tip, day: Number(tipId.replace('tip-', '')) || 24 }]),
+  Object.entries(tips).map(([tipId, tip]) => [
+    tipId,
+    { ...tip, day: tipId === 'tip-template' ? 24 : Number(tipId.match(/\d+/)![0]) },
+  ]),
 );

@@ -11,6 +11,8 @@ export const tip01 = createTip({
   contentScenes: [
     {
       seconds: 7,
+      // Step 1: the three sessions. Step 2: they clash.
+      pauses: [1.5],
       graphic: (
         <Conflict
           clients={['feature', 'bug fix', 'experiment']}
@@ -21,6 +23,8 @@ export const tip01 = createTip({
     },
     {
       seconds: 11,
+      // One lane for each press
+      pauses: [1.8, 3.5],
       graphic: (
         <Lanes
           lanes={[
@@ -33,6 +37,8 @@ export const tip01 = createTip({
     },
     {
       seconds: 16,
+      // Step 1: the command. Step 2: what the hook does. Step 3: the status line.
+      pauses: [2.5, 5.6],
       graphic: (
         <Terminal
           title="Claude Code"

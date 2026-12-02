@@ -10,6 +10,11 @@ export type SceneDefinition = {
   seconds: number;
   graphic?: React.ReactNode;
   graphicTop?: number;
+  // Presenter mode only: the animation stops at these seconds, each arrow key press shows the next step.
+  // After the last step, the next press goes to the next slide. The MP4 ignores them.
+  pauses?: number[];
+  // Presenter mode only: the animation starts at this second, for example to skip an idle intro
+  presenterStartSecond?: number;
 };
 
 export type ShortDefinition = {

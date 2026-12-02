@@ -1,4 +1,5 @@
-// Presenter mode for screen recordings: a slide changes only on a click or key press
+// Presenter mode for live demos and screen recordings.
+// An arrow key or click shows the next step of a slide, after the last step the next slide.
 import { Player, PlayerRef } from '@remotion/player';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -24,27 +25,62 @@ const PresenterScene: React.FC<{ sceneIndex: number }> = ({ sceneIndex }) => (
   />
 );
 
+const pauseFrames = (sceneIndex: number) =>
+  (short.scenes[sceneIndex].pauses ?? []).map((second) => Math.round(second * FPS));
+
+const startFrame = (sceneIndex: number) => Math.round((short.scenes[sceneIndex].presenterStartSecond ?? 0) * FPS);
+
 const Presenter: React.FC = () => {
   const playerRef = useRef<PlayerRef>(null);
-  const [sceneIndex, setSceneIndex] = useState(0);
-  // The first slide waits at frame 0, thus the recording can start before the animation
-  const [isStarted, setStarted] = useState(false);
+  // "runId" starts the current slide again, for example after the key "r"
+  const [position, setPosition] = useState({ sceneIndex: 0, runId: 0 });
+  // Stage n plays up to pause n. The last stage plays on without a limit.
+  const stage = useRef(0);
+  const hasReachedPause = useRef(false);
+
+  const { sceneIndex } = position;
+
+  // Stops the animation at the next pause point of the current stage
+  useEffect(() => {
+    stage.current = 0;
+    hasReachedPause.current = false;
+    const player = playerRef.current;
+    if (!player) return;
+    const onFrameUpdate = ({ detail }: { detail: { frame: number } }) => {
+      const target = pauseFrames(sceneIndex)[stage.current];
+      if (target !== undefined && !hasReachedPause.current && detail.frame >= target) {
+        hasReachedPause.current = true;
+        player.pause();
+      }
+    };
+    player.addEventListener('frameupdate', onFrameUpdate);
+    return () => player.removeEventListener('frameupdate', onFrameUpdate);
+  }, [position]);
 
   const forward = () => {
-    if (!isStarted) {
-      setStarted(true);
-      playerRef.current?.play();
+    const player = playerRef.current;
+    const pauses = pauseFrames(sceneIndex);
+    if (player && stage.current < pauses.length) {
+      if (!hasReachedPause.current) {
+        // The animation is still running: finish this step at once
+        hasReachedPause.current = true;
+        player.seekTo(pauses[stage.current]);
+        player.pause();
+        return;
+      }
+      stage.current += 1;
+      hasReachedPause.current = false;
+      player.play();
       return;
     }
-    setSceneIndex((index) => Math.min(index + 1, short.scenes.length - 1));
+    setPosition((current) => ({
+      sceneIndex: Math.min(current.sceneIndex + 1, short.scenes.length - 1),
+      runId: current.runId + 1,
+    }));
   };
-  const back = () => setSceneIndex((index) => Math.max(index - 1, 0));
-  const restart = () => {
-    setStarted(false);
-    setSceneIndex(0);
-    playerRef.current?.pause();
-    playerRef.current?.seekTo(0);
-  };
+  const back = () =>
+    setPosition((current) => ({ sceneIndex: Math.max(current.sceneIndex - 1, 0), runId: current.runId + 1 }));
+  const restart = () => setPosition((current) => ({ sceneIndex: 0, runId: current.runId + 1 }));
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -58,7 +94,7 @@ const Presenter: React.FC = () => {
   });
 
   useEffect(() => {
-    // Load all slides up front to prevent an empty frame after a click
+    // Load all slides up front to prevent an empty frame after a key press
     short.scenes.forEach((_, index) => {
       new Image().src = staticFile(slidePath(short.id, index));
     });
@@ -70,15 +106,16 @@ const Presenter: React.FC = () => {
       style={{ height: '100vh', display: 'flex', justifyContent: 'center', background: colors.background }}
     >
       <Player
-        key={sceneIndex}
+        key={`${position.sceneIndex}-${position.runId}`}
         ref={playerRef}
         component={PresenterScene}
         inputProps={{ sceneIndex }}
         durationInFrames={HOLD_FRAMES}
+        initialFrame={startFrame(sceneIndex)}
         fps={FPS}
         compositionWidth={WIDTH}
         compositionHeight={HEIGHT}
-        autoPlay={isStarted}
+        autoPlay
         clickToPlay={false}
         spaceKeyToPlayOrPause={false}
         style={{ height: '100vh', width: `${(100 * WIDTH) / HEIGHT}vh` }}

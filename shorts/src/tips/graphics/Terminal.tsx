@@ -2,21 +2,34 @@ import React from 'react';
 import { spring, useCurrentFrame } from 'remotion';
 import { FPS, colors, monoFont } from '../../theme';
 
-// How-to graphic: a terminal that types commands and shows output
+// How-to graphic: a terminal that types commands and shows output or a file tree
 export type TerminalLine = {
   text: string;
-  // "command" lines are typed, all other lines appear at once
-  kind: 'command' | 'comment' | 'success' | 'pending';
+  // "command" lines are typed after the prompt, all other lines appear at once
+  kind: 'command' | 'comment' | 'success' | 'pending' | 'error' | 'plain';
   atSecond: number;
 };
 
-export type TerminalProps = { title: string; lines: TerminalLine[] };
+export type TerminalProps = {
+  title: string;
+  lines: TerminalLine[];
+  // Default "$". Use ">" for a prompt of a coding agent.
+  prompt?: string;
+  // Default 40. At 40, max. 34 characters fit into a line, at 34 max. 40.
+  fontSize?: number;
+};
 
 const TYPING_CHARS_PER_FRAME = 1.4;
-const LINE_COLORS = { command: colors.white, comment: colors.muted, success: colors.green, pending: colors.amber };
+const LINE_COLORS = {
+  command: colors.white,
+  comment: colors.muted,
+  success: colors.green,
+  pending: colors.amber,
+  error: colors.red,
+  plain: colors.white,
+};
 
-// Max. 34 characters per line fit into the window
-export const Terminal: React.FC<TerminalProps> = ({ title, lines }) => {
+export const Terminal: React.FC<TerminalProps> = ({ title, lines, prompt = '$', fontSize = 40 }) => {
   const frame = useCurrentFrame();
   const entrance = spring({ frame: frame - 5, fps: FPS, config: { damping: 15 } });
 
@@ -42,7 +55,7 @@ export const Terminal: React.FC<TerminalProps> = ({ title, lines }) => {
         ))}
         <div style={{ marginLeft: 20, fontSize: 28, color: colors.muted }}>{title}</div>
       </div>
-      <div style={{ padding: '30px 34px', fontSize: 40, lineHeight: 1.5 }}>
+      <div style={{ padding: '30px 34px', fontSize, lineHeight: 1.5 }}>
         {lines.map((line) => {
           const lineFrame = frame - line.atSecond * FPS;
           if (lineFrame < 0) return null;
@@ -50,7 +63,7 @@ export const Terminal: React.FC<TerminalProps> = ({ title, lines }) => {
           const visibleText = isCommand ? line.text.slice(0, Math.floor(lineFrame * TYPING_CHARS_PER_FRAME)) : line.text;
           return (
             <div key={line.text} style={{ color: LINE_COLORS[line.kind], whiteSpace: 'pre', marginTop: isCommand ? 28 : 6 }}>
-              {isCommand && <span style={{ color: colors.cyan }}>$ </span>}
+              {isCommand && <span style={{ color: colors.cyan }}>{prompt} </span>}
               {visibleText}
             </div>
           );

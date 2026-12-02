@@ -23,3 +23,4 @@ export const colors = {
   red: '#fb2c36',
   amber: '#edb200',
 };
+

@@ -52,3 +52,15 @@ paginate: false
 # Second headline<br>**line two**
 
 <div class="takeaway">Full guide: <strong>pragmatech.digital/blog</strong><br>Open door NN tomorrow</div>
+
+---
+
+<!-- Thank you and raffle (7s). Same in every tip, only replace NN -->
+
+<img class="logo" src="../theme/assets/logo.webp" alt="PragmaTech">
+
+<div class="dayBadge">Agentic Advent · NN/24</div>
+
+# Thank you!<br>**Win the course**
+
+<div class="takeaway" style="top:1290px"><strong style="font-size:1.15em;color:#fff">Which testing habit of your agent<br>annoys you the most?</strong><br><span style="font-size:0.82em">From all comments until 24 December<br>we raffle one Bundle Edition.</span><br><span style="font-size:0.55em;color:#94a3b8">pragmatech.digital/agentic-spring-boot-testing-course</span></div>

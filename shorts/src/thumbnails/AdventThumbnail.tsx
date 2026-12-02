@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { colors, headingFont, monoFont } from '../theme';
 import { Curve, MiniDoor, Tinsel, centered, gradientText } from './parts';
 
@@ -15,9 +15,27 @@ export type ThumbnailProps = {
   day: number;
   // Title of the tip: 3 lines with max. 17 characters each. The last line is highlighted.
   headline: string[];
-  // Graphic of the tip: max. 3 entries
-  terminal: TerminalEntry[];
+  // Graphic of the tip, either a terminal with max. 3 entries ...
+  terminal?: TerminalEntry[];
+  // ... or an image from the public/ folder (3:2 works best), which wins if both are set
+  image?: string;
 };
+
+const ImageGraphic: React.FC<{ src: string }> = ({ src }) => (
+  <Img
+    src={staticFile(src)}
+    style={{
+      position: 'absolute',
+      left: 190,
+      top: 812,
+      width: 700,
+      borderRadius: 28,
+      border: `5px solid ${colors.amber}`,
+      boxSizing: 'border-box',
+      boxShadow: '0 0 90px rgba(237, 178, 0, 0.35)',
+    }}
+  />
+);
 
 const TerminalGraphic: React.FC<{ entries: TerminalEntry[] }> = ({ entries }) => (
   <div
@@ -56,7 +74,7 @@ const TOP_GARLAND: Curve[] = [
 ];
 
 // Some YouTube grids crop the top and bottom, thus all text stays between y=285 and y=1640
-export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, terminal }) => (
+export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, terminal = [], image }) => (
   <AbsoluteFill
     style={{
       backgroundColor: colors.background,
@@ -78,9 +96,10 @@ export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, termi
         </div>
       ))}
     </div>
-    <TerminalGraphic entries={terminal} />
-    <div style={{ position: 'absolute', left: 390, top: 1328 }}>
-      <MiniDoor day={day} width={300} height={325} />
+    {image ? <ImageGraphic src={image} /> : <TerminalGraphic entries={terminal} />}
+    {/* With an image the door is smaller and lower, so there is a gap above and below it */}
+    <div style={image ? { position: 'absolute', left: 400, top: 1350 } : { position: 'absolute', left: 390, top: 1328 }}>
+      {image ? <MiniDoor day={day} width={280} height={290} /> : <MiniDoor day={day} width={300} height={325} />}
     </div>
     <div
       style={{
