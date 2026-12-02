@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{/* Webinar landing page: dark hero with a calendar tile, host, four takeaways and the signup card.
-     Fills the screen below the 81px header (h-20 + border); the normal footer follows below the fold.
+     Fills the screen below the header (h-20 = 5rem + 1px border, rem based so it scales with the root font size); the normal footer follows below the fold.
      All copy lives in the page front matter. The signup card is shared with lp-lead-magnet. */}}
-<section class="relative overflow-hidden bg-slate-900 lg:min-h-[calc(100dvh-81px)] flex items-center">
+<section class="relative overflow-hidden bg-slate-900 lg:min-h-[calc(100dvh-5rem-1px)] flex items-center">
     <div class="absolute -top-32 -left-24 w-[28rem] h-[28rem] bg-brand-500/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 right-0 w-[28rem] h-[28rem] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 

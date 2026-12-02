@@ -69,14 +69,30 @@ test.describe("bundle landing page", () => {
     expect(badgesBox.y).toBeGreaterThan(headlineBox.y + headlineBox.height - 1);
   });
 
-  test("says where the data and insights come from", async ({ page }) => {
+  test("shows the covers below the headline, without bullet points and without a data source section", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(publicPath);
 
-    const sources = page.locator('[data-lp="sources"] li');
-    await expect(sources).toHaveCount(4);
-    await expect(sources).toContainText(["Consulting", "Speaking", "9,000", "10,000"]);
-    await expect(page.locator('[data-lp="mission"] strong')).toContainText("Enable Clients to Ship with Confidence in Every Commit");
+    const headlineBox = (await page.locator('[data-lp="copy"] h1').boundingBox())!;
+    const coversBox = (await page.locator('[data-lp="covers"]').boundingBox())!;
+    expect(coversBox.y).toBeGreaterThan(headlineBox.y + headlineBox.height - 1);
+    await expect(page.locator('[data-lp="copy"] ul li')).toHaveCount(2); // only the two technology badges
+    await expect(page.locator('[data-lp="sources"]')).toHaveCount(0);
   });
+
+  // The page, including the minimal footer, is exactly as high as the screen: nothing scrolls, nothing is cut off.
+  for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080], [2560, 1440], [3800, 2100]]) {
+    test(`fits the screen height at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(publicPath);
+
+      const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+      expect(pageHeight).toBeLessThanOrEqual(height + 1);
+      const hiddenHeight = await page.locator(".lp-fit-screen").evaluate((section) => section.scrollHeight - section.clientHeight);
+      expect(hiddenHeight).toBeLessThanOrEqual(1);
+      await expect(page.locator("#lead-bundle-submit")).toBeInViewport();
+    });
+  }
 
   test("is indexable and in the sitemap, its sub pages are not", async ({ page, request }) => {
     await page.goto(publicPath);
