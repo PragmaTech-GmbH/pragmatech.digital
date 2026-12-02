@@ -589,7 +589,7 @@ summary::-webkit-details-marker { display: none; }
 .home-trust__inner {
     max-width: 80rem;
     margin-inline: auto;
-    padding: clamp(0.75rem, 1.8vh, 1.25rem) 1rem clamp(1.25rem, 3.2vh, 2rem);
+    padding: clamp(1rem, 2.5vh, 1.625rem) 1rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -607,10 +607,39 @@ summary::-webkit-details-marker { display: none; }
 }
 
 .home-trust__logos {
+    --logo-height: 1.75rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 2.5rem;
+}
+
+/* Logo files differ in optical size, so each one has its own --logo-scale (data/homepage.yaml) */
+.home-trust__logos img {
+    width: auto;
+    height: calc(var(--logo-height) * var(--logo-scale, 1));
+}
+
+@media (min-width: 640px) {
+    .home-trust__logos {
+        --logo-height: 2rem;
+    }
+}
+
+/* Desktop: label and logos stay on one row, so they share the same vertical center */
+@media (min-width: 1200px) {
+    .home-trust__inner {
+        max-width: 96rem;
+        flex-wrap: nowrap;
+        column-gap: clamp(1.5rem, 2.4vw, 2.5rem);
+    }
+    .home-trust__label {
+        white-space: nowrap;
+    }
+    .home-trust__logos {
+        flex-wrap: nowrap;
+        column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+    }
 }
 
 /* Large screens: the hero fills the viewport, so its content scales with it. The unit follows
@@ -662,8 +691,20 @@ summary::-webkit-details-marker { display: none; }
     .home-trust__logos {
         column-gap: clamp(2.5rem, 2.6vw, 4.5rem);
     }
-    .home-trust__logos img {
-        height: clamp(2rem, min(1.65vw, 2.9vh), 3rem);
+    .home-trust__logos {
+        --logo-height: clamp(2rem, min(1.65vw, 2.9vh), 3rem);
+    }
+}
+
+/* Very large screens (2400px+, 4K): scale the root font size, so header, logo band and all
+   rem based sections grow with the screen, and let the hero unit grow without the 31px cap. */
+@media (min-width: 2400px) and (min-height: 900px) {
+    /* the root font size comes from the site wide default (--root-size), the hero unit follows it */
+    .home-hero {
+        --hero-unit: var(--root-size);
+    }
+    .home-hero__content {
+        max-width: calc(var(--hero-unit) * 88);
     }
 }
 
@@ -1056,4 +1097,121 @@ html:has(.exit-popup[open]) {
 }
 .exit-popup__signup h2 {
     @apply text-balance md:text-3xl;
+}
+
+/* Home hero - animated headline words */
+.home-hero__lead-text {
+    margin-right: 0.28em;
+}
+
+.home-hero__faster {
+    background: linear-gradient(90deg, #38bdf8 0%, #34d399 50%, #ffffff 50%, #ffffff 100%) 100% 0 / 200% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hero-faster-fill var(--hero-cycle) linear infinite;
+}
+
+/* One shared timeline of 7s: "faster" fills (accelerating), then "Break" breaks once it is filled,
+   both rest, then everything resets together. */
+.home-hero__title {
+    --hero-cycle: 7s;
+}
+
+@keyframes hero-faster-fill {
+    0% { background-position: 100% 0; animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
+    26%, 95% { background-position: 0 0; }
+    95.1%, 100% { background-position: 100% 0; }
+}
+
+.home-hero__break {
+    position: relative;
+    display: inline-block;
+    margin-right: 0.28em;
+    color: transparent;
+}
+
+.home-hero__break::before,
+.home-hero__break::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: #38bdf8;
+    pointer-events: none;
+}
+
+.home-hero__break::before {
+    clip-path: polygon(-10% -10%, 52% -10%, 46% 30%, 56% 55%, 48% 110%, -10% 110%);
+    transform-origin: 0 100%;
+    animation: hero-break-left var(--hero-cycle) ease-in-out infinite;
+}
+
+.home-hero__break::after {
+    clip-path: polygon(52% -10%, 110% -10%, 110% 110%, 48% 110%, 56% 55%, 46% 30%);
+    transform-origin: 100% 100%;
+    animation: hero-break-right var(--hero-cycle) ease-in-out infinite;
+}
+
+@keyframes hero-break-left {
+    0%, 30% { transform: none; }
+    32% { transform: translateX(-2px) rotate(-1deg); }
+    34% { transform: translateX(2px) rotate(1deg); }
+    36% { transform: translate(-3px, 1px) rotate(-2deg); }
+    40%, 58% { transform: translate(-0.12em, 0.18em) rotate(-9deg); }
+    68%, 100% { transform: none; }
+}
+
+@keyframes hero-break-right {
+    0%, 35% { transform: none; }
+    40%, 58% { transform: translate(0.12em, 0.28em) rotate(11deg); }
+    68%, 100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-hero__faster {
+        animation: none;
+        background: none;
+        color: #34d399;
+    }
+    .home-hero__break::before,
+    .home-hero__break::after {
+        animation: none;
+    }
+}
+
+/* Site wide default for large screens: all rem based sizes grow with the screen.
+   The root font size is 16px plus a soft slope above 1600px wide and 900px high (not a plain
+   percentage of the width). A plain percentage cancels the browser zoom, the soft slope does not:
+   zoom in or out still changes the size. The smaller of the width and height value is used, so
+   the content never gets taller than the screen. */
+@media (min-width: 1600px) and (min-height: 700px) {
+    html {
+        --root-width-slope: 0.00727;
+        --root-height-slope: 0.01333;
+        --root-size: max(16px, min(calc(16px + (100vw - 1600px) * var(--root-width-slope)), calc(16px + (100vh - 900px) * var(--root-height-slope))));
+        font-size: var(--root-size);
+    }
+}
+
+/* Landing pages (.lp-scale on the main section): a steeper slope, so they grow a bit more. */
+@media (min-width: 1600px) and (min-height: 700px) {
+    html:has(.lp-scale) {
+        --root-width-slope: 0.01;
+        --root-height-slope: 0.0183;
+    }
+}
+
+/* One screen landing page (.lp-fit-screen on the main section): from 1024px wide the section plus the minimal
+   footer are exactly as high as the viewport. The root font size follows the smaller of width and height, so all rem
+   based content shrinks or grows to fit, on a laptop as well as on a 4K screen. */
+@media (min-width: 1024px) and (min-height: 560px) {
+    html:has(.lp-fit-screen) {
+        font-size: clamp(9px, min(1.15vw, 2vh), 60px);
+    }
+    .lp-fit-screen {
+        /* 4rem is the height of the minimal footer below the section */
+        height: calc(100dvh - 4rem);
+        min-height: 0;
+        justify-content: space-between;
+    }
 }

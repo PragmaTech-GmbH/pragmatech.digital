@@ -8,7 +8,7 @@ hero:
   headlineLead: "Ship faster."
   headlineAccent: "Break nothing."
   headlineTail: ""
-  subheadlineLead: "AI writes code faster than your team can review it."
+  subheadlineLead: "AI writes code faster than you can review it."
   subheadlineMid: "A blazing fast & comprehensive test suite is your"
   subheadlineAccent: "non-negotiable life insurance"
   subheadlineTail: "- it catches bugs, regressions and outages before your users do."
@@ -19,13 +19,14 @@ hero:
 
 # Logos for the trust strip (filenames live in /static/generated/images/)
 trustLogos:
-  - { file: "adesso.webp",     name: "Adesso" }
-  - { file: "deloitte.webp",   name: "Deloitte" }
+  # scale: optical size factor, the logo files differ in the size of their artwork
+  - { file: "adesso.webp",     name: "Adesso", scale: 1.3 }
+  - { file: "deloitte.webp",   name: "Deloitte", scale: 1.0 }
   - { file: "vmware.webp",     name: "VMware" }
-  - { file: "scout24.webp",    name: "Scout24" }
-  - { file: "schaeffler.webp", name: "Schaeffler" }
-  - { file: "exxeta.webp",     name: "Exxeta" }
-  - { file: "extenda.webp",    name: "Extenda Retail" }
+  - { file: "scout24.webp",    name: "Scout24", scale: 1.1 }
+  - { file: "schaeffler.webp", name: "Schaeffler", scale: 0.72 }
+  - { file: "exxeta.webp",     name: "Exxeta", scale: 1.05 }
+  - { file: "extenda.webp",    name: "Extenda Retail", scale: 1.25 }
   - { file: "widdix.webp",     name: "Widdix" }
 
 painSection:
