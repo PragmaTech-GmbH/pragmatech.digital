@@ -540,3 +540,21 @@
 
 /* YAML keys are .nt: IntelliJ shows them like properties */
 .blog-code .chroma .language-yaml .nt { color: var(--codeProperty); }
+
+/* Short pages: let the white blog area fill the space above the footer. */
+main:has(> .blog) {
+    display: flex;
+    flex-direction: column;
+}
+
+main:has(> .blog) > .blog {
+    flex: 1;
+}
+
+/* Large screens: all blog sizes are rem based, so scaling the root font size grows the whole page
+   (archive and posts, with header and footer). 16px up to about 1900px wide. */
+@media (min-width: 1600px) and (min-height: 700px) {
+    html:has(.blog) {
+        font-size: max(16px, min(0.85vw, 1.6vh));
+    }
+}

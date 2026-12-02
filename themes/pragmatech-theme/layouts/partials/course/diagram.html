@@ -21,7 +21,7 @@
                     </svg>
                 </span>
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">{{ .courseLabel }}</p>
+                    <p class="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">{{ .courseLabel }}</p>
                     <h3 class="text-lg font-bold text-slate-900">{{ .courseTitle }}</h3>
                 </div>
             </div>
@@ -30,7 +30,7 @@
                 {{ $moduleMinutes := 0 }}
                 {{ range $module.lessons }}{{ $moduleMinutes = add $moduleMinutes .duration }}{{ end }}
                 <div class="flex items-center gap-3">
-                    <span class="w-5 text-[11px] font-mono text-slate-400 text-right">{{ add $index 1 }}</span>
+                    <span class="w-5 text-[0.6875rem] font-mono text-slate-400 text-right">{{ add $index 1 }}</span>
                     <div class="h-2 rounded-full bg-brand-50 flex-1 overflow-hidden">
                         <div class="h-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-400" style="width: {{ div (mul $moduleMinutes 100) $maxMinutes }}%"></div>
                     </div>
@@ -54,11 +54,11 @@
                     </svg>
                 </span>
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">{{ .skillsLabel }}</p>
+                    <p class="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">{{ .skillsLabel }}</p>
                     <h3 class="text-lg font-bold text-white">{{ .skillsTitle }}</h3>
                 </div>
             </div>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 font-mono text-[11px]">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 font-mono text-[0.6875rem]">
                 {{ range .skills }}
                 <li class="flex items-center gap-2 rounded-lg bg-slate-800/80 border border-slate-700 px-2.5 py-2 text-slate-200">
                     <svg class="w-3.5 h-3.5 text-brand-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg>
@@ -87,14 +87,14 @@
                     </svg>
                 </span>
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-700">{{ .projectLabel }}</p>
+                    <p class="text-[0.6875rem] font-bold uppercase tracking-widest text-emerald-700">{{ .projectLabel }}</p>
                     <h3 class="text-lg font-bold text-slate-900">{{ .projectTitle }}</h3>
                 </div>
             </div>
             {{ with .projectFiles }}
             <div class="flex flex-wrap gap-2 mb-4">
                 {{ range . }}
-                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-emerald-100 font-mono text-[11px] text-slate-700">{{ . }}</span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-emerald-100 font-mono text-[0.6875rem] text-slate-700">{{ . }}</span>
                 {{ end }}
             </div>
             {{ end }}
@@ -111,7 +111,7 @@
                 {{ end }}
             </ul>
             <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mr-1">{{ .agentsLabel }}</span>
+                <span class="text-[0.6875rem] font-semibold text-slate-500 uppercase tracking-wide mr-1">{{ .agentsLabel }}</span>
                 {{ range .agents }}
                 <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">{{ . }}</span>
                 {{ end }}
