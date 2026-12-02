@@ -9,11 +9,11 @@ Landing pages must stay readable on 4K and ultrawide screens. Without scaling, t
 
 ## Site wide default
 
-`styles.css` has a global rule `html { font-size: max(16px, min(0.85vw, 1.6vh)) }` from 1600px wide and 700px high. Every page without its own rule scales with it (workshops, about, course, blog, and so on). The page rules below use `html:has(...)`, which is more specific, so they win. A new page needs no extra CSS for this, it only needs rem based sizes (no `text-[Npx]`).
+`styles.css` sets `--root-size` and `html { font-size: var(--root-size) }` from 1600px wide and 700px high. The value is `max(16px, min(16px + (100vw - 1600px) * 0.00727, 16px + (100vh - 900px) * 0.01333))`: 16px plus a soft slope, not a plain percentage of the width. A plain percentage (for example `0.85vw`) cancels the browser zoom, so Cmd + and Cmd - would do nothing. The soft slope keeps zoom working (weakly). Every page without its own rule uses it (workshops, about, course, blog, homepage). A new page needs no extra CSS for this, it only needs rem based sizes (no `text-[Npx]`). To tune it, change the two slope variables: a smaller slope gives a smaller page at 3800px but a stronger zoom effect.
 
 ## How scaling works
 
-- `themes/pragmatech-theme/assets/css/styles.css` has one rule: from 1600px width, `html:has(.lp-scale)` sets the root font size to `max(16px, min(1vw, 1.78vh))`.
+- `html:has(.lp-scale)` only sets a steeper slope (`--root-width-slope: 0.01`, `--root-height-slope: 0.0183`), so those pages grow a bit more.
 - All rem based Tailwind sizes (text, spacing, `max-w-7xl`, card sizes) grow with it.
 - The smaller of width and height is used, so a single screen layout still fits one screen.
 
@@ -28,7 +28,7 @@ Use `lp-fit-screen` instead of `lp-scale` on the main section. Example: `lp-bund
 
 ## Homepage
 
-The homepage has its own rule: `.home-scale` on the outer section scales the root font size from 2400px wide with `max(16px, min(0.88vw, 1.6vh))`. The hero unit `--hero-unit` follows the same formula. Do not raise these values, 1vw was too big on 3800px.
+The homepage uses the site wide default. `--hero-unit` for the hero is `var(--root-size)` from 2400px wide. The hero below 2400px still uses its own px based clamp. Do not use a plain percentage of the width, it cancels the browser zoom.
 
 Every homepage section scales through the root font size, so it needs rem based text. Never write `text-[15px]` (or any px size) in `partials/home`, `header.html` or `course-banner.html`. Use `text-[0.9375rem]` (px divided by 16). Fixed px text stays small on 3800px.
 

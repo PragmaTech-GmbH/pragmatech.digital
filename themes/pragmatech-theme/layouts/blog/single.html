@@ -24,6 +24,20 @@
                     </div>
                 </div>
 
+                {{/* Copies the Markdown copy of this post (index.md) with the full text and all code, see blog.js */}}
+                {{ with .OutputFormats.Get "markdown" }}
+                <button type="button" class="blog-copy-agent" data-markdown-url="{{ .RelPermalink }}">
+                    <svg class="blog-copy-agent__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span class="blog-copy-agent__label">Copy Content for Agent</span>
+                    {{/* The SVG files have no fill color: they are used as a mask and painted with a color. */}}
+                    <span class="blog-copy-agent__logos" aria-hidden="true">
+                        <span class="blog-copy-agent__logo" title="Claude Code" style="--logo-url:url('{{ "images/logos/claude.svg" | relURL }}');--logo-color:#d97757"></span>
+                        <span class="blog-copy-agent__logo" title="Codex" style="--logo-url:url('{{ "images/logos/openai.svg" | relURL }}')"></span>
+                        <span class="blog-copy-agent__logo" title="GitHub Copilot" style="--logo-url:url('{{ "images/logos/copilot.svg" | relURL }}')"></span>
+                    </span>
+                </button>
+                {{ end }}
+
                 <div class="blog-post__course-banner">
                     {{ partial "course-banner.html" (dict "linkClass" "block rounded-lg border border-amber-200" "innerClass" "p-4 md:p-5") }}
                 </div>
