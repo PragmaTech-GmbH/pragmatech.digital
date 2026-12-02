@@ -421,7 +421,6 @@
     height: auto;
     border-radius: 0.5rem;
 }
-
 .blog-prose table {
     display: block;
     overflow-x: auto;
@@ -512,6 +511,101 @@
     font-variant-ligatures: none;
 }
 
+/* "Copy Content for Agent" button below the byline */
+.blog-copy-agent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--blogBorder);
+    border-radius: 0.5rem;
+    background: var(--blogSurface);
+    color: var(--blogHeading);
+    font-family: var(--blogUiFont);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.blog-copy-agent:hover,
+.blog-copy-agent:focus-visible {
+    border-color: var(--blogLink);
+    background: #ffffff;
+}
+
+.blog-copy-agent__icon {
+    flex-shrink: 0;
+    color: var(--blogLink);
+}
+
+/* Claude, Codex and Copilot logos: the same mask technique as the homepage hero */
+.blog-copy-agent__logos {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.25rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--blogBorder);
+}
+
+.blog-copy-agent__logo {
+    width: 1.1rem;
+    height: 1.1rem;
+    background-color: var(--logo-color, var(--blogHeading));
+    -webkit-mask: var(--logo-url) center / contain no-repeat;
+    mask: var(--logo-url) center / contain no-repeat;
+}
+
+/* Long snippets (more than 7 lines) start folded to 7 lines, a button unfolds them */
+.blog-code .highlight {
+    position: relative;
+}
+
+.blog-code--collapsed pre {
+    max-height: calc(7 * 1.375rem); /* 7 lines of the line height set above */
+    overflow-y: hidden;
+}
+
+.blog-code--collapsed .highlight::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3.5rem;
+    background: linear-gradient(to bottom, transparent, var(--codeBackground));
+    pointer-events: none;
+}
+
+.blog-code__more {
+    display: block;
+    width: 100%;
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    border-top: 1px solid var(--codeBorder);
+    background: var(--codeToolbar);
+    color: var(--codeText);
+    font-family: var(--blogCodeFont);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+}
+
+.blog-code__more:hover,
+.blog-code__more:focus-visible {
+    background: var(--codeBorder);
+}
+
+.blog-code__more::after {
+    content: ' \25BE'; /* small arrow down */
+}
+
+.blog-code__more[aria-expanded='true']::after {
+    content: ' \25B4'; /* small arrow up */
+}
+
 .blog-code .line {
     display: flex;
 }
@@ -547,3 +641,13 @@
 
 /* YAML keys are .nt: IntelliJ shows them like properties */
 .blog-code .chroma .language-yaml .nt { color: var(--codeProperty); }
+
+/* Short pages: let the white blog area fill the space above the footer. */
+main:has(> .blog) {
+    display: flex;
+    flex-direction: column;
+}
+
+main:has(> .blog) > .blog {
+    flex: 1;
+}
