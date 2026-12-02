@@ -15,6 +15,10 @@ params:
   bannerText: "Our new open-source project [Spring Test Profiler](/products/spring-test-profiler/) is available! Try it now to speed up your Spring Boot builds."
   # Banner for the agentic course at the top of the homepage hero. Set to true to show it.
   showCourseBanner: true
+  # Agentic Advent banner, homepage only. It replaces the course banner until the time below (25 December, Berlin time).
+  # The blog posts keep the course banner. After the time the homepage shows the course banner again.
+  showAdventBanner: true
+  adventBannerUntil: "2026-12-25T00:00:00+01:00"
   # Company master data, used by the imprint (shortcode "company") and the /hotel page
   company:
     name: "PragmaTech GmbH"

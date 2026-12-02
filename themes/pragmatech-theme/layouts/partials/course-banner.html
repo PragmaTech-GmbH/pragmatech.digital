@@ -5,11 +5,34 @@
   Parameters:
     linkClass:  classes for the outer link (border and spacing differ per placement)
     innerClass: classes for the inner grid (width and padding differ per placement)
+    compact:    optional, true renders one line without the image (blog posts, so the article text starts higher)
 */}}
 {{ $linkClass := .linkClass }}
 {{ $innerClass := .innerClass }}
 {{ if site.Params.showCourseBanner }}
+{{ $compact := .compact | default false }}
 {{ with site.GetPage "/agentic-spring-boot-testing-course" }}
+{{ if $compact }}
+<a href="{{ .RelPermalink }}" class="{{ $linkClass }} bg-amber-50 hover:bg-amber-100 transition-colors" data-course-banner>
+    {{/* Phone: badge above the title on the left, round arrow button on the right. From sm: badge, title and a labelled button in one row. */}}
+    <div class="{{ $innerClass }} flex items-center gap-3 sm:gap-4">
+        <div class="min-w-0 flex-1 sm:flex sm:items-center sm:gap-3">
+            <span class="mb-1 inline-flex items-center rounded-full bg-amber-400 px-2.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-widest text-amber-950 sm:mb-0 sm:text-[0.6875rem]">
+                Now available
+            </span>
+            <span class="block text-sm font-bold leading-snug text-amber-950 sm:text-base">
+                Stop shipping AI-written tests you cannot trust
+            </span>
+        </div>
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-amber-500 text-sm font-bold text-amber-950 sm:h-auto sm:w-auto sm:rounded-md sm:px-3 sm:py-1">
+            <span class="hidden sm:inline">Get the course</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+        </span>
+    </div>
+</a>
+{{ else }}
 <a href="{{ .RelPermalink }}" class="{{ $linkClass }} bg-amber-50 hover:bg-amber-100 transition-colors" data-course-banner>
     <div class="{{ $innerClass }} grid md:grid-cols-[minmax(0,11rem)_1fr] gap-4 md:gap-6 items-center">
         {{/* .Params.image is the .webp (static/generated), .Params.share_image the .png fallback. */}}
@@ -41,5 +64,6 @@
         </div>
     </div>
 </a>
+{{ end }}
 {{ end }}
 {{ end }}

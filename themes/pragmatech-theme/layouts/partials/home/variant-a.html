@@ -93,9 +93,33 @@
         </div>
     </section>
 
-    {{/* Course banner (site param `showCourseBanner`): sits in normal flow below the hero so it never covers hero content. */}}
+    {{/*
+      Banner below the hero, in normal flow so it never covers hero content.
+      Until `adventBannerUntil` (site params) the Agentic Advent banner is shown, afterwards the course banner (site param `showCourseBanner`).
+      Hugo decides at build time. If the site is not rebuilt on that day, the script below swaps the banners in the browser.
+    */}}
+    {{ $innerClass := "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5" }}
+    {{ $adventUntil := time.AsTime (site.Params.adventBannerUntil | default "2026-12-25T00:00:00+01:00") }}
+    {{ $showAdvent := and site.Params.showAdventBanner (lt now $adventUntil) }}
     <div class="home-hero__banner">
-        {{ partial "course-banner.html" (dict "linkClass" "relative block border-b border-amber-200" "innerClass" "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5") }}
+        {{ if $showAdvent }}
+        <div data-banner-advent>
+            {{ partial "advent-banner.html" . }}
+        </div>
+        <div data-banner-course hidden>
+            {{ partial "course-banner.html" (dict "linkClass" "relative block border-b border-amber-200" "innerClass" $innerClass) }}
+        </div>
+        <script>
+            (function () {
+                if (Date.now() >= {{ $adventUntil.UnixMilli }}) {
+                    document.querySelector('[data-banner-advent]').hidden = true;
+                    document.querySelector('[data-banner-course]').hidden = false;
+                }
+            })();
+        </script>
+        {{ else }}
+        {{ partial "course-banner.html" (dict "linkClass" "relative block border-b border-amber-200" "innerClass" $innerClass) }}
+        {{ end }}
     </div>
 
 
