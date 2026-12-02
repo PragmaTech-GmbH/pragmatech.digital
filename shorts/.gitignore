@@ -1,0 +1,6 @@
+node_modules/
+out/
+# The root .gitignore excludes the Hugo output "public/", but here it holds source files
+!public/
+public/slides/
+public/presenter-bundle.js
