@@ -1,0 +1,41 @@
+{{/*
+  Dark banner for the Agentic Advent YouTube Shorts series, only on the homepage.
+  It replaces the course banner until `adventBannerUntil` (see hugo.yaml), then the course banner comes back.
+  Styles: assets/css/components/advent-banner.css
+*/}}
+{{ $blogPost := site.GetPage "/blog/agentic-advent-24-spring-boot-testing-shorts" }}
+<div class="advent-banner" data-advent-banner>
+    <div class="advent-banner__inner">
+        {{/* Door 1 thumbnail of the series: webp for the browser, png as fallback. The picture is 9:16, so the height is fixed in the CSS. */}}
+        <a href="https://www.youtube.com/@rieckpil/shorts" target="_blank" rel="noopener" class="advent-banner__image-link" aria-label="Watch the Agentic Advent Shorts on YouTube">
+            <picture>
+                <source srcset="{{ "/generated/images/blog/agentic-advent-tip-01-thumbnail.webp" | relURL }}" type="image/webp">
+                <img src="{{ "/images/blog/agentic-advent-tip-01-thumbnail.png" | relURL }}"
+                     alt="Door 1 of the Agentic Advent calendar: Composable Docker Environment Per Claude Session"
+                     width="360" height="640"
+                     {{/* Not lazy: the homepage multiplies lazy images with the page color (img[loading="lazy"] in styles.css), which darkens this one */}}
+                     loading="eager" decoding="async"
+                     class="advent-banner__image">
+            </picture>
+        </a>
+        <div>
+            <span class="advent-banner__badge">Agentic Advent - 1 to 24 December</span>
+            <p class="advent-banner__title">24 YouTube Shorts on AI-Assisted Spring Boot Development and Testing</p>
+            <p class="advent-banner__text">
+                One bite-sized best practice per day until Christmas. Watch to the end, comment and win one
+                <strong>Bundle Edition</strong> of the Agentic Testing for Spring Boot course.
+            </p>
+            <div class="advent-banner__actions">
+                <a href="https://www.youtube.com/@rieckpil/shorts" target="_blank" rel="noopener" class="advent-banner__button">
+                    Watch the Shorts
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+                {{ with $blogPost }}
+                <a href="{{ .RelPermalink }}" class="advent-banner__link">How the raffle works</a>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</div>

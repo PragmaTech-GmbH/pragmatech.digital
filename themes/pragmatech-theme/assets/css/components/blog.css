@@ -15,8 +15,8 @@
     --blogBodyFont: 'Lato', system-ui, sans-serif;
     --blogUiFont: 'Lato', system-ui, sans-serif;
     --blogCodeFont: 'JetBrains Mono', ui-monospace, monospace;
-    --blogBodySize: 1.125rem;
-    --blogBodyLineHeight: 1.75;
+    --blogBodySize: 1rem;
+    --blogBodyLineHeight: 1.6;
 
     /* IntelliJ Light */
     --codeBackground: #fdfdfd;
@@ -357,7 +357,6 @@
 .blog-prose > * + * {
     margin-top: 1.25rem;
 }
-
 /* Images smaller than the text column sit in the center */
 .blog-prose img {
     display: block;
