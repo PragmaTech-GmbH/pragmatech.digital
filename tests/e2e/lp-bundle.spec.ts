@@ -126,7 +126,7 @@ test.describe("bundle landing page", () => {
 
   test("the homepage header offers the discovery call and the footer keeps the bundle", async ({ page }) => {
     await page.goto("/");
-    const headerLink = page.locator("#navbar").getByRole("link", { name: /Inspect Your Feedback Engine/ }).first();
+    const headerLink = page.locator("#navbar").getByRole("link", { name: /Your Feedback Engine Inspection/ }).first();
     await expect(headerLink).toHaveAttribute("href", /cal\.com\/pragmatech\/pragmatech-discovery/);
     await expect(page.getByRole("link", { name: "Get the three free PDFs for engineering leaders" })).toBeVisible();
   });

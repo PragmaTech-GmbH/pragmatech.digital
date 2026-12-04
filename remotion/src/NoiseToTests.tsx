@@ -142,7 +142,7 @@ const PromptBar: React.FC<{ frame: number; cleanProgress: number }> = ({ frame, 
           background: `${badgeColor}1a`,
         }}
       >
-        {cleanProgress < 0.5 ? 'no skills' : '✓ 7 skills loaded'}
+        {cleanProgress < 0.5 ? 'no skills' : '✓ Skill Library loaded'}
       </div>
     </div>
   );

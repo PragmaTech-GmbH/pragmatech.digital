@@ -20,8 +20,9 @@ rail:
     - { id: "track-record", label: "Track record" }
     - { id: "success", label: "Customer stories" }
     - { id: "voices", label: "Voices" }
-  ctaTitle: "How fast is your feedback today?"
-  ctaText: "We look at your build, tests and releases. You get at least one improvement in the first call."
+  ctaTitle: "Your yearly engineering inspection"
+  ctaText: "Your car gets a yearly inspection to stay on the road. Your Feedback Engine needs one too: a view from outside on build, tests and releases, so your engineering stays productive."
+  ctaButton: "Book Your Inspection"
 statusQuo:
   headline: "Software Development Status Quo in the Agentic World"
 imagine:
@@ -54,7 +55,7 @@ courses:
   items:
     - { emblem: "tdd", title: "TDD with Spring Boot Done Right", text: "Build Spring Boot features test first, step by step.", url: "https://rieckpil.de/courses/tdd-with-spring-boot-done-right/" }
     - { emblem: "masterclass", title: "Testing Spring Boot Applications Masterclass", text: "JUnit, Mockito, Testcontainers, LocalStack and Selenium in depth.", url: "https://rieckpil.de/testing-spring-boot-applications-masterclass/" }
-    - { emblem: "agentic", title: "Agentic Spring Boot Testing", text: "Reliable test suites with AI coding agents, with seven agent skills.", url: "/agentic-spring-boot-testing-course/" }
+    - { emblem: "agentic", title: "Agentic Spring Boot Testing", text: "Reliable test suites with AI coding agents, with the Skill Library.", url: "/agentic-spring-boot-testing-course/" }
 reality:
   kicker: "Your current reality"
   headline: "AI made code generation cheap. Your quality standards are your safety net."
