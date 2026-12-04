@@ -1,0 +1,20 @@
+{{/* One abstract symbol per stage of the status quo. The argument is the stage name. */}}
+<svg class="he-abstract" viewBox="0 0 96 96" aria-hidden="true">
+    {{ if eq . "Build" }}
+    {{/* A tangle: no structure. */}}
+    <path d="M12 60C20 10 78 8 66 46S14 88 40 40s56-6 40 28-50 20-40-2 40-20 52-40"/>
+    <circle cx="12" cy="60" r="6" class="he-abstract__solid"/><rect x="78" y="14" width="12" height="12" class="he-abstract__solid"/>
+    {{ else if eq . "Test" }}
+    {{/* A shield made of loose pieces. */}}
+    <path d="M44 8L16 18v22"/><path d="M16 52c2 18 14 30 30 36"/><path d="M58 86c14-8 21-20 22-36"/><path d="M80 38V18L56 10"/>
+    <path d="M40 38a9 9 0 1 1 12 9c-3 1-4 3-4 7" class="he-abstract__soft"/><circle cx="48" cy="66" r="3.5" class="he-abstract__solid"/>
+    {{ else if eq . "Deploy" }}
+    {{/* A jump into the dark. */}}
+    <path d="M8 74h30"/><path d="M38 74C50 30 66 30 74 52" stroke-dasharray="3 9"/>
+    <path d="M62 80h26" class="he-abstract__soft" stroke-dasharray="2 8"/><circle cx="76" cy="58" r="8" class="he-abstract__solid"/><path d="M14 74V54h14v20"/>
+    {{ else }}
+    {{/* A signal that spikes. */}}
+    <path d="M6 52h18l7-30 12 56 10-42 6 16h6l5-22 6 22h14"/>
+    <circle cx="48" cy="48" r="42" class="he-abstract__soft" stroke-dasharray="2 10"/>
+    {{ end }}
+</svg>
