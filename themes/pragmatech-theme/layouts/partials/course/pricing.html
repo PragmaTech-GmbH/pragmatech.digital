@@ -73,8 +73,11 @@
             {{ $pppEnabled := ne .ppp false }}
             {{ $checkoutUrl := "#" }}
             {{ if $productId }}{{ $checkoutUrl = printf "https://www.copecart.com/products/%s/checkout?locale=en" $productId }}{{ end }}
-            <div class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm flex flex-col{{ if .highlight }} ring-2 ring-brand-500 relative{{ end }}"
+            <div class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm flex flex-col{{ if .highlight }} ring-4 ring-brand-500 shadow-xl relative{{ end }}"
                  data-product="{{ .key }}"{{ if $pppEnabled }} data-ppp-product="{{ .key }}"{{ end }}>
+                {{ with .badge }}
+                <p class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-600 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white shadow-md">{{ . }}</p>
+                {{ end }}
                 {{ with .audience }}
                 <p class="text-[0.6875rem] font-bold uppercase tracking-widest text-brand-600 mb-2">{{ . }}</p>
                 {{ end }}
@@ -117,9 +120,11 @@
                         <svg class="w-4 h-4 mt-px text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                         </svg>
-                        <span>{{ . }}</span>
+                        <span class="flex-1">{{ .title }}</span>
+                        {{ with .price }}<span class="flex-shrink-0 rounded-md border border-emerald-200 bg-white px-1.5 py-0.5 text-[0.6875rem] font-bold text-slate-700"><s>{{ . }}</s></span>{{ end }}
                     </p>
                     {{ end }}
+                    <a href="#bundle" class="inline-block pt-1 text-xs font-bold text-emerald-700 underline hover:text-emerald-900">See what is in the bundle &darr;</a>
                 </div>
                 {{ end }}
 
@@ -139,10 +144,23 @@
                     {{ end }}
                 </ul>
 
+                {{/* Optional extra that the buyer can select in the checkout. */}}
+                {{ with .checkoutAddOn }}
+                <div class="flex items-center gap-3 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 px-3 py-3 mb-4" data-checkout-addon>
+                    <span class="flex-shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-slate-200 text-brand-600" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-sm font-bold text-slate-900">+ {{ .title }}</p>
+                        <p class="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">{{ .label }}</p>
+                    </div>
+                </div>
+                {{ end }}
+
                 <div class="flex flex-col sm:flex-row gap-3">
                     <a href="{{ $checkoutUrl }}"
                        target="_blank" rel="noopener"
-                       class="inline-flex flex-1 justify-center items-center rounded-lg bg-brand-600 px-4 py-3 text-white font-semibold hover:bg-brand-500 transition-colors"
+                       class="inline-flex flex-1 justify-center items-center rounded-lg border-2 border-brand-600 px-4 py-3 font-semibold transition-colors {{ if .highlight }}bg-brand-600 text-white hover:bg-brand-500{{ else }}bg-white text-brand-600 hover:bg-brand-50{{ end }}"
                        {{ if $pppEnabled }}data-ppp-cta{{ else }}data-product-cta{{ end }}>{{ .buyLabel | default "Buy now" }}</a>
                 </div>
 

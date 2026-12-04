@@ -13,7 +13,7 @@ subheadline: "See how I structure skills for Spring Boot testing, so your coding
 bullets:
   - "The base decisions to make before an agent writes an integration test"
   - "The anatomy of one skill: SKILL.md and its reference files"
-  - "The seven testing skills I usually go with, and how fine to cut them"
+  - "The testing skills I usually go with, and how fine to cut them"
   - "Project or global: where the skills live and how your team gets them"
 
 # Second teaser in the sticky sidebar of blog posts
