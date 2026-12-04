@@ -20,8 +20,9 @@ rail:
     - { id: "track-record", label: "Track record" }
     - { id: "success", label: "Customer stories" }
     - { id: "voices", label: "Voices" }
-  ctaTitle: "How fast is your feedback today?"
-  ctaText: "We look at your build, tests and releases. You get at least one improvement in the first call."
+  ctaTitle: "Your yearly engineering inspection"
+  ctaText: "Your car gets a yearly inspection to stay on the road. Your Feedback Engine needs one too: a view from outside on build, tests and releases, so your engineering stays productive."
+  ctaButton: "Book Your Inspection"
 statusQuo:
   headline: "Software Development Status Quo in the Agentic World"
 imagine:
