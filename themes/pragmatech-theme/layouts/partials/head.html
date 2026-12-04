@@ -108,7 +108,7 @@
     <script src="{{ $leadJs.RelPermalink }}" defer></script>
     {{ end }}
 
-    {{ if in (slice "lp-bundle" "lp-blueprint" "course-landing") .Layout }}
+    {{ if or .IsHome (in (slice "lp-bundle" "lp-blueprint" "course-landing") .Layout) }}
     {{/* Preload the fonts: a late font swap moves the page content (layout shift). */}}
     {{ range slice "Inter-Regular" "Inter-Bold" }}
     <link rel="preload" href="{{ printf "fonts/inter/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>

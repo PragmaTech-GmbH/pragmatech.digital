@@ -1,7 +1,11 @@
 /* /home-engine/: additions to the current homepage styles. Typography and thin rules instead of icons. */
-/* Hero and both logo strips fit above the fold. */
-.he-fold { display:flex; flex-direction:column; min-height:calc(100svh - 5rem); }
-.he .home-hero { flex:1; min-height:0; }
+/* Desktop only: hero and both logo strips fit above the fold. Smaller screens use the natural height,
+   a layout that depends on the screen height moves content while the page loads. */
+.he .home-hero { min-height:0; }
+@media (min-width:1024px) {
+  .he-fold { display:flex; flex-direction:column; min-height:calc(100svh - 5rem); }
+  .he .home-hero { flex:1; }
+}
 .he .home-hero__content { padding-block:1.5rem; }
 .he .home-hero__works-with { margin-bottom:1rem; }
 .he .home-hero__title { margin-bottom:1rem; }
