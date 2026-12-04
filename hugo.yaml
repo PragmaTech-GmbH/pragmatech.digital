@@ -33,11 +33,13 @@ params:
     info: "info@pragmatech.digital"
     privacy: "info@pragmatech.digital"
     dpo: "info@pragmatech.digital"
-  # Header link to the lead magnet bundle (copy of the page: data/lead_bundle.yaml)
+  # Header button, the same on all pages
+  headerCta:
+    label: "Your Feedback Engine Inspection"
+    url: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
+  # Lead magnet bundle (copy of the page: data/lead_bundle.yaml)
   leadBundle:
     path: "lp/agentic-readiness-bundle/"
-    navLabel: "Agentic Development Readiness Bundle"
-    navBadge: "Free"
   webinarNav:
     path: "lp/agentic-testing-live-webinar/"
     label: "Webinar"
