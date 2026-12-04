@@ -115,12 +115,20 @@ test.describe("bundle landing page", () => {
   });
 
   test("header and footer link to the bundle", async ({ page }) => {
-    await page.goto("/");
+    // The homepage has its own header button, so the bundle button is checked on another page.
+    await page.goto("/about/");
     await expect(page.getByRole("link", { name: "Get the three free PDFs for engineering leaders" })).toBeVisible();
     await expect(page.locator('[data-lp="footer-covers"] img')).toHaveCount(3);
     const headerLink = page.locator("#navbar").getByRole("link", { name: /Agentic Development Readiness Bundle/ }).first();
     await headerLink.click();
     await expect(page).toHaveURL(new RegExp(`${publicPath}$`));
+  });
+
+  test("the homepage header offers the discovery call and the footer keeps the bundle", async ({ page }) => {
+    await page.goto("/");
+    const headerLink = page.locator("#navbar").getByRole("link", { name: /Inspect Your Feedback Engine/ }).first();
+    await expect(headerLink).toHaveAttribute("href", /cal\.com\/pragmatech\/pragmatech-discovery/);
+    await expect(page.getByRole("link", { name: "Get the three free PDFs for engineering leaders" })).toBeVisible();
   });
 
   test("is a standalone page with legal links only", async ({ page }) => {

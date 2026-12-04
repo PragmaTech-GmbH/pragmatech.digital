@@ -1,0 +1,127 @@
+# Homepage copy. Trust bar, books, KPIs and conferences come from data/homepage.yaml.
+heroes:
+  - key: "core"
+    label: "Current"
+    headline: "Your Life Insurance for Agentic Development:"
+    accent: "The Fast Feedback Engine."
+    lead: "PragmaTech enables engineering teams to achieve confidence in every commit through a fast and comprehensive safety net."
+    alt: "Made for Spring Boot. Features from your team and agents such as Claude Code, Codex and Copilot run through the Fast Feedback Engine: local verification, tests, regression and standards. Good features go to production, failing ones return to the team."
+heroCta: "Inspect Your Feedback Engine"
+inspectUrl: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
+inspectValue: "We find at least one improvement in the first call."
+solution:
+  statement: "This is what we help you achieve: a fast and comprehensive safety net, inside your code and your pipeline."
+rail:
+  items:
+    - { id: "reality", label: "Status quo" }
+    - { id: "north-star", label: "Our north star" }
+    - { id: "imagine", label: "Imagine your team" }
+    - { id: "solution", label: "The solution" }
+    - { id: "track-record", label: "Track record" }
+    - { id: "success", label: "Customer stories" }
+    - { id: "voices", label: "Voices" }
+  ctaTitle: "How fast is your feedback today?"
+  ctaText: "We look at your build, tests and releases. You get at least one improvement in the first call."
+statusQuo:
+  headline: "Software Development Status Quo in the Agentic World"
+imagine:
+  headline: "Imagine your engineering team"
+  items:
+    - { title: "Change without fear", icon: "shield" }
+    - { title: "Release anytime, fast", icon: "rocket" }
+    - { title: "Trust every green build", icon: "check" }
+    - { title: "Spend time on customer value", icon: "gem" }
+stories:
+  ImmoScout24:
+    headline: "From a 26 to a 12 minute build in 3 weeks"
+    text: "An abstract integration test class used @DirtiesContext and forced a new Spring context for every test. Each pull request waited 26 minutes on GitHub Actions. We removed it, changed dozens of integration tests to share one cached context, and cleaned up data setup so that state no longer leaks. A follow-up workshop gave the team the patterns and guardrails to keep the gain."
+  AboutBits:
+    headline: "From a 15 to a 3 minute build in 2 weeks"
+    text: "Resource-heavy integration tests and a test setup that could not run in parallel kept the suite sequential for 15 minutes on every push. We removed shared mutable state from the test setup and enabled JUnit parallelization across the integration tests. Developers now get feedback within a coffee break."
+digdir:
+  team: "Digdir"
+  logo: "images/clients/digdir.svg"
+  headline: "15 developers, advanced testing and faster delivery"
+  badges: ["15 developers", "2-day workshops"]
+  text: "In 2-day workshops with 15 developers, we focused on advanced testing concepts and patterns to make tests more trustworthy. We also improved the CI/CD pipeline and made Maven builds and tests fast, so that the team gets feedback sooner."
+  topics: ["Advanced testing concepts", "Testing patterns", "Improved CI/CD", "Fast Maven builds", "Fast tests"]
+boring:
+  line: "Make every deployment as boring as a"
+  command: "git commit"
+  detail: "Automated, routine, nothing to watch."
+courses:
+  headline: "Online Courses by PragmaTech"
+  items:
+    - { emblem: "tdd", title: "TDD with Spring Boot Done Right", text: "Build Spring Boot features test first, step by step.", url: "https://rieckpil.de/courses/tdd-with-spring-boot-done-right/" }
+    - { emblem: "masterclass", title: "Testing Spring Boot Applications Masterclass", text: "JUnit, Mockito, Testcontainers, LocalStack and Selenium in depth.", url: "https://rieckpil.de/testing-spring-boot-applications-masterclass/" }
+    - { emblem: "agentic", title: "Agentic Spring Boot Testing", text: "Reliable test suites with AI coding agents, with seven agent skills.", url: "/agentic-spring-boot-testing-course/" }
+reality:
+  kicker: "Your current reality"
+  headline: "AI made code generation cheap. Your quality standards are your safety net."
+  intro: "Any team can now produce code. What reaches production safely depends on the standards around it."
+  stages:
+    - name: "Build"
+      icon: "fa-solid fa-hammer"
+      line: "No standards, no structure"
+      items:
+        - { icon: "fa-solid fa-shuffle", label: "Each developer prompts differently" }
+        - { icon: "fa-solid fa-file-circle-question", label: "No shared project instructions" }
+        - { icon: "fa-solid fa-copy", label: "Weak patterns spread" }
+        - { icon: "fa-solid fa-hourglass-half", label: "Slow builds" }
+    - name: "Test"
+      icon: "fa-solid fa-vial"
+      line: "Green, but proves little"
+      items:
+        - { icon: "fa-solid fa-ghost", label: "Empty assertions" }
+        - { icon: "fa-solid fa-dice", label: "Flaky tests" }
+        - { icon: "fa-solid fa-weight-hanging", label: "Full context for everything" }
+        - { icon: "fa-solid fa-compass", label: "No test strategy" }
+    - name: "Deploy"
+      icon: "fa-solid fa-rocket"
+      line: "You deploy blindly"
+      items:
+        - { icon: "fa-solid fa-eye-slash", label: "Nobody knows what changed" }
+        - { icon: "fa-solid fa-layer-group", label: "Review overload" }
+        - { icon: "fa-solid fa-bomb", label: "Big risky releases" }
+        - { icon: "fa-solid fa-face-grimace", label: "Fear of Friday" }
+    - name: "Operate"
+      icon: "fa-solid fa-heart-pulse"
+      line: "Production finds your bugs"
+      items:
+        - { icon: "fa-solid fa-bell", label: "Customers report first" }
+        - { icon: "fa-solid fa-fire", label: "Firefighting" }
+        - { icon: "fa-solid fa-rotate-right", label: "The same bug returns" }
+        - { icon: "fa-solid fa-plug-circle-xmark", label: "No way to switch it off" }
+goal:
+  label: "Our north star"
+  mission: "Confidence in every commit"
+  explanation: "Confidence is not a final gate before the release. Each step from code to production adds to it or takes it away. A north star keeps every decision pointed the same way: can we trust this change?"
+  meaning:
+    - { icon: "fa-solid fa-pen-to-square", title: "Change without fear", text: "You can touch old code, because you learn quickly when you break it." }
+    - { icon: "fa-solid fa-circle-check", title: "Green means it works", text: "People believe the build, whether a person or an agent wrote the change." }
+    - { icon: "fa-solid fa-rocket", title: "Release on any day", text: "Shipping is a routine step and not an event." }
+  boring: "Make every deployment as boring as your morning coffee."
+story:
+  headline: "Who we are and where we come from"
+  intro: "Our founder Philip Riecks saw the same pattern in different companies: unreliable tests, slow feedback and little confidence at deployment time."
+  timeline:
+    - { icon: "fa-solid fa-code", title: "Developer", text: "Over 10 years on the JVM." }
+    - { icon: "fa-solid fa-screwdriver-wrench", title: "Consultant", text: "6 years inside more than 10 teams." }
+    - { icon: "fa-solid fa-pen-nib", title: "Teacher", text: "Blog, books and a testing academy." }
+    - { icon: "fa-solid fa-microphone", title: "Speaker", text: "More than 20 international talks." }
+    - { icon: "fa-solid fa-building", title: "PragmaTech", text: "Consulting, workshops, courses and tools." }
+success:
+  headline: "Customer Success Stories"
+  # Yearly value = minutes saved per build x pushes per day x working days / 60 x hourly rate.
+  assumptions: { pushesPerDay: 20, workingDays: 225, hourlyRate: 80 }
+  technologies: ["Java", "Spring Boot"]
+  builds:
+    - { team: "ImmoScout24", logo: "generated/images/clients/scout24.webp", before: 26, after: 12, change: "54% faster", text: "Tests share one cached Spring context. Done in 3 weeks, followed by a workshop so the team keeps the gain.", codeSize: "102k lines of code" }
+    - { team: "AboutBits", logo: "images/clients/aboutbits.jpg", before: 15, after: 3, change: "80% faster", text: "Test setup without shared mutable state, then JUnit parallelization. Done in 2 weeks.", codeSize: "134k lines of code" }
+  extenda:
+    team: "Extenda Retail"
+    logo: "generated/images/clients/extenda.webp"
+    headline: "Less fear of deployment"
+    text: "We introduced a shared library for feature flags, so the teams could roll out features step by step."
+  # Names from data/testimonials/consulting-comments.yaml, shown with photo and full quote.
+  people: ["Shayne Clausson", "Michael Wittig", "Declan Butler"]

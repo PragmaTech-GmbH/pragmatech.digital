@@ -1,3 +1,253 @@
 {{ define "main" }}
-{{ partial "home/variant-a.html" . }}
+{{/* Homepage. Copy: data/landing.yaml. Styles and animation: assets/home/. */}}
+{{ $engine := hugo.Data.landing }}
+{{ $story := hugo.Data.landing }}
+{{ $home := hugo.Data.homepage }}
+{{ $css := resources.Get "home/landing.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+<section data-variant="a" class="home-scale he">
+    <div class="he-fold">
+    {{ range $index, $hero := $engine.heroes }}
+    <section class="home-hero hero-pattern relative overflow-hidden">
+        <div class="home-hero__content relative max-w-7xl 2xl:max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+                <div class="lg:col-span-6 2xl:col-span-5">
+                    <h1 class="home-hero__title text-4xl md:text-5xl 2xl:text-6xl font-bold text-white mb-4 md:mb-6 leading-[1.05]">
+                        {{ .headline }} <span class="bg-gradient-to-r from-brand-400 to-emerald-400 text-transparent bg-clip-text">{{ .accent }}</span>
+                    </h1>
+                    <h2 class="home-hero__lead text-base md:text-xl text-slate-300 mb-6 md:mb-8 max-w-2xl leading-relaxed font-normal">{{ .lead }}</h2>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                        <a href="{{ $engine.inspectUrl }}" target="_blank" rel="noopener" class="home-hero__cta cta-primary relative gap-2 inline-flex items-center justify-center bg-gradient-to-r from-brand-600 to-brand-500 text-white px-8 py-4 rounded-lg font-bold text-lg shadow-lg shadow-brand-500/20"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-5.2-5.2M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>{{ $engine.heroCta }}<span class="he-cta-badge absolute -top-2 -right-2 bg-yellow-400 text-yellow-900 text-[0.625rem] font-bold px-1.5 py-0.5 rounded-full shadow-sm">Free</span></a>
+                    </div>
+                    <p class="he-value">{{ $engine.inspectValue }}</p>
+                </div>
+                <div class="lg:col-span-6 2xl:col-span-7">
+                    <canvas class="he-loop" data-loop="{{ .key }}" role="img" aria-label="{{ .alt }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <div class="home-trust">
+        <div class="home-trust__inner">
+            <p class="home-trust__label">{{ $home.hero.trustLabel }}</p>
+            <div class="home-trust__logos">
+                {{ range $home.trustLogos }}{{ if not (in (slice "vmware.webp" "widdix.webp") .file) }}
+                <img src="/generated/images/{{ .file }}" {{ partial "home/image-size.html" (printf "generated/images/%s" .file) }} alt="{{ .name }}" class="w-auto" style="--logo-scale:{{ .scale | default 1 }}">
+                {{ end }}{{ end }}
+            </div>
+        </div>
+        <div class="home-trust__inner">
+            <p class="home-trust__label">Where you find us</p>
+            <div class="home-trust__logos">
+                {{ with $home.authority.mvpBadge }}<img src="{{ .image }}" {{ partial "home/image-size.html" .image }} alt="{{ .alt }}" class="w-auto">{{ end }}
+                {{ range $home.authority.conferences }}<img src="{{ .file }}" {{ partial "home/image-size.html" .file }} alt="{{ .name }}" class="w-auto">{{ end }}
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    {{ partial "home/banner.html" . }}
+
+    <div class="home-layout">
+        <aside class="home-layout__rail" aria-label="Page sections">
+            <div class="home-rail">
+                <ol class="home-rail__list">
+                    {{ range $engine.rail.items }}<li><a class="home-rail__link" href="#{{ .id }}" data-spy="{{ .id }}">{{ .label }}</a></li>{{ end }}
+                </ol>
+                <div class="home-rail__cta">
+                    <p class="home-rail__cta-title">{{ $engine.rail.ctaTitle }}</p>
+                    <p class="home-rail__cta-text">{{ $engine.rail.ctaText }}</p>
+                    <a href="{{ $engine.inspectUrl }}" target="_blank" rel="noopener" class="home-rail__cta-button he-rail-button relative"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-5.2-5.2M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg><span>Inspect Now</span><span class="he-cta-badge absolute -top-2 -right-2 bg-yellow-400 text-yellow-900 text-[0.625rem] font-bold px-1.5 py-0.5 rounded-full shadow-sm">Free</span></a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="home-layout__main">
+            <section id="reality">
+                <div class="px-4 sm:px-6">
+                    <h2 class="he-title he-title--large">{{ $engine.statusQuo.headline }}</h2>
+                    <p class="he-lead">{{ $story.reality.headline }}</p>
+                    {{ range $story.reality.stages }}
+                    <div class="he-stage">
+                        <div>
+                            {{ partial "home/abstract.html" .name }}
+                            <h3 class="he-stage__name">{{ cond (eq .name "Build") "Develop" .name }}</h3>
+                            <p class="he-stage__line he-stage__line--bad">{{ .line }}</p>
+                        </div>
+                        <ul class="he-list he-list--bad">{{ range .items }}<li><span>{{ .label }}</span></li>{{ end }}</ul>
+                    </div>
+                    {{ end }}
+                </div>
+            </section>
+
+            <section id="north-star">
+                <div class="px-4 sm:px-6">
+                    <svg class="he-star" viewBox="0 0 48 48" aria-hidden="true">
+                        <defs><linearGradient id="he-gold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/>
+                        </linearGradient></defs>
+                        <path d="M24 0l5 19 19 5-19 5-5 19-5-19-19-5 19-5z" fill="url(#he-gold)"/>
+                    </svg>
+                    <p class="he-eyebrow">{{ $story.goal.label }}</p>
+                    <h2 class="he-title he-title--large">{{ $story.goal.mission }}</h2>
+                    <p class="he-lead">{{ $story.goal.explanation }}</p>
+                </div>
+            </section>
+
+            <section id="imagine">
+                <div class="px-4 sm:px-6">
+                    <h2 class="he-title he-title--large">{{ $engine.imagine.headline }}</h2>
+                    <div class="he-imagine">
+                        {{ range $engine.imagine.items }}
+                        <div>
+                            <h3>{{ .title }}</h3>
+                            <svg class="he-abstract he-abstract--gold" viewBox="0 0 96 96" aria-hidden="true">
+                                {{ if eq .icon "shield" }}<path d="M48 8L16 20v24c2 22 14 36 32 44 18-8 30-22 32-44V20L60 12"/><path d="M32 48l12 12 24-28"/><circle cx="48" cy="80" r="3.5" class="he-abstract__solid"/><path d="M26 28v18c1 10 5 18 10 23" class="he-abstract__soft" stroke-dasharray="2 9"/>
+                                {{ else if eq .icon "rocket" }}<path d="M12 84C22 62 34 52 72 22"/><path d="M52 18l24 0-2 24"/><circle cx="76" cy="18" r="7" class="he-abstract__solid"/><path d="M10 60l18-16M36 86l16-16" class="he-abstract__soft" stroke-dasharray="2 9"/>
+                                {{ else if eq .icon "check" }}<path d="M78 30a36 36 0 1 0 6 20"/><path d="M30 48l16 16 42-48"/><circle cx="48" cy="48" r="44" class="he-abstract__soft" stroke-dasharray="2 10"/>
+                                {{ else }}<path d="M48 84L10 38l16-22h44l16 22-38 46"/><path d="M10 38h76M34 38l14 46 14-46-14-22z"/><rect x="80" y="8" width="10" height="10" class="he-abstract__solid"/><path d="M8 70l12-8" class="he-abstract__soft"/>{{ end }}
+                            </svg>
+                        </div>
+                        {{ end }}
+                    </div>
+                    {{ with $engine.boring }}<p class="he-statement">{{ .line }} <code>{{ .command }}</code>.<span class="he-statement__detail">{{ .detail }}</span></p>{{ end }}
+                </div>
+            </section>
+
+            {{ with $home.fastFeedback }}
+            <section id="solution">
+                <div class="px-4 sm:px-6">
+                    <p class="he-eyebrow">{{ .eyebrow }}</p>
+                    <h2 class="he-title">{{ .headline }}</h2>
+                    <p class="he-lead">{{ .subheadline }}</p>
+                    <p class="he-lead"><strong>{{ $engine.solution.statement }}</strong></p>
+                    <video class="w-full h-auto block rounded-xl ring-1 ring-slate-200 my-8" width="1200" height="675"
+                           muted loop playsinline preload="metadata" poster="/generated/images/lp/feedback-engine-poster.webp"
+                           aria-label="{{ .imageAlt }}" data-scroll-video>
+                        <source src="/videos/feedback-engine.webm" type="video/webm">
+                        <source src="/videos/feedback-engine.mp4" type="video/mp4">
+                    </video>
+                    <h3 class="he-subtitle">{{ .doraLabel }}</h3>
+                    <p class="he-lead">{{ .doraIntro }}</p>
+                    <picture>
+                        <source srcset="/generated/images/lp/dora-core-summary.webp" type="image/webp">
+                        <img src="/images/lp/dora-core-summary.png" alt="{{ .doraImageAlt }}" class="w-full h-auto my-8">
+                    </picture>
+                    <div class="he-columns">{{ range .doraPoints }}<div><p>{{ . }}</p></div>{{ end }}</div>
+                </div>
+            </section>
+            {{ end }}
+
+            <section id="track-record">
+                <div class="px-4 sm:px-6">
+                    <h2 class="he-title">{{ $home.authority.headline }}</h2>
+                    <p class="he-lead">{{ $story.story.intro }}</p>
+                    <div class="grid md:grid-cols-3 gap-8 my-8">
+                        <figure>
+                            <img src="/generated/images/rieckpil-speaker.webp" alt="{{ $home.authority.imageAlt }}" class="w-full h-auto rounded-xl" loading="eager">
+                            <figcaption class="he-note">{{ $home.authority.imageSubtitle }}</figcaption>
+                        </figure>
+                        <ul class="md:col-span-2 he-list">
+                            {{ range $home.authority.bullets }}<li><strong>{{ .title }}:</strong> {{ .text }}</li>{{ end }}
+                        </ul>
+                    </div>
+                    <dl class="he-figures">{{ range $home.authority.kpis }}<div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>{{ end }}</dl>
+                    <div class="he-books">
+                        <h3 class="he-subtitle">{{ $home.authority.booksSectionHeadline }}</h3>
+                        <div class="he-books__grid">
+                            {{ range $home.authority.books }}
+                            <a href="{{ .link }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener noreferrer"{{ end }} class="he-books__book">
+                                <img src="/generated/images/books/{{ path.BaseName .cover }}.webp" alt="{{ .title }}">
+                                <h4>{{ .title }}</h4>
+                                <p>{{ .subtitle }}</p>
+                            </a>
+                            {{ end }}
+                        </div>
+                    </div>
+                    <div class="he-books">
+                        <h3 class="he-subtitle">{{ $engine.courses.headline }}</h3>
+                        <div class="he-books__grid">
+                            {{ range $engine.courses.items }}
+                            <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }} class="he-books__book he-books__book--course">
+                                <img src="/images/courses/terminal-{{ .emblem }}.svg" alt="" width="240" height="170">
+                                <h4>{{ .title }}</h4>
+                                <p>{{ .text }}</p>
+                            </a>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="success">
+                <div class="px-4 sm:px-6">
+                    <h2 class="he-title">{{ $story.success.headline }}</h2>
+                    {{ $assumptions := $story.success.assumptions }}
+                    {{ range $story.success.builds }}
+                    {{ $yearlyValue := mul (div (mul (sub .before .after) $assumptions.pushesPerDay $assumptions.workingDays) 60.0) $assumptions.hourlyRate }}
+                    <article class="he-case">
+                        <img src="{{ .logo | relURL }}" alt="{{ .team }}" class="h-9 w-auto">
+                        <ul class="he-badges"><li><i class="fa-brands fa-java" aria-hidden="true"></i>Java</li><li><img src="/generated/images/logos/spring.webp" alt="" width="20" height="20">Spring Boot</li><li>{{ .codeSize }}</li><li>One team</li></ul>
+                        {{ $copy := index $engine.stories .team }}
+                        <h3 class="he-subtitle">{{ $copy.headline }}</h3>
+                        <dl class="he-figures">
+                            <div><dt>{{ .before }} &rarr; {{ .after }} min</dt><dd>Build time, {{ .change }}</dd></div>
+                            <div><dt>€{{ math.Round (div $yearlyValue 1000) }}k</dt><dd>Developer time enabled per year</dd></div>
+                        </dl>
+                        <p>{{ $copy.text }}</p>
+                        <p class="he-note">Estimate: {{ sub .before .after }} min saved per build x {{ $assumptions.pushesPerDay }} pushes per day x {{ $assumptions.workingDays }} working days x €{{ $assumptions.hourlyRate }} per hour.</p>
+                    </article>
+                    {{ end }}
+                    {{ with $engine.digdir }}
+                    <article class="he-case">
+                        <img src="{{ .logo | relURL }}" alt="{{ .team }}" class="h-9 w-auto">
+                        <ul class="he-badges"><li><i class="fa-brands fa-java" aria-hidden="true"></i>Java</li><li><img src="/generated/images/logos/spring.webp" alt="" width="20" height="20">Spring Boot</li>{{ range .badges }}<li>{{ . }}</li>{{ end }}</ul>
+                        <h3 class="he-subtitle">{{ .headline }}</h3>
+                        <p>{{ .text }}</p>
+                        <ul class="he-list he-list--good he-list--topics">{{ range .topics }}<li>{{ . }}</li>{{ end }}</ul>
+                    </article>
+                    {{ end }}
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        {{ range $name := $story.success.people }}
+                        {{ range where (index hugo.Data.testimonials "consulting-comments") "person" $name }}
+                        <figure class="he-quote">
+                            <blockquote>{{ .text }}</blockquote>
+                            <figcaption>
+                                <img src="/generated/images/testimonials/{{ .photo }}" alt="">
+                                <span><a href="{{ .linkedin }}" target="_blank" rel="noopener">{{ .person }}</a><br>{{ with .position }}{{ . }}, {{ end }}{{ .company }}</span>
+                            </figcaption>
+                        </figure>
+                        {{ end }}
+                        {{ end }}
+                    </div>
+                </div>
+            </section>
+
+            <section id="voices">
+                <div class="px-4 sm:px-6">
+                    <h2 class="he-title">From our talks and sessions</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        {{ range where (index hugo.Data.testimonials "training-comments") "photo" "!=" nil }}
+                        <figure class="he-quote">
+                            <blockquote>{{ .text }}</blockquote>
+                            <figcaption>
+                                <img src="/generated/images/testimonials/{{ .photo }}" alt="">
+                                <span><a href="{{ .linkedin }}" target="_blank" rel="noopener">{{ .person }}</a><br>{{ with .position }}{{ . }}, {{ end }}{{ .company }}</span>
+                            </figcaption>
+                        </figure>
+                        {{ end }}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</section>
+
+{{ $js := resources.Get "home/landing.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}
