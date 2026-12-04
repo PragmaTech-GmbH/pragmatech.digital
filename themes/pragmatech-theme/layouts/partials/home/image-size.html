@@ -1,0 +1,8 @@
+{{- /* Width and height of a file in static/, so that the browser reserves the space before the image loads
+      (no layout shift). Hugo cannot read the size of SVG files. */ -}}
+{{- $attributes := "" -}}
+{{- $file := printf "static/%s" (strings.TrimPrefix "/" .) -}}
+{{- if and (not (hasSuffix $file ".svg")) (fileExists $file) -}}
+{{- with imageConfig $file }}{{ $attributes = printf "width=\"%d\" height=\"%d\"" .Width .Height }}{{ end -}}
+{{- end -}}
+{{- return ($attributes | safeHTMLAttr) -}}

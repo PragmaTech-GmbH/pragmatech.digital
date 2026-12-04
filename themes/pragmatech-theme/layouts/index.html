@@ -35,15 +35,15 @@
             <p class="home-trust__label">{{ $home.hero.trustLabel }}</p>
             <div class="home-trust__logos">
                 {{ range $home.trustLogos }}{{ if not (in (slice "vmware.webp" "widdix.webp") .file) }}
-                <img src="/generated/images/{{ .file }}" alt="{{ .name }}" class="w-auto" style="--logo-scale:{{ .scale | default 1 }}">
+                <img src="/generated/images/{{ .file }}" {{ partial "home/image-size.html" (printf "generated/images/%s" .file) }} alt="{{ .name }}" class="w-auto" style="--logo-scale:{{ .scale | default 1 }}">
                 {{ end }}{{ end }}
             </div>
         </div>
         <div class="home-trust__inner">
             <p class="home-trust__label">Where you find us</p>
             <div class="home-trust__logos">
-                {{ with $home.authority.mvpBadge }}<img src="{{ .image }}" alt="{{ .alt }}" class="w-auto">{{ end }}
-                {{ range $home.authority.conferences }}<img src="{{ .file }}" alt="{{ .name }}" class="w-auto">{{ end }}
+                {{ with $home.authority.mvpBadge }}<img src="{{ .image }}" {{ partial "home/image-size.html" .image }} alt="{{ .alt }}" class="w-auto">{{ end }}
+                {{ range $home.authority.conferences }}<img src="{{ .file }}" {{ partial "home/image-size.html" .file }} alt="{{ .name }}" class="w-auto">{{ end }}
             </div>
         </div>
     </div>
