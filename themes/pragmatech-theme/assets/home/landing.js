@@ -4,9 +4,9 @@
 // Good changes go to production, a failing change goes back to its author with the reason.
 const createFlow = (canvas, reducedMotion) => {
     const context = canvas.getContext('2d');
-    // All coordinates below are on a 1000 x 700 board that scales with the canvas.
+    // All coordinates below are on a 1000 x 540 board that scales with the canvas.
     const boardWidth = 1000;
-    const boardHeight = 700;
+    const boardHeight = 540;
     const colors = {
         grid: '#1b2740', panel: '#0f172a', line: '#334155', muted: '#94a3b8', text: '#cbd5e1', white: '#f8fafc',
         blue: '#38bdf8', green: '#34d399', red: '#fb7185', greenPanel: '#0c2a24', redPanel: '#331827',
@@ -222,21 +222,6 @@ const createFlow = (canvas, reducedMotion) => {
                 tag(change, engine[0] + 160 + share * 220, engine[1], colors.green, 1 - clamp((since - 0.55) / 0.25));
             }
         }
-
-        // Feedback log: the latest results, newest first.
-        box(500, 624, 928, 124, colors.panel, colors.line, 0, 14);
-        const newest = decided ? current : current - 1;
-        [0, 1, 2].forEach((row) => {
-            const entry = at(newest - row);
-            const bad = entry.failsAt !== undefined;
-            const y = 592 + row * 32;
-            context.globalAlpha = 1 - row * 0.28;
-            text(bad ? '✕' : '✓', 66, y, bad ? colors.red : colors.green, 20);
-            text(entry.label, 92, y + 1, colors.white, 18, mono, 'left');
-            const message = bad ? `${entry.reason}, sent back` : 'all checks passed, shipped';
-            text(message, 940, y + 1, bad ? colors.red : colors.green, 18, mono, 'right', 400);
-        });
-        context.globalAlpha = 1;
     };
 
     const resize = () => {

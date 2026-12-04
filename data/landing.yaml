@@ -5,7 +5,7 @@ heroes:
     headline: "Your Life Insurance for Agentic Development:"
     accent: "The Fast Feedback Engine."
     lead: "PragmaTech enables engineering teams to achieve confidence in every commit through a fast and comprehensive safety net."
-    alt: "Made for Spring Boot. Features from your team and agents such as Claude Code, Codex and Copilot run through the Fast Feedback Engine: local verification, tests, regression and standards. Good features go to production, failing ones return with the reason."
+    alt: "Made for Spring Boot. Features from your team and agents such as Claude Code, Codex and Copilot run through the Fast Feedback Engine: local verification, tests, regression and standards. Good features go to production, failing ones return to the team."
 heroCta: "Inspect Your Feedback Engine"
 inspectUrl: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
 inspectValue: "We find at least one improvement in the first call."
