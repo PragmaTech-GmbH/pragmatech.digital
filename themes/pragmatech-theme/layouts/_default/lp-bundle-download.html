@@ -2,7 +2,7 @@
 {{/* Download page that the MailerLite email links to. Matomo cannot see a click from an email
      straight to a PDF, but enableLinkTracking (partials/analytics.html) counts the PDF clicks
      here as downloads. Not access protection: everyone with the URL can open it. */}}
-{{ $bundle := site.Data.lead_bundle }}
+{{ $bundle := hugo.Data.lead_bundle }}
 {{ $page := $bundle.download }}
 {{ if .Params.confirmationPage }}{{ $page = merge $page $bundle.confirmed }}{{ end }}
 <section class="relative overflow-hidden bg-white border-b border-slate-200">

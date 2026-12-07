@@ -4,7 +4,7 @@ description: "Practical articles on testing Java and Spring Boot applications, f
 cascade:
   - hideBanner: true
   # Each post also gets a Markdown copy (index.md) for AI tools
-  - _target:
+  - target:
       kind: page
     outputs: ["html", "markdown"]
 ---

@@ -3,8 +3,8 @@
   from the "authority" block in data/homepage.yaml, so the homepage and this page stay in sync.
   The label above the headline comes from data/about.yaml.
 */}}
-{{ $director := site.Data.about.director }}
-{{ with site.Data.homepage.authority }}
+{{ $director := hugo.Data.about.director }}
+{{ with hugo.Data.homepage.authority }}
 <section class="py-16 md:py-20 bg-white" aria-labelledby="director-title" data-about="director">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-12">

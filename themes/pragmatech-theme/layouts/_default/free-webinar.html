@@ -112,7 +112,7 @@
 </section>
 
 <!-- Company Logos -->
-{{ $webinarClients := index .Site.Data "webinar-clients" }}
+{{ $webinarClients := index hugo.Data "webinar-clients" }}
 {{ if $webinarClients }}
 <section class="py-10 bg-slate-800/50 border-t border-slate-800">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -259,10 +259,10 @@
 </section>
 
 <!-- Testimonials -->
-{{ $testimonials := index .Site.Data.testimonials "webinar-comments" }}
+{{ $testimonials := index hugo.Data.testimonials "webinar-comments" }}
 {{ if not $testimonials }}
-    {{ $testimonials = index .Site.Data.testimonials "workshop-comments" }}
-    {{ range index .Site.Data.testimonials "consulting-comments" }}
+    {{ $testimonials = index hugo.Data.testimonials "workshop-comments" }}
+    {{ range index hugo.Data.testimonials "consulting-comments" }}
         {{ $testimonials = $testimonials | append . }}
     {{ end }}
 {{ end }}
@@ -814,7 +814,7 @@
             </div>
 
             <!-- Social validation -->
-            {{ $webinarClients := index .Site.Data "webinar-clients" }}
+            {{ $webinarClients := index hugo.Data "webinar-clients" }}
             {{ if $webinarClients }}
             <p class="text-slate-500 text-sm mt-8">
                 Used by teams at

@@ -3,7 +3,7 @@
   the covers and the form are the same partials as on the bundle landing page (layout: lp-bundle).
   assets/js/lead-bundle.js finds the form through the lead-bundle-* ids: use only one form per page.
 */}}
-{{ $bundle := site.Data.lead_bundle }}
+{{ $bundle := hugo.Data.lead_bundle }}
 <section class="blog-signup" id="blog-signup" aria-labelledby="blog-signup-title">
     <h2 class="blog-signup__title" id="blog-signup-title"><span>{{ $bundle.blog.signup.title }}</span></h2>
     <p class="blog-signup__text">{{ $bundle.blog.signup.text }}</p>

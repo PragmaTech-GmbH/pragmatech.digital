@@ -13,7 +13,7 @@
 }}
 
 {{ if .IsPage }}
-    {{ $author := index site.Data.authors (.Params.author | default "philip") }}
+    {{ $author := index hugo.Data.authors (.Params.author | default "philip") }}
     {{ $shareImage := partial "blog/share-image.html" . }}
     {{ if not .Params.share_image }}
     <meta property="og:image:width" content="1200">

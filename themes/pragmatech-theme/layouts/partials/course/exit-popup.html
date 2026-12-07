@@ -1,7 +1,7 @@
 {{/* Exit intent popup: a small version of the skills blueprint landing page, with the same signup form.
      exit-popup.js opens it when the mouse leaves the window at the top, at most once every 7 days.
      Copy: data/lead_skills_blueprint.yaml. The form uses the lead-bundle-* ids: use only one form per page. */}}
-{{ $data := site.Data.lead_skills_blueprint }}
+{{ $data := hugo.Data.lead_skills_blueprint }}
 <dialog class="exit-popup" data-exit-popup data-campaign="{{ $data.campaign }}" aria-labelledby="exit-popup-title">
     <button type="button" class="exit-popup__close" data-exit-popup-close aria-label="Close">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2.5" d="M6 6l12 12M18 6L6 18"/></svg>
