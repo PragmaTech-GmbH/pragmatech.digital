@@ -1,6 +1,6 @@
 {{/* Teaser of the 3-PDF bundle in the sticky right bar: text and covers, no form. It links to the
      landing page. Copy and covers: data/lead_bundle.yaml */}}
-{{ $bundle := site.Data.lead_bundle }}
+{{ $bundle := hugo.Data.lead_bundle }}
 <div class="blog-promo">
     <p class="blog-promo__eyebrow">{{ $bundle.badge }}</p>
     <p class="blog-promo__title">{{ $bundle.blog.sidebar.title }}</p>
@@ -15,7 +15,7 @@
 {{/* Teaser of the skills blueprint: file tree of one skill, toolbox and coding agents. It is the
      part of the sidebar that stays visible while the reader scrolls.
      Copy: data/lead_skills_blueprint.yaml */}}
-{{ $blueprint := site.Data.lead_skills_blueprint }}
+{{ $blueprint := hugo.Data.lead_skills_blueprint }}
 <div class="blog-promo blog-promo--sticky">
     <p class="blog-promo__eyebrow">{{ $blueprint.blog.sidebar.eyebrow }}</p>
     <p class="blog-promo__title">{{ $blueprint.blog.sidebar.title }}</p>

@@ -110,11 +110,11 @@
         </div>
 
         <!-- Testimonials -->
-        {{ if index .Site.Data.testimonials "workshop-comments" }}
+        {{ if index hugo.Data.testimonials "workshop-comments" }}
         <div class="mb-20 mt-16">
             <h2 class="text-2xl font-bold mb-6 text-white">What Participants Say</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {{ range index .Site.Data.testimonials "workshop-comments" }}
+                {{ range index hugo.Data.testimonials "workshop-comments" }}
                 {{ partial "testimonial-card.html" (dict "testimonial" . "style" "default" "showStars" false) }}
                 {{ end }}
             </div>

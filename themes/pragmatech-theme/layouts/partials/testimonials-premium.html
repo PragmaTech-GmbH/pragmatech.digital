@@ -10,7 +10,7 @@
 
         <!-- Testimonial cards -->
         <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            {{ range index $.Site.Data.testimonials "consulting-comments" }}
+            {{ range index hugo.Data.testimonials "consulting-comments" }}
             {{ partial "testimonial-card.html" (dict "testimonial" . "style" "premium" "showStars" false "showLogo" true) }}
             {{ end }}
         </div>

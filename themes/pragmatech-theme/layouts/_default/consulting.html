@@ -131,7 +131,7 @@
 </section>
 
 <!-- Testimonials -->
-{{ if index .Site.Data.testimonials "consulting-comments" }}
+{{ if index hugo.Data.testimonials "consulting-comments" }}
 <section class="py-16 bg-slate-900">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
@@ -142,7 +142,7 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {{ range index .Site.Data.testimonials "consulting-comments" }}
+            {{ range index hugo.Data.testimonials "consulting-comments" }}
             {{ partial "testimonial-card.html" (dict "testimonial" . "style" "default" "showStars" true) }}
             {{ end }}
         </div>

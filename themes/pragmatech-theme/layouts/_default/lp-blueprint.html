@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{/* Landing page of the skills blueprint: hero with signup form, a drawing of the blueprint
      and a toolbox of the skills. All copy lives in data/lead_skills_blueprint.yaml. */}}
-{{ $data := site.Data.lead_skills_blueprint }}
+{{ $data := hugo.Data.lead_skills_blueprint }}
 
 <section class="blueprint-grid">
     {{/* Brand mark without a link: the only way forward on this page is the form. */}}

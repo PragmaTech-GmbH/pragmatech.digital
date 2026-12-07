@@ -1,4 +1,4 @@
-{{- $author := index site.Data.authors (.Params.author | default "philip") -}}
+{{- $author := index hugo.Data.authors (.Params.author | default "philip") -}}
 # {{ .Title }}
 
 - Author: {{ $author.name }}

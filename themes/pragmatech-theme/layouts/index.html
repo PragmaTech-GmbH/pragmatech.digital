@@ -12,7 +12,7 @@
     <section class="home-hero hero-pattern relative overflow-hidden">
         <div class="home-hero__content relative max-w-7xl 2xl:max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-                <div class="lg:col-span-6 2xl:col-span-5">
+                <div class="lg:col-span-6">
                     <h1 class="home-hero__title text-4xl md:text-5xl 2xl:text-6xl font-bold text-white mb-4 md:mb-6 leading-[1.05]">
                         {{ .headline }} <span class="bg-gradient-to-r from-brand-400 to-emerald-400 text-transparent bg-clip-text">{{ .accent }}</span>
                     </h1>
@@ -22,7 +22,7 @@
                     </div>
                     <p class="he-value">{{ $engine.inspectValue }}</p>
                 </div>
-                <div class="lg:col-span-6 2xl:col-span-7">
+                <div class="lg:col-span-6">
                     <canvas class="he-loop" data-loop="{{ .key }}" role="img" aria-label="{{ .alt }}"></canvas>
                 </div>
             </div>
@@ -34,16 +34,9 @@
         <div class="home-trust__inner">
             <p class="home-trust__label">{{ $home.hero.trustLabel }}</p>
             <div class="home-trust__logos">
-                {{ range $home.trustLogos }}{{ if not (in (slice "vmware.webp" "widdix.webp") .file) }}
+                {{ range $home.trustLogos }}{{ if not (in (slice "vmware.webp" "widdix.webp" "extenda.webp") .file) }}
                 <img src="/generated/images/{{ .file }}" {{ partial "home/image-size.html" (printf "generated/images/%s" .file) }} alt="{{ .name }}" class="w-auto" style="--logo-scale:{{ .scale | default 1 }}">
                 {{ end }}{{ end }}
-            </div>
-        </div>
-        <div class="home-trust__inner">
-            <p class="home-trust__label">Where you find us</p>
-            <div class="home-trust__logos">
-                {{ with $home.authority.mvpBadge }}<img src="{{ .image }}" {{ partial "home/image-size.html" .image }} alt="{{ .alt }}" class="w-auto">{{ end }}
-                {{ range $home.authority.conferences }}<img src="{{ .file }}" {{ partial "home/image-size.html" .file }} alt="{{ .name }}" class="w-auto">{{ end }}
             </div>
         </div>
     </div>
@@ -156,6 +149,13 @@
                         </ul>
                     </div>
                     <dl class="he-figures">{{ range $home.authority.kpis }}<div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>{{ end }}</dl>
+                    <div class="he-venues">
+                        <h3 class="he-subtitle">Where you find us</h3>
+                        <div class="he-venues__logos">
+                            {{ with $home.authority.mvpBadge }}<img src="{{ .image }}" {{ partial "home/image-size.html" .image }} alt="{{ .alt }}" loading="lazy">{{ end }}
+                            {{ range $home.authority.conferences }}<img src="{{ .file }}" {{ partial "home/image-size.html" .file }} alt="{{ .name }}" loading="lazy">{{ end }}
+                        </div>
+                    </div>
                     <div class="he-books">
                         <h3 class="he-subtitle">{{ $home.authority.booksSectionHeadline }}</h3>
                         <div class="he-books__grid">

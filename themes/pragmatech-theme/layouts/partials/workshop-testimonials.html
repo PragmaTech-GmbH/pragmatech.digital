@@ -9,7 +9,7 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {{ range first 3 (index $.Site.Data.testimonials "workshop-comments") }}
+            {{ range first 3 (index hugo.Data.testimonials "workshop-comments") }}
             {{ partial "testimonial-card.html" (dict "testimonial" . "style" "default" "showStars" true) }}
             {{ end }}
         </div>

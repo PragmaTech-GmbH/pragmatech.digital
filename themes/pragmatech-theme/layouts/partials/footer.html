@@ -45,7 +45,7 @@
                 <a href="{{ .Site.Params.leadBundle.path | relURL }}" class="group block" aria-label="Get the three free PDFs for engineering leaders">
                     <!-- The same grouped covers as on the bundle landing page -->
                     <div data-lp="footer-covers" class="mb-3 transform group-hover:-translate-y-0.5 transition-transform duration-500 ease-out">
-                        {{ partial "lp-bundle/cover-stack.html" (dict "covers" site.Data.lead_bundle.covers "class" "max-w-[15rem]" "loading" "lazy") }}
+                        {{ partial "lp-bundle/cover-stack.html" (dict "covers" hugo.Data.lead_bundle.covers "class" "max-w-[15rem]" "loading" "lazy") }}
                     </div>
 
                     <!-- CTA link below the covers -->

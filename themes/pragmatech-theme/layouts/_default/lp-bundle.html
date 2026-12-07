@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{/* 3-PDF bundle landing page: copy and covers in the left two thirds, signup form in the
      right third. All copy lives in data/lead_bundle.yaml. */}}
-{{ $bundle := site.Data.lead_bundle }}
+{{ $bundle := hugo.Data.lead_bundle }}
 <section class="lp-fit-screen relative overflow-hidden bg-white min-h-[calc(100dvh-4rem)] flex flex-col justify-center">
     <div class="absolute inset-0 bg-gradient-to-br from-white via-brand-50/40 to-white pointer-events-none"></div>
 

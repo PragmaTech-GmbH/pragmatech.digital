@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{/* Download and confirmation page of the skills blueprint. Matomo counts the PDF click as a
      download (enableLinkTracking). Not access protection: everyone with the URL can open it. */}}
-{{ $blueprint := site.Data.lead_skills_blueprint }}
+{{ $blueprint := hugo.Data.lead_skills_blueprint }}
 {{ $page := $blueprint.download }}
 {{ if .Params.confirmationPage }}{{ $page = merge $page $blueprint.confirmed }}{{ end }}
 {{ $cover := $blueprint.cover }}
