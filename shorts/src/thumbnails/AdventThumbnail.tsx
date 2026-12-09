@@ -8,6 +8,8 @@ export type TerminalEntry = {
   label: string;
   // Large green result line, max. 29 characters
   result: string;
+  // Colour of the result line, default green. For example red for an error.
+  resultColor?: string;
 };
 
 export type ThumbnailProps = {
@@ -22,7 +24,51 @@ export type ThumbnailProps = {
   // Optional word on the image (max. 14 characters), in the colour `imageLabelColor`
   imageLabel?: string;
   imageLabelColor?: string;
+  // ... or a white card with a logo (from public/) on the left and up to 2 before/after numbers on the right.
+  // Wins over `terminal`, `image` wins over both.
+  logoCard?: LogoCard;
 };
+
+export type LogoCard = {
+  src: string;
+  // `from` in red, `to` in green, max. 6 characters each. `label` is a small line below, max. 16 characters.
+  stats: Array<{ from: string; to: string; label: string }>;
+};
+
+const LogoCardGraphic: React.FC<{ card: LogoCard }> = ({ card }) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: 80,
+      top: 820,
+      width: 920,
+      height: 460,
+      boxSizing: 'border-box',
+      borderRadius: 30,
+      background: colors.white,
+      border: `5px solid ${colors.amber}`,
+      boxShadow: '0 0 90px rgba(237, 178, 0, 0.35)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: '0 44px 0 30px',
+    }}
+  >
+    <Img src={staticFile(card.src)} style={{ height: 360, width: 'auto', display: 'block' }} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 34, alignItems: 'center', width: 420 }}>
+      {card.stats.map(({ from, to, label }) => (
+        <div key={label} style={{ textAlign: 'center', lineHeight: 1 }}>
+          <div style={{ fontSize: from.length + to.length <= 4 ? 120 : 56, letterSpacing: -2, whiteSpace: 'pre' }}>
+            <span style={{ color: colors.red }}>{from}</span>
+            <span style={{ color: '#94a3b8' }}> → </span>
+            <span style={{ color: '#00a34a' }}>{to}</span>
+          </div>
+          <div style={{ fontSize: 36, fontWeight: 500, color: '#475569', marginTop: 10 }}>{label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 const ImageGraphic: React.FC<{ src: string; label?: string; labelColor?: string }> = ({
   src,
@@ -85,10 +131,10 @@ const TerminalGraphic: React.FC<{ entries: TerminalEntry[] }> = ({ entries }) =>
       ))}
     </div>
     <div style={{ padding: '20px 40px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
-      {entries.map(({ label, result }) => (
+      {entries.map(({ label, result, resultColor = colors.green }) => (
         <div key={label} style={{ whiteSpace: 'pre' }}>
           <div style={{ fontSize: 38, color: colors.muted }}>{label}</div>
-          <div style={{ fontSize: 46, color: colors.green }}>{result}</div>
+          <div style={{ fontSize: 46, color: resultColor }}>{result}</div>
         </div>
       ))}
     </div>
@@ -102,7 +148,7 @@ const TOP_GARLAND: Curve[] = [
 ];
 
 // Some YouTube grids crop the top and bottom, thus all text stays between y=285 and y=1640
-export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, terminal = [], image, imageLabel, imageLabelColor }) => (
+export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, terminal = [], image, imageLabel, imageLabelColor, logoCard }) => (
   <AbsoluteFill
     style={{
       backgroundColor: colors.background,
@@ -124,7 +170,13 @@ export const AdventThumbnail: React.FC<ThumbnailProps> = ({ day, headline, termi
         </div>
       ))}
     </div>
-    {image ? <ImageGraphic src={image} label={imageLabel} labelColor={imageLabelColor} /> : <TerminalGraphic entries={terminal} />}
+    {image ? (
+      <ImageGraphic src={image} label={imageLabel} labelColor={imageLabelColor} />
+    ) : logoCard ? (
+      <LogoCardGraphic card={logoCard} />
+    ) : (
+      <TerminalGraphic entries={terminal} />
+    )}
     {/* With an image the door is smaller and lower, so there is a gap above and below it */}
     <div style={image ? { position: 'absolute', left: 400, top: 1350 } : { position: 'absolute', left: 390, top: 1328 }}>
       {image ? <MiniDoor day={day} width={280} height={290} /> : <MiniDoor day={day} width={300} height={325} />}

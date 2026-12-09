@@ -43,6 +43,50 @@ const tips: Record<`tip-${string}`, Omit<ThumbnailProps, 'day'>> = {
       { label: 'no trust in the suite', result: '● 22%' },
     ],
   },
+  // Example values for a mid-size app, same as the episode (contextTaxExample)
+  'tip-07': {
+    headline: ['Spring Boot Test', 'Mistake #2:', 'The Context Tax'],
+    terminal: [
+      { label: 'Started OrderServiceIT', result: '● context #1  8.4 s' },
+      { label: 'Started OrderRefundIT', result: '● context #2  7.9 s' },
+      { label: '2 test classes', result: '● 16.3 s on startup' },
+    ],
+  },
+  // Values of the profiler reports of the demo project, measured on 2026-12-09 (see ContextProfiler.tsx)
+  'tip-09': {
+    headline: ['Find the Context', 'Tax With Spring', 'Test Profiler'],
+    // Logo of the GitHub repo PragmaTech-GmbH/spring-test-profiler (docs/resources/spring-test-profiler-logo-three-raw.png)
+    logoCard: {
+      src: 'episode-9/profiler-logo.png',
+      stats: [
+        { from: '5', to: '1', label: 'contexts' },
+        { from: '44.4%', to: '88.9%', label: 'cache hit ratio' },
+      ],
+    },
+  },
+  // Outdated annotation, the setup command and the fixed annotation
+  'tip-08': {
+    headline: ['Your Agent Still', 'Writes Spring', 'Boot 3 Tests'],
+    terminal: [
+      { label: '@MockBean PaymentClient', result: '✗ cannot find symbol', resultColor: '#fb2c36' },
+      { label: 'npx ctx7 setup --claude', result: '● current docs' },
+      { label: '@MockitoBean PaymentClient', result: '● compiles' },
+    ],
+  },
+  // Social preview of the webinar landing page (static/images/webinar/agentic-testing-live-webinar-social.png)
+  'tip-10': {
+    headline: ['Verification Is', 'the New', 'Bottleneck'],
+    image: 'episode-10/webinar-social.png',
+  },
+  // Variant with the terminal graphic, illustrative relation only, no measured values
+  'tip-10-terminal': {
+    headline: ['Verification Is', 'the New', 'Bottleneck'],
+    terminal: [
+      { label: 'Agent writes the code', result: '● in minutes' },
+      { label: 'You verify the code', result: '✗ the bottleneck', resultColor: '#fb2c36' },
+      { label: 'Free live webinar, 17 Dec', result: '● 50 seats, no recording' },
+    ],
+  },
   'tip-04': {
     headline: ['Spring Boot Test', 'Mistake #1:', 'The Golden Hammer'],
     image: 'episode-4/hammer-thumbnail.png',
