@@ -373,8 +373,8 @@ ppp:
   # `campaign`; the discount and window live in netlify/edge-functions/ppp.ts. Delete this block after the campaign.
   webinarGift:
     badge: "Webinar attendee gift"
-    heroBadge: "Webinar gift"
-    heroText: "30% off + a free 1:1 call with me for the first 10 buyers (worth 199€)"
+    heroBadge: "Exclusive for Webinar Attendees"
+    heroText: "30% Off & 1:1 Consulting Call with me (1 Hour)"
     heroCta: "See the gift"
     headline: "30% off the Course and Bundle editions"
     bonusTag: "Free bonus - only 10 spots"
