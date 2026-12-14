@@ -140,7 +140,7 @@ combined coupon, PPP and gift multiplied (`WEBINAR_GIFT_TIERS` in
 Every coupon needs the same validity window in CopeCart and must be enabled for both products.
 Inside the window `/api/ppp` returns a `campaign` object, and the page shows the banner in the
 pricing section, a bonus label on the Course and Bundle cards (1-hour 1:1 consulting call,
-for every buyer in the window) and a countdown. The copy lives in `ppp.webinarGift` in the course
+for the first 10 buyers in the window, you track the count in CopeCart and honour it manually) and a countdown. The copy lives in `ppp.webinarGift` in the course
 page frontmatter. QA: `?now=2026-12-17T17:00:00Z` simulates the clock (free outside production,
 needs `&token=` on production). After the campaign delete the `WEBINAR_GIFT` constants, the
 frontmatter block and the env vars.
