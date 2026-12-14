@@ -39,11 +39,11 @@
 
   renderPricing(noDiscount());
 
-  // Visual preview of the Black Friday deal: ?bf=true[&tier=1-4]. Skips the endpoint and
+  // Visual preview of the webinar gift deal: ?bf=true[&tier=1-4]. Skips the endpoint and
   // shows a fake 6 hour countdown, so it works with plain `hugo serve`. Allowed on localhost
   // and Netlify preview hosts only, never on the production domain. The coupon is a placeholder.
   if (pageParams.get('bf') === 'true' && isPreviewHost()) {
-    renderPricing(buildBlackFridayPreview(Number(pageParams.get('tier')) || 1));
+    renderPricing(buildCampaignPreview(Number(pageParams.get('tier')) || 1));
     return;
   }
 
@@ -99,7 +99,7 @@
     return hostname === 'localhost' || hostname === '127.0.0.1' || /\.netlify\.app$/.test(hostname);
   }
 
-  function buildBlackFridayPreview(tier) {
+  function buildCampaignPreview(tier) {
     var previewTiers = {
       1: { country: 'DE', countryName: 'Germany', ppp: 0, total: 30 },
       2: { country: 'ES', countryName: 'Spain', ppp: 30, total: 51 },
@@ -114,7 +114,7 @@
       tier: selectedTier,
       discountPercentage: previewTier.total,
       pppDiscountPercentage: previewTier.ppp,
-      couponCode: 'BF-PREVIEW',
+      couponCode: 'WEBINAR-PREVIEW',
       campaign: { endsAtMs: Date.now() + 6 * 3600 * 1000 }
     };
   }
@@ -176,7 +176,7 @@
     return pricingData;
   }
 
-  // A campaign (Black Friday) needs a valid end time in the future, otherwise it is ignored.
+  // A campaign (webinar gift) needs a valid end time in the future, otherwise it is ignored.
   function normalizeCampaign(rawCampaign) {
     if (!rawCampaign || typeof rawCampaign !== 'object') return null;
     var endsAtMs = typeof rawCampaign.endsAt === 'string' ? Date.parse(rawCampaign.endsAt) : NaN;
@@ -243,7 +243,7 @@
     fillSlots('[data-ppp-coupon-code]', pricingData.couponCode);
   }
 
-  // Black Friday banner, bonus labels and live countdown. Hidden again when the end time
+  // Webinar gift banner, bonus labels and live countdown. Hidden again when the end time
   // passes: the cache is dropped and the endpoint is asked once more, because the PPP
   // discount may still apply after the campaign.
   var countdownTimer = null;

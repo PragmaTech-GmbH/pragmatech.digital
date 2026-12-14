@@ -224,38 +224,38 @@ describe("COUNTRY_TIERS data", () => {
   });
 });
 
-describe("Black Friday campaign", () => {
-  const insideWindow = "?now=2026-11-27T12:00:00Z";
+describe("Webinar gift campaign", () => {
+  const insideWindow = "?now=2026-12-17T17:00:00Z";
   const germany = { country: { code: "DE", name: "Germany" } };
 
   test("outside the window there is no campaign", async () => {
-    const before = await callJson("?now=2026-11-27T06:59:59Z", germany, "deploy-preview");
+    const before = await callJson("?now=2026-12-17T16:44:59Z", germany, "deploy-preview");
     assert.equal(before.campaign, null);
     assert.equal(before.couponCode, null);
-    const after = await callJson("?now=2026-11-28T00:00:00Z", germany, "deploy-preview");
+    const after = await callJson("?now=2026-12-18T16:45:01Z", germany, "deploy-preview");
     assert.equal(after.campaign, null);
   });
 
   test("in production the real clock starts and ends the campaign", async () => {
-    setClock("2026-11-27T06:59:59Z");
+    setClock("2026-12-17T16:44:59Z");
     assert.equal((await callJson("", germany, "production")).campaign, null);
-    setClock("2026-11-27T07:00:00Z");
+    setClock("2026-12-17T16:45:00Z");
     assert.equal((await callJson("", germany, "production")).couponCode, "BF30");
-    setClock("2026-11-27T23:59:59Z");
+    setClock("2026-12-18T16:45:00Z");
     assert.equal((await callJson("", germany, "production")).couponCode, "BF30");
-    setClock("2026-11-28T00:00:00Z");
+    setClock("2026-12-18T16:45:01Z");
     assert.equal((await callJson("", germany, "production")).campaign, null);
   });
 
-  test("tier 1 gets the 30 % Black Friday coupon and the campaign end time", async () => {
+  test("tier 1 gets the 30 % Webinar gift coupon and the campaign end time", async () => {
     const body = await callJson(insideWindow, germany, "deploy-preview");
     assert.equal(body.discountPercentage, 30);
     assert.equal(body.couponCode, "BF30");
     assert.equal(body.tier, 1);
-    assert.deepEqual(body.campaign, { name: "black-friday-2026", endsAt: "2026-11-27T23:59:59Z" });
+    assert.deepEqual(body.campaign, { name: "webinar-gift-2026-12-17", endsAt: "2026-12-18T16:45:00Z" });
   });
 
-  test("Black Friday stacks with PPP: each tier gets its combined coupon", async () => {
+  test("Webinar gift stacks with PPP: each tier gets its combined coupon", async () => {
     const tier2 = await callJson(insideWindow, { country: { code: "ES", name: "Spain" } }, "deploy-preview");
     assert.deepEqual([tier2.tier, tier2.discountPercentage, tier2.pppDiscountPercentage, tier2.couponCode], [2, 51, 30, "BF51"]);
     const tier3 = await callJson(insideWindow, { country: { code: "BR", name: "Brazil" } }, "deploy-preview");
