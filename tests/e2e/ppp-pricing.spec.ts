@@ -198,9 +198,9 @@ test.describe("PPP pricing on the course landing page", () => {
     expect(requestedUrls).toHaveLength(1);
   });
 
-  test("Black Friday: tier 1 visitor sees 30 % off, banner, bonus labels and a running countdown", async ({ page }) => {
+  test("Webinar gift: tier 1 visitor sees 30 % off, banner, bonus labels and a running countdown", async ({ page }) => {
     const endsAt = new Date(Date.now() + 3 * 3600 * 1000 + 5000).toISOString();
-    await fakePppEndpoint(page, { ...tier1Germany, discountPercentage: 30, couponCode: "BF30", campaign: { name: "black-friday-2026", endsAt } });
+    await fakePppEndpoint(page, { ...tier1Germany, discountPercentage: 30, couponCode: "BF30", campaign: { name: "webinar-gift-2026-12-17", endsAt } });
     await page.goto(coursePath);
 
     const banner = page.locator("[data-bf-banner]");
@@ -220,9 +220,9 @@ test.describe("PPP pricing on the course landing page", () => {
     await expect(banner.locator("[data-bf-seconds]")).not.toHaveText(firstSeconds ?? "");
   });
 
-  test("Black Friday: a PPP visitor gets the combined discount and the PPP note shows the PPP share", async ({ page }) => {
+  test("Webinar gift: a PPP visitor gets the combined discount and the PPP note shows the PPP share", async ({ page }) => {
     const endsAt = new Date(Date.now() + 3600 * 1000).toISOString();
-    await fakePppEndpoint(page, { ...tier4India, discountPercentage: 79, pppDiscountPercentage: 70, couponCode: "BF79", campaign: { name: "black-friday-2026", endsAt } });
+    await fakePppEndpoint(page, { ...tier4India, discountPercentage: 79, pppDiscountPercentage: 70, couponCode: "BF79", campaign: { name: "webinar-gift-2026-12-17", endsAt } });
     await page.goto(coursePath);
 
     await expect(page.locator("[data-bf-banner]")).toBeVisible();
@@ -232,9 +232,9 @@ test.describe("PPP pricing on the course landing page", () => {
     await expect(page.locator("[data-ppp-note] [data-ppp-discount-percentage]")).toHaveText("70");
   });
 
-  test("Black Friday: an ended campaign shows no banner", async ({ page }) => {
+  test("Webinar gift: an ended campaign shows no banner", async ({ page }) => {
     const endsAt = new Date(Date.now() - 1000).toISOString();
-    await fakePppEndpoint(page, { ...tier1Germany, campaign: { name: "black-friday-2026", endsAt } });
+    await fakePppEndpoint(page, { ...tier1Germany, campaign: { name: "webinar-gift-2026-12-17", endsAt } });
     await page.goto(coursePath);
     await expect(page.locator('[data-ppp-product="bundle_edition"] [data-ppp-price]')).toHaveText("490€");
     await expect(page.locator("[data-bf-banner]")).toBeHidden();
