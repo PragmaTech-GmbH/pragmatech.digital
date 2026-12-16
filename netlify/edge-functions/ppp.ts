@@ -25,14 +25,14 @@ export const TIERS: Readonly<Record<Tier, TierPricing>> = {
 };
 
 // Webinar attendee gift 2026-12-17: 30 % off the base price on top of Purchase Power Parity,
-// for 24 hours after the live webinar talk (16:00 UTC start, deal announced at 16:45 UTC).
+// from 15:45 UTC on the webinar day until 18 Dec 16:45 UTC (16:00 UTC start, deal opens 15:45 UTC for a prod check).
 // CopeCart applies one coupon per checkout, so every tier needs its own combined coupon
 // (PPP and gift multiplied): 1 - (1 - PPP) * (1 - 0.30). The coupons and env vars are the
 // ones from the Black Friday 2026 campaign and must be valid inside this window in CopeCart.
 // Remove this block after the campaign.
 export const WEBINAR_GIFT = {
   name: "webinar-gift-2026-12-17",
-  startsAt: "2026-12-17T16:45:00Z",
+  startsAt: "2026-12-17T15:45:00Z",
   endsAt: "2026-12-18T16:45:00Z",
   discountPercentage: 30,
 } as const;

@@ -369,7 +369,7 @@ ppp:
   intro: "Three editions. The Course Edition is for students who already own my testing courses. The Bundle and Team editions add the full course library, and differ in seats, the implementation workshop, support and the update window."
   pppScope: "Course and Bundle editions"
   guarantee: "60-day money-back guarantee, no questions asked"
-  # Webinar attendee gift (17 Dec 2026 16:45 UTC to 18 Dec 2026 16:45 UTC). Shown only while /api/ppp returns a
+  # Webinar attendee gift (17 Dec 2026 15:45 UTC to 18 Dec 2026 16:45 UTC). Shown only while /api/ppp returns a
   # `campaign`; the discount and window live in netlify/edge-functions/ppp.ts. Delete this block after the campaign.
   webinarGift:
     badge: "Webinar attendee gift"

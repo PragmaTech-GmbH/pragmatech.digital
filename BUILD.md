@@ -125,7 +125,7 @@ down to tier 1 (full price).
 
 ### Webinar gift 2026-12-17 campaign
 
-30 % off the base price for everyone, on top of PPP, from 2026-12-17 16:45 UTC to 2026-12-18 16:45 UTC (the webinar starts 16:00 UTC)
+30 % off the base price for everyone, on top of PPP, from 2026-12-17 15:45 UTC to 2026-12-18 16:45 UTC (the webinar starts 16:00 UTC)
 (Course and Bundle editions). CopeCart takes one coupon per checkout, so every tier has a
 combined coupon, PPP and gift multiplied (`WEBINAR_GIFT_TIERS` in
 `netlify/edge-functions/ppp.ts`):
