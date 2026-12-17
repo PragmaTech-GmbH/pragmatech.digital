@@ -41,7 +41,9 @@
                 {{ end }}
 
                 {{/* Mobile: the form is below the first screen, so a button jumps to it. */}}
+                {{ if not .Params.postponed }}
                 <a href="#lead-signup-form" data-lp="mobile-cta" class="lg:hidden block text-center bg-brand-600 text-white px-6 py-3 rounded-lg font-bold mb-3">{{ .Params.form.button }}</a>
+                {{ end }}
 
                 <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-2 mb-4 [@media(max-height:760px)]:mb-3" data-lp="timezones">
                     <div class="grid grid-cols-3 gap-3 sm:gap-6">
@@ -92,7 +94,15 @@
                     <p class="text-sm text-slate-300 leading-tight">{{ .label }}: <strong class="text-white text-base">{{ .name }}</strong><br>{{ .role }}</p>
                 </div>
                 {{ end }}
+                {{ with .Params.postponed }}
+                <div data-lp="postponed" class="rounded-2xl border border-amber-300/40 bg-amber-400/10 p-6 md:p-8 text-center shadow-xl shadow-black/30">
+                    <h2 class="text-2xl font-bold text-white mb-3">{{ .title }}</h2>
+                    <p class="text-slate-200 leading-relaxed">{{ .text }}</p>
+                    <p class="mt-3 text-sm font-semibold text-amber-300">{{ .note }}</p>
+                </div>
+                {{ else }}
                 {{ partial "lp-signup-card.html" . }}
+                {{ end }}
             </div>
         </div>
     </div>
