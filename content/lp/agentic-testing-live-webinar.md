@@ -1,6 +1,6 @@
 ---
 title: "Free Live Webinar - Agentic Testing with Spring Boot"
-description: "Free live webinar on 17 December 2026, 16:00 UTC. See my agentic development setup and learn why a blazing fast and comprehensive Spring Boot test suite is now non-negotiable. No recording."
+description: "Free live webinar. It has moved because of sickness. The new date will be announced in January 2027. See my agentic development setup and learn why a blazing fast and comprehensive Spring Boot test suite is now non-negotiable. No recording."
 layout: "lp-webinar-live"
 image: "/generated/images/webinar/agentic-testing-live-webinar-social.webp"
 share_image: "/images/webinar/agentic-testing-live-webinar-social.png"
@@ -19,13 +19,19 @@ hero:
   title: "Agentic Testing with Spring Boot:"
   highlight: "keep up with the code your agent writes"
 
+# Signup is disabled while this block is set. Remove it to show the signup card again.
+postponed:
+  title: "The webinar has moved"
+  text: "I am sick, so I must move the live webinar. I am sorry for this. Signup is closed for now."
+  note: "The new date will be announced in January 2027."
+
 webinarDate:
-  month: "Dec"
-  day: "17"
-  weekday: "Thu"
-  time: "16:00 UTC"
+  month: "TBA"
+  day: "Jan"
+  weekday: "2027"
+  time: "New date soon"
   format: "45 min talk + 15 min Q&A"
-  note: "Live only - no recording"
+  note: "Moved - new date in January 2027"
 
 hostedOn:
   label: "Hosted on"

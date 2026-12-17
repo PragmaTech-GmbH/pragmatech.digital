@@ -43,7 +43,7 @@ params:
   webinarNav:
     path: "lp/agentic-testing-live-webinar/"
     label: "Webinar"
-    badge: "17 Dec"
+    badge: "Moved"
     hideAfter: "2026-12-17T17:00:00Z" # end of the webinar, the navbar entry disappears then
   mailchimp:
     # Action URL from the Mailchimp embed form builder
