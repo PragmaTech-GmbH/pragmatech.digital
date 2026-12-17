@@ -15,7 +15,7 @@ test.describe("webinar navbar entry", () => {
 
     const webinarLink = page.locator("#navbar [data-webinar-nav]:visible");
     await expect(webinarLink).toContainText("Webinar");
-    await expect(webinarLink).toContainText("17 Dec");
+    await expect(webinarLink).toContainText("Moved");
     await expect(webinarLink).toHaveAttribute("href", new RegExp(`${webinarPath}$`));
     expect(await webinarLink.evaluate((element) => element.nextElementSibling)).toBeNull();
     const hasHorizontalScroll = await page.evaluate(

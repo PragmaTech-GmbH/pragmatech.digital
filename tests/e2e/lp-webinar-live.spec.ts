@@ -15,16 +15,16 @@ test.describe("live webinar signup page", () => {
     await expect(page.locator('[data-lp="legal"] a')).toHaveText(["Imprint", "Privacy Policy"]);
   });
 
-  test("shows the date, the local times and three reasons", async ({ page }) => {
+  test("shows the postponed notice instead of the signup form", async ({ page }) => {
     await page.goto(leadPath);
 
     await expect(page.locator("h1")).toContainText("Agentic Testing with Spring Boot");
-    await expect(page.locator('[data-lp="facts"]')).toContainText("16:00 UTC");
-    await expect(page.locator('[data-lp="facts"]')).toContainText("no recording", { ignoreCase: true });
-    for (const localTime of ["17:00 CET", "21:30 IST", "11:00 EST", "08:00 PST"]) {
-      await expect(page.locator('[data-lp="timezones"]')).toContainText(localTime);
-    }
-    await expect(page.locator('[data-lp="timezones"]')).not.toContainText(/Singapore|Tokyo/);
+    await expect(page.locator('[data-lp="postponed"]')).toContainText("The webinar has moved");
+    await expect(page.locator('[data-lp="postponed"]')).toContainText("January 2027");
+    await expect(page.locator('[data-lp="facts"]')).toContainText("New date soon");
+    await expect(page.locator("#lead-signup-form")).toHaveCount(0);
+    await expect(page.locator("#lead-signup-submit")).toHaveCount(0);
+    await expect(page.locator('[data-lp="mobile-cta"]')).toHaveCount(0);
     await expect(page.locator('[data-lp="reasons"] > li')).toHaveCount(3);
     await expect(page.locator('[data-lp="agent-tools"] li')).toHaveText(["Claude Code", "Codex", "GitHub Copilot", "Cursor"]);
   });
@@ -36,11 +36,13 @@ test.describe("live webinar signup page", () => {
 
       const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
       expect(pageHeight).toBeLessThanOrEqual(height);
-      await expect(page.locator("#lead-signup-submit")).toBeInViewport();
+      await expect(page.locator('[data-lp="postponed"]')).toBeInViewport();
     });
   }
 
-  test("sends only first name, email and tag to Mailchimp, then redirects", async ({ page }) => {
+  // Signup is disabled while the webinar is postponed (`postponed` in the page front matter).
+  // Remove the block, set the new date and enable this test again.
+  test.skip("sends only first name, email and tag to Mailchimp, then redirects", async ({ page }) => {
     const requestUrls: URL[] = [];
     await page.route("**/subscribe/post-json*", (route) => {
       const requestUrl = new URL(route.request().url());
