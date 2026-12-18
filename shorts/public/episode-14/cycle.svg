@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker></defs><rect width="1200" height="800" fill="#0b1220"/>
+<path d="M 745 195 Q 900 260 945 420" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 870 640 Q 600 720 330 640" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 255 420 Q 300 260 455 195" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" marker-end="url(#arrow)"/>
+<g font-family="Menlo, monospace" font-weight="700" text-anchor="middle">
+<rect x="430" y="50" width="340" height="150" rx="40" fill="#fb2c36"/><text x="600" y="145" font-size="72" fill="#ffffff">RED</text>
+<rect x="780" y="470" width="340" height="150" rx="40" fill="#00c758"/><text x="950" y="565" font-size="72" fill="#0b1220">GREEN</text>
+<rect x="80" y="470" width="340" height="150" rx="40" fill="#22d0eb"/><text x="250" y="565" font-size="56" fill="#0b1220">REFACTOR</text>
+<text x="600" y="400" font-size="110" fill="#ffffff">TDD</text>
+</g></svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Spring Boot agent sandbox",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // 1. Mounts: only the project folder. Nothing from your home directory.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+
+  // 2. Secrets: one short-lived token for this repository.
+  "remoteEnv": { "GH_TOKEN": "${localEnv:REPO_TOKEN}" },
+
+  // 3. Firewall: an allowlist, applied on each container start.
+  "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"],
+  "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
+  "waitFor": "postStartCommand",
+
+  "remoteUser": "agent",
+  "containerEnv": { "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1" }
+}

@@ -1,0 +1,9 @@
+--- /var/folders/8z/msjkbjb16x34d8b05hc1s1qh0000gn/T/tmp.mxZCXBtrlQ/src-orig/main/java/demo/BookResponse.java	2026-12-16 16:01:55
++++ src/main/java/demo/BookResponse.java	2026-12-16 16:01:55
+@@ -2,5 +2,5 @@
+ 
+ import jakarta.validation.constraints.NotNull;
+ 
+-public record BookResponse(@NotNull Long id, @NotNull String title, @NotNull String isbn) {
++public record BookResponse(@NotNull Long id, @NotNull String title, @NotNull String isbnNumber) {
+ }

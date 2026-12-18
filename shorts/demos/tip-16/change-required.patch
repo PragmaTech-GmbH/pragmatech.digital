@@ -1,0 +1,9 @@
+--- /var/folders/8z/msjkbjb16x34d8b05hc1s1qh0000gn/T/tmp.mxZCXBtrlQ/src-orig/main/java/demo/CreateBookRequest.java	2026-12-16 16:01:55
++++ src/main/java/demo/CreateBookRequest.java	2026-12-16 16:01:59
+@@ -2,5 +2,5 @@
+ 
+ import jakarta.validation.constraints.NotBlank;
+ 
+-public record CreateBookRequest(@NotBlank String title, @NotBlank String isbn) {
++public record CreateBookRequest(@NotBlank String title, @NotBlank String isbn, @NotBlank String author) {
+ }

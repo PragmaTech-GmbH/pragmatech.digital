@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#0b1220"/>
+<rect x="40" y="40" width="1120" height="720" rx="36" fill="#0f172a" stroke="#2b3a52" stroke-width="4"/>
+<path d="M40 76 a36 36 0 0 1 36 -36 h1048 a36 36 0 0 1 36 36 v64 h-1120z" fill="#1e293b"/>
+<text x="80" y="108" font-family="Menlo, monospace" font-size="38" fill="#94a3b8">openapi.yaml</text>
+<text x="1120" y="108" text-anchor="end" font-family="Menlo, monospace" font-weight="700" font-size="38" fill="#22d0eb">oasdiff</text>
+<text x="80" y="207" xml:space="preserve" font-family="Menlo, monospace" font-weight="400" font-size="46" fill="#94a3b8">  BookResponse:</text>
+<text x="80" y="273" xml:space="preserve" font-family="Menlo, monospace" font-weight="400" font-size="46" fill="#94a3b8">    required:</text>
+<text x="80" y="339" xml:space="preserve" font-family="Menlo, monospace" font-weight="400" font-size="46" fill="#94a3b8">    - id</text>
+<rect x="44" y="358" width="1112" height="66" fill="#fb2c3638"/>
+<text x="80" y="405" xml:space="preserve" font-family="Menlo, monospace" font-weight="700" font-size="46" fill="#ff8a90">-   - isbn</text>
+<rect x="44" y="424" width="1112" height="66" fill="#00c75838"/>
+<text x="80" y="471" xml:space="preserve" font-family="Menlo, monospace" font-weight="700" font-size="46" fill="#5eea9a">+   - isbnNumber</text>
+<text x="80" y="537" xml:space="preserve" font-family="Menlo, monospace" font-weight="400" font-size="46" fill="#94a3b8">    - title</text>
+<text x="80" y="603" xml:space="preserve" font-family="Menlo, monospace" font-weight="400" font-size="46" fill="#94a3b8">    properties:</text>
+<rect x="44" y="622" width="1112" height="66" fill="#fb2c3638"/>
+<text x="80" y="669" xml:space="preserve" font-family="Menlo, monospace" font-weight="700" font-size="46" fill="#ff8a90">-     isbn:</text>
+<rect x="44" y="688" width="1112" height="66" fill="#00c75838"/>
+<text x="80" y="735" xml:space="preserve" font-family="Menlo, monospace" font-weight="700" font-size="46" fill="#5eea9a">+     isbnNumber:</text>
+</svg>

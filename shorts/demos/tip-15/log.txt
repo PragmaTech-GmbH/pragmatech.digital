@@ -1,0 +1,7 @@
+[main                  ] INFO  TEST   save transaction=demo.MockMvcTransactionalTest.sameThreadSameTransaction
+[main                  ] INFO  SERVER find id=1 transaction=demo.MockMvcTransactionalTest.sameThreadSameTransaction
+[main                  ] INFO  TEST   save transaction=demo.RandomPortTransactionalTest.serverCannotSeeUncommittedTestData
+[http-nio-auto-1-exec-1] INFO  SERVER find id=1 transaction=demo.CustomerController.findCustomer
+[main                  ] INFO  TEST   GET /customers/1 -> 404 NOT_FOUND
+[http-nio-auto-1-exec-2] INFO  SERVER create transaction=demo.CustomerController.createCustomer
+[main                  ] INFO  TEST   rows left after the rollback: 1

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#0b1220"/>
+  <text x="80" y="86" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="58" fill="#00c758">unit tests: parallel</text>
+  <rect x="80" y="125" width="245" height="72" rx="20" fill="#00c758"/><rect x="80" y="217" width="245" height="72" rx="20" fill="#00c758"/><rect x="80" y="309" width="245" height="72" rx="20" fill="#00c758"/><rect x="80" y="401" width="245" height="72" rx="20" fill="#00c758"/>
+  <line x1="80" y1="540" x2="1120" y2="540" stroke="#334155" stroke-width="5" stroke-dasharray="18 16"/>
+  <text x="80" y="624" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="58" fill="#edb200">ITs: sequential</text>
+  <rect x="80" y="660" width="245" height="72" rx="20" fill="#edb200"/><rect x="345" y="660" width="245" height="72" rx="20" fill="#edb200"/><rect x="610" y="660" width="245" height="72" rx="20" fill="#edb200"/><rect x="875" y="660" width="245" height="72" rx="20" fill="#edb200"/>
+</svg>

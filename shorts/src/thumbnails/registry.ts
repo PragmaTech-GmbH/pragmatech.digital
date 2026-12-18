@@ -87,6 +87,73 @@ const tips: Record<`tip-${string}`, Omit<ThumbnailProps, 'day'>> = {
       { label: 'Free live webinar, 17 Dec', result: '● 50 seats, no recording' },
     ],
   },
+  // Results of the test with demos/tip-11/, see DevContainer.tsx
+  'tip-11': {
+    headline: ['Your Agent in a', 'Dev Container:', 'You Decide'],
+    terminal: [
+      { label: 'ls ~/.ssh', result: '● No such file or directory' },
+      { label: 'env | grep TOKEN', result: '● one repo token' },
+      { label: 'curl https://example.com', result: '✗ blocked', resultColor: '#fb2c36' },
+    ],
+  },
+  // Results of the test run, see ParallelTests.tsx
+  'tip-12': {
+    headline: ['Unit Tests in', 'Parallel, ITs', 'One by One'],
+    terminal: [
+      { label: 'surefire: unit tests', result: '● parallel' },
+      { label: 'failsafe: integration tests', result: '● one by one' },
+      { label: 'everything in parallel', result: '✗ BookServiceIT fails', resultColor: '#fb2c36' },
+    ],
+  },
+  // Variant: agents in a dev container inside a cage
+  'tip-11-cage': {
+    headline: ['Your Agent in a', 'Dev Container'],
+    image: 'episode-11/cage.svg',
+  },
+  // Variant: parallel and sequential bars, like the last content slide
+  'tip-12-bars': {
+    headline: ['Unit Tests in', 'Parallel, ITs', 'One by One'],
+    image: 'episode-12/bars.svg',
+  },
+  // The five investments of the free guide
+  'tip-13': {
+    headline: ['Top 5 Before', 'You Scale', 'Agentic Coding'],
+    image: 'episode-13/five.svg',
+  },
+  // Three experts, three answers
+  'tip-14': {
+    headline: ['Should Your', 'Agent Do', 'TDD?'],
+    // The red, green, refactor cycle
+    image: 'episode-14/cycle.svg',
+  },
+  // Real results of demos/tip-15/
+  'tip-15': {
+    headline: ['Spring Boot Test', 'Mistake #4:', 'Phantom Commit'],
+    terminal: [
+      { label: 'save in the test', result: '● rolled back' },
+      { label: 'GET from the server', result: '✗ 404 NOT_FOUND', resultColor: '#fb2c36' },
+      { label: 'rows after rollback', result: '● 1 phantom row', resultColor: '#edb200' },
+    ],
+  },
+  // Variant: the ghost on the database and the @Test
+  'tip-15-ghost': {
+    headline: ['Spring Boot Test', 'Mistake #4:', 'Phantom Commit'],
+    image: 'episode-15/ghost.svg',
+  },
+  // Real diff of the OpenAPI spec of demos/tip-16/ (BookResponse.isbn renamed to isbnNumber)
+  'tip-16': {
+    headline: ['See What Your', 'Agent Changed', 'in Your API'],
+    image: 'episode-16/spec-diff.svg',
+  },
+  // Real results of demos/tip-17/ (JaCoCo and PIT)
+  'tip-17': {
+    headline: ['Spring Boot Test', 'Mistake #5:', 'The Green Lie'],
+    terminal: [
+      { label: 'line coverage', result: '✓ 100%', resultColor: '#00c758' },
+      { label: 'tests after the break', result: '✓ still green', resultColor: '#00c758' },
+      { label: 'PIT mutation score', result: '✗ 50%', resultColor: '#fb2c36' },
+    ],
+  },
   'tip-04': {
     headline: ['Spring Boot Test', 'Mistake #1:', 'The Golden Hammer'],
     image: 'episode-4/hammer-thumbnail.png',
