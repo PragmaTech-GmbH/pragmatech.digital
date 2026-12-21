@@ -430,41 +430,23 @@ diagram:
 
 included:
   headline: "What you get: the Fast Feedback Engine Kit"
-  intro: "Five building blocks, taught in the course and adapted to your project and your coding agent. Markdown, pipeline files, scripts and configs - not just a folder of skills."
-  treeTitle: "fast-feedback-engine/"
-  tree:
-    - { dir: "audit/", text: "measure build time, context starts, slow and flaky tests" }
-    - { dir: "ci/", text: "pipeline blueprints with a context budget gate" }
-    - { dir: "local/", text: "agent project files, hooks, permissions, worktree helper" }
-    - { dir: "skills/", text: "the testing skills and the reviewer" }
-    - { dir: "mcp/", text: "MCP configurations and tool guide" }
+  intro: "One toolbox for your project and your coding agent. Each tool does one job in the engine. Markdown, pipeline files, scripts and configs - not just a folder of skills."
+  toolboxLabel: "Your toolbox"
+  toolboxTitle: "Fast Feedback Engine Kit"
+  toolbox:
+    - { title: "Testing Skill Library", dir: "skills/", text: "Unit, slice, integration and end-to-end testing skills for your agent, plus a reviewer." }
+    - { title: "Local development blueprints", dir: "local/", text: "Project files, hooks and a fast local loop, before the pull request." }
+    - { title: "CI/CD best practices", dir: "ci/", text: "Pipelines that stay fast and stop red changes from human and agent." }
+    - { title: "Guards for fast builds", dir: "ci/", text: "Fail the build when context starts or build time grow." }
+    - { title: "Unnecessary test finder", dir: "audit/", text: "Find slow, flaky, duplicate and useless tests." }
+    - { title: "Engine audit", dir: "audit/", text: "Measure your feedback engine and get a scorecard of bottlenecks." }
+    - { title: "MCPs and tools", dir: "mcp/", text: "What to connect to your agent and what to keep away from it." }
   formatLabel: "Format"
   format:
     - "25 lessons (video and text), about 3 hours of video"
     - "Written summary and code for every lesson"
     - "Engine Kit with 12 months of updates, 24 for teams"
     - "Finish in one evening, apply the next morning"
-  items:
-    - icon: audit
-      title: "Engine audit tooling"
-      text: "Audit your existing feedback engine and find the bottlenecks."
-      points: ["Measure build time and test speed", "Spot slow, flaky and wasteful tests", "Know what to fix first"]
-    - icon: pipeline
-      title: "CI/CD blueprints"
-      text: "Pipeline setups that keep the engine fast and trusted."
-      points: ["Gates that stop red changes", "Fast, parallel builds", "Checks for human and agent changes"]
-    - icon: developer
-      title: "Local development blueprints"
-      text: "Feedback on the developer's machine, before the pull request."
-      points: ["Fast local test loops", "Project files for your agent", "Habits for small, checked changes"]
-    - icon: code
-      title: "Agentic Skill Library"
-      text: "An extensive library of testing skills for Spring Boot."
-      points: ["Unit, slice, integration and end-to-end tests", "For Claude Code, Codex, Copilot and Cursor", "Maintained, with updates"]
-    - icon: plug
-      title: "MCPs and tools"
-      text: "Recommended MCP servers and other tools for your agent."
-      points: ["What to connect", "What to keep away from your agent"]
 
 skillAnatomy:
   eyebrow: "Anatomy of a skill"

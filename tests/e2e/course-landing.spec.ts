@@ -66,7 +66,7 @@ test.describe("course landing page structure", () => {
     await expect(page.locator('[data-demo-panel="with"]')).toContainText("Time elapsed: 4.1 s");
     await expect(page.locator("[data-demo-focus]")).toHaveCount(4);
     await expect(page.locator("[data-demo-focus]").nth(3)).toContainText("CI gate");
-    await expect(page.locator("[data-included-item]")).toHaveCount(5);
+    await expect(page.locator("[data-kit-tool]")).toHaveCount(7);
     await expect(page.locator("[data-testimonial]")).toHaveCount(3);
     await expect(page.locator("[data-endorsement]")).toHaveCount(3);
   });
@@ -141,12 +141,11 @@ test.describe("course landing page structure", () => {
 
   test("shows the Engine Kit tree and the pricing add-on box", async ({ page }) => {
     await page.goto(coursePath);
-    const kitTree = page.locator("[data-kit-tree]");
-    await expect(kitTree).toHaveCount(1);
-    await expect(kitTree).toContainText("fast-feedback-engine/");
-    for (const directory of ["audit/", "ci/", "local/", "skills/", "mcp/"]) {
-      await expect(kitTree).toContainText(directory);
-    }
+    const toolbox = page.locator("[data-kit-toolbox]");
+    await expect(toolbox).toContainText("Fast Feedback Engine Kit");
+    await expect(toolbox).toContainText("Testing Skill Library");
+    await expect(toolbox).toContainText("Guards for fast builds");
+    await expect(toolbox).toContainText("Unnecessary test finder");
     await expect(page.locator("[data-hero-ctas]")).toHaveCount(0);
 
     // The comparison table names the academy row once and has no bundled-course strip in a card.
