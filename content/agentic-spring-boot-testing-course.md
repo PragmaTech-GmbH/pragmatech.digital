@@ -443,7 +443,7 @@ included:
     - { title: "MCPs and tools", tool: "plug", kind: "Tips", text: "What to connect to your agent and what to keep away from it." }
   formatLabel: "Format"
   format:
-    - "25 lessons (video and text), about 3 hours of video"
+    - "Video and text lessons"
     - "Written summary and code for every lesson"
     - "Engine Kit with 12 months of updates, 24 for teams"
     - "Finish in one evening, apply the next morning"
@@ -488,59 +488,34 @@ skillAnatomy:
 
 curriculum:
   headline: "Curriculum"
-  intro: "Six modules. Every lesson is hands-on in Spring PetClinic with Claude Code for the demos. The skills are standardized, so you can easily adopt them for other coding agents like Codex, GitHub Copilot and Cursor."
+  intro: "Six modules that follow the engine: understand it, build it, plug it in and keep it running. Every lesson is hands-on in Spring PetClinic with Claude Code for the demos. The kit works with other coding agents like Codex, GitHub Copilot and Cursor."
   conceptsLabel: "Concepts you will take with you"
   concepts:
-    - { term: "Context starvation", text: "why an agent without your test strategy defaults to @SpringBootTest and mocks everywhere" }
-    - { term: "The four default failures", text: "the checklist to spot agent-written tests that prove nothing" }
-    - { term: "Slice first", text: "the decision rule for unit, slice or integration test, encoded in a skill" }
-    - { term: "One context per build", text: "how cached contexts and reused containers keep the suite under a minute" }
-    - { term: "The reviewer loop", text: "letting the agent audit its own output before you read a single line" }
-    - { term: "Harness over prompts", text: "where an instruction belongs: CLAUDE.md or AGENTS.md, a skill, or the prompt" }
+    - { tag: "Fast", term: "One context per build", text: "how cached contexts and reused containers keep the suite under a minute" }
+    - { tag: "Fast", term: "Guards for fast builds", text: "a gate that fails the pipeline when context starts or build time grow" }
+    - { tag: "Comprehensive", term: "Slice first", text: "the decision rule for unit, slice or integration test, so every change gets the right check" }
+    - { tag: "Comprehensive", term: "Harness over prompts", text: "where an instruction belongs, so every agent follows the same test strategy" }
+    - { tag: "Trustworthy", term: "The four default failures", text: "the checklist to spot agent-written tests that prove nothing" }
+    - { tag: "Trustworthy", term: "The reviewer loop", text: "letting the agent audit its own output before you read a single line" }
   modules:
-    - title: "Why AI-generated tests are bad by default"
-      summary: "What agents optimize for when you say \"write tests\", and why the result looks fine and proves nothing."
-      lessons:
-        - { title: "Welcome and how to get the most out of this course", duration: 3, free: true }
-        - { title: "What an agent does when you say \"write tests\"", duration: 4 }
-        - { title: "Context starvation: the agent does not know your test strategy", duration: 4 }
-        - { title: "The four default failures: @SpringBootTest everywhere, mocks everywhere, no assertions, one context per class", duration: 4, free: true }
-    - title: "Building the harness"
-      summary: "The project files that turn a generic agent into one that tests the way your team does."
-      lessons:
-        - { title: "CLAUDE.md and AGENTS.md: what belongs in, what does not", duration: 5 }
-        - { title: "My agentic development setup: how I work with coding agents day to day", duration: 5 }
-        - { title: "Skills vs. rules vs. prompts: where each instruction lives", duration: 4 }
-        - { title: "Installing the Skill Library in PetClinic for Claude Code, Copilot and Cursor", duration: 6 }
-    - title: "The Skill Library applied to Spring PetClinic"
-      summary: "One skill per lesson, each applied to real PetClinic code, each result reviewed."
-      lessons:
-        - { title: "unit-testing: owner and pet logic without a Spring context", duration: 6 }
-        - { title: "slice-testing: @DataJpaTest for the repositories", duration: 6 }
-        - { title: "slice-testing-webmvc: @WebMvcTest for the controllers", duration: 7 }
-        - { title: "integration-testing: one @SpringBootTest setup, reused everywhere", duration: 6 }
-        - { title: "testcontainers-setup: PostgreSQL once per JVM, not once per class", duration: 6 }
-        - { title: "test-setup-reviewer: let the agent audit its own output", duration: 4 }
-    - title: "Making the suite fast"
-      summary: "The settings and conventions that keep an agent-written suite under a minute."
-      lessons:
-        - { title: "Spring context caching: why 9 contexts become 2", duration: 5 }
-        - { title: "Parallel execution with Surefire, Failsafe and Gradle", duration: 5 }
-        - { title: "Testcontainers reuse and a single container per build", duration: 5 }
-        - { title: "Measuring what changed with the Spring Test Profiler", duration: 5 }
-    - title: "The daily workflow"
-      summary: "TDD, pull requests and maintenance with an agent that follows your rules."
-      lessons:
-        - { title: "TDD with an agent: red, green, refactor with guardrails", duration: 6 }
-        - { title: "Reviewing agent pull requests with the test-setup-reviewer skill", duration: 5 }
-        - { title: "Keeping skills updated as your project evolves", duration: 4 }
-        - { title: "Adapting the skills to your team conventions", duration: 5 }
-    - title: "Wrap-up"
-      summary: "A checklist you can hand to your team and where to go from here."
-      lessons:
-        - { title: "The checklist: what a trustworthy agent-written test looks like", duration: 4 }
-        - { title: "Where to go next: Masterclass, community, updates", duration: 3 }
-        - { title: "Certificate and course resources", duration: 3 }
+    - stage: "Understand"
+      title: "Verification is the new constraint"
+      summary: "Why agent-written tests look fine and prove little, what a Fast, Comprehensive and Trustworthy engine is, and a scorecard to audit your own engine."
+    - stage: "Build"
+      title: "The Testing Skill Library"
+      summary: "One skill per lesson, applied to real PetClinic code: unit, slice, integration and end-to-end tests, Testcontainers and the reviewer."
+    - stage: "Build"
+      title: "Adopting the engine to your project"
+      summary: "The onboarding prompt, your agent project files (CLAUDE.md, AGENTS.md) and a test strategy that fits your Java version, build tool and conventions."
+    - stage: "Plug in"
+      title: "Local development and CI/CD blueprints"
+      summary: "Hooks and a fast local loop, pipeline gates for human and agent changes, and the MCP servers and tools worth connecting."
+    - stage: "Maintain"
+      title: "Keep it fast and trusted"
+      summary: "Guards for fast builds, a context budget, finding unnecessary and flaky tests with the Spring Test Profiler, and keeping the kit updated."
+    - stage: "Playbook"
+      title: "My agentic testing setup and wrap-up"
+      summary: "How I work with coding agents day to day as copy-paste best practices, a checklist for your team and where to go next."
 
 instructor:
   # `intro` and `bullets` accept inline Markdown links (external links open in a new tab).

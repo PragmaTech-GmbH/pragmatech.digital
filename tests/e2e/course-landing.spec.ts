@@ -160,7 +160,7 @@ test.describe("course landing page structure", () => {
     await expect(page.locator("[data-story]")).toContainText("verification is now the bottleneck");
     await expect(page.locator("[data-format-item]")).toHaveCount(4);
     await expect(page.locator("[data-concept]")).toHaveCount(6);
-    await expect(page.locator("[data-concept]").first()).toContainText("Context starvation");
+    await expect(page.locator("[data-concept]").first()).toContainText("One context per build");
     await expect(page.locator("[data-ppp-guarantee]")).toHaveCount(2);
     await expect(page.locator("[data-ppp-guarantee]").first()).toContainText("money-back");
     await expect(page.locator("#team")).toHaveCount(1);
