@@ -7,13 +7,28 @@
         <h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{{ .headline }}</h2>
         <p class="text-lg text-slate-300 leading-relaxed max-w-3xl mb-12" data-engine-definition>{{ .definition }}</p>
 
-        <div class="grid md:grid-cols-3 gap-x-10 gap-y-8 mb-14">
-            {{ range .properties }}
-            <div class="border-t-2 border-brand-400 pt-4" data-engine-property>
-                <p class="text-3xl md:text-4xl font-bold font-heading text-white">{{ .title }}</p>
-                <p class="text-slate-300 mt-2">{{ .text }}</p>
+        <div class="grid md:grid-cols-[14rem_9rem_1fr] items-stretch mb-14" data-engine-arrows>
+            <div class="flex items-center justify-center rounded-2xl border-2 border-brand-400 bg-slate-800 px-5 py-6 text-center shadow-lg shadow-brand-500/10 mb-6 md:mb-0">
+                <p class="text-2xl font-bold font-heading text-white leading-tight">{{ $.Params.hero.engineName | default "Fast Feedback Engine" }}</p>
             </div>
-            {{ end }}
+            <div class="relative hidden md:block" aria-hidden="true">
+                <svg viewBox="0 0 100 300" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+                    <path d="M0 150 C 55 150 45 50 100 50" fill="none" stroke="#38bdf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 150 L100 150" fill="none" stroke="#38bdf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 150 C 55 150 45 250 100 250" fill="none" stroke="#38bdf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <span class="absolute right-0 top-[16.667%] -translate-y-1/2 border-y-[6px] border-y-transparent border-l-[10px] border-l-brand-400"></span>
+                <span class="absolute right-0 top-1/2 -translate-y-1/2 border-y-[6px] border-y-transparent border-l-[10px] border-l-brand-400"></span>
+                <span class="absolute right-0 top-[83.333%] -translate-y-1/2 border-y-[6px] border-y-transparent border-l-[10px] border-l-brand-400"></span>
+            </div>
+            <div class="grid md:grid-rows-3 gap-4 md:gap-0 md:pl-3">
+                {{ range .properties }}
+                <div class="flex flex-col justify-center border-l-2 border-brand-400 pl-4 md:border-l-0 md:pl-0 md:h-24" data-engine-property>
+                    <p class="text-3xl md:text-4xl font-bold font-heading text-white leading-none">{{ .title }}</p>
+                    <p class="text-slate-300 mt-1.5">{{ .text }}</p>
+                </div>
+                {{ end }}
+            </div>
         </div>
 
         {{ with .dora }}
