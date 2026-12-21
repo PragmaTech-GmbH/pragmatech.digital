@@ -43,17 +43,17 @@
 .he-subtitle { font:700 1.5rem/1.25 'Space Grotesk',sans-serif; color:#0f172a; margin-top:2rem; margin-bottom:.75rem; }
 .he-lead { font-size:1.125rem; line-height:1.65; color:#475569; max-width:68ch; margin-bottom:1rem; }
 .he-note { font-size:.8125rem; color:#64748b; margin-top:.5rem; }
-/* One stage after the other, so the visitor scrolls through the cycle. */
-.he-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-content:center; min-height:44svh; border-top:1px solid #cbd5e1; padding-block:2.5rem; }
-.he-stage:last-child { border-bottom:1px solid #cbd5e1; }
-.he-stage__name { font:700 3rem/1 'Space Grotesk',sans-serif; color:#0f172a; }
-.he-stage__line { font-size:1.125rem; font-weight:600; margin-top:.75rem; }
+/* The four stages as compact cards in a grid. */
+.he-stages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-top:2rem; }
+.he-stage { display:flex; flex-direction:column; gap:1rem; background:#fff; border:1px solid #e2e8f0; border-radius:1rem; padding:1.5rem; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.he-stage > div:first-child svg { width:3rem; height:3rem; }
+.he-stage__name { font:700 1.625rem/1.1 'Space Grotesk',sans-serif; color:#0f172a; margin-top:.5rem; }
+.he-stage__line { font-size:1rem; font-weight:600; margin-top:.35rem; }
 .he-stage__line--bad { color:#be123c; }
 .he-stage__line--good { color:#047857; }
 .he-list li { border-left:2px solid #0ea5e9; padding:.35rem 0 .35rem 1rem; margin-bottom:.75rem; color:#334155; font-size:1.0625rem; }
-/* Spell checker underline, as in a word processor. */
-.he-list--bad li { border-left:0; padding-left:0; }
-.he-list--bad span { text-decoration:underline wavy #dc2626; text-decoration-thickness:.09em; text-underline-offset:.3em; text-decoration-skip-ink:none; }
+.he-list--bad li { border-left:0; padding:.15rem 0 .15rem 1.5rem; margin-bottom:.4rem; font-size:.9375rem; position:relative; }
+.he-list--bad li::before { content:"\2715"; position:absolute; left:0; top:.15rem; color:#dc2626; font-weight:700; font-size:.8rem; }
 .he-list--good li { border-color:#047857; }
 .he-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-block:2.5rem; counter-reset:step; }
 .he-steps li { counter-increment:step; border-top:3px solid #0ea5e9; padding:1rem 1rem 0 0; font-weight:600; color:#0f172a; }
@@ -93,8 +93,7 @@
 
 @media (max-width:1023px) {
   .he-imagine { grid-template-columns:minmax(0,1fr); }
-  .he-stage, .he-columns { grid-template-columns:minmax(0,1fr); }
-  .he-stage { min-height:0; }
+  .he-columns, .he-stages { grid-template-columns:minmax(0,1fr); }
   .he-steps { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 }
 
@@ -148,3 +147,14 @@
 .home-rail__cta-button.he-rail-button { display:flex; align-items:center; justify-content:center; gap:.5rem; }
 
 .home-rail__cta-button .he-cta-badge { color:#713f12; line-height:1rem; }
+
+/* One column: no side menu, the content is centered. */
+.he .home-layout { display:block; padding-inline:max(1.5rem, calc((100% - 80rem) / 2)); }
+.he .home-layout__rail { display:none; }
+
+/* Section intros are centered, like the hero. Cards and lists keep left-aligned text. */
+.he .home-layout__main .he-eyebrow,
+.he .home-layout__main .he-title,
+.he .home-layout__main .he-lead,
+.he .home-layout__main .he-subtitle { text-align:center; margin-left:auto; margin-right:auto; }
+.he .home-layout__main .he-star { display:block; margin-left:auto; margin-right:auto; }
