@@ -20,19 +20,25 @@
                 {{ $dy := mul 215 (math.Sin $angle) }}
                 <line x1="{{ add 500 (mul $dx 0.42) }}" y1="{{ add 300 (mul $dy 0.42) }}" x2="{{ add 500 (mul $dx 0.6) }}" y2="{{ add 300 (mul $dy 0.6) }}" stroke="#0284c7" stroke-width="2.5" marker-end="url(#kit-arrow)"/>
                 {{ end }}
-                <path d="M438 250 V222 a14 14 0 0 1 14-14 H548 a14 14 0 0 1 14 14 V250" fill="none" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
-                <rect x="395" y="245" width="210" height="140" rx="12" fill="url(#kit-glow)" stroke="#d97706" stroke-width="3"/>
-                <rect x="395" y="245" width="210" height="36" rx="12" fill="#f59e0b" stroke="#d97706" stroke-width="3"/>
-                <rect x="483" y="268" width="34" height="24" rx="5" fill="#fff" stroke="#92400e" stroke-width="3"/>
+                <rect x="425" y="215" width="150" height="14" rx="7" fill="#475569"/>
+                <rect x="440" y="226" width="12" height="24" fill="#334155"/>
+                <rect x="548" y="226" width="12" height="24" fill="#334155"/>
+                <rect x="380" y="245" width="240" height="140" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+                <rect x="380" y="245" width="240" height="44" rx="10" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                <rect x="394" y="262" width="26" height="30" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+                <rect x="580" y="262" width="26" height="30" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+                <circle cx="407" cy="277" r="3.5" fill="#475569"/><circle cx="593" cy="277" r="3.5" fill="#475569"/>
+                <rect x="384" y="305" width="232" height="5" fill="#991b1b"/>
+                <rect x="384" y="368" width="232" height="5" fill="#991b1b"/>
+                <rect x="452" y="298" width="96" height="14" rx="3" fill="#fecaca" opacity="0"/>
             </svg>
             <div class="absolute text-center -translate-x-1/2 -translate-y-1/2 w-[17%]" style="left:50%;top:56%">
-                <p class="text-[0.625rem] font-bold uppercase tracking-widest text-amber-900">{{ $.Params.included.toolboxLabel }}</p>
-                <p class="text-sm font-bold font-heading text-slate-900 leading-tight">{{ $.Params.included.toolboxTitle }}</p>
+                <p class="text-[0.625rem] font-bold uppercase tracking-widest text-red-100">{{ $.Params.included.toolboxLabel }}</p>
+                <p class="text-sm font-bold font-heading text-white leading-tight">{{ $.Params.included.toolboxTitle }}</p>
             </div>
             {{ range $index, $tool := . }}
             {{ $angle := sub (mul $step $index) 1.570796 }}
             <div class="absolute w-[22%] -translate-x-1/2 -translate-y-1/2 bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="left:{{ add 50 (mul 36 (math.Cos $angle)) }}%;top:{{ add 50 (mul 35.8 (math.Sin $angle)) }}%" data-kit-tool>
-                <p class="text-[0.625rem] font-bold uppercase tracking-wide text-brand-600">{{ $tool.kind }}</p>
                 <h3 class="text-sm font-bold text-slate-900 leading-snug">{{ $tool.title }}</h3>
                 <p class="text-xs text-slate-600 leading-snug mt-1">{{ $tool.text }}</p>
             </div>
@@ -41,7 +47,6 @@
         <ul class="md:hidden grid gap-3 mb-10">
             {{ range . }}
             <li class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-                <p class="text-xs font-bold uppercase tracking-wide text-brand-600">{{ .kind }}</p>
                 <h3 class="font-bold text-slate-900">{{ .title }}</h3>
                 <p class="text-sm text-slate-600">{{ .text }}</p>
             </li>
