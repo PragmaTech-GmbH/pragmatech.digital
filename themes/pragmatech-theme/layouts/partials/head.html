@@ -132,6 +132,11 @@
     <script src="{{ $bundleJs.RelPermalink }}" defer></script>
     {{ end }}
 
+    {{ if .IsHome }}
+    {{/* Same denser type as the course page: 14px root shows more text per screen. */}}
+    <style>html{font-size:87.5%}</style>
+    {{ end }}
+
     {{ if eq .Layout "course-landing" }}
     {{/* Denser type on the course page: Tailwind sizes use rem, so 14px root shows more text per screen. */}}
     <style>html{font-size:87.5%}</style>
