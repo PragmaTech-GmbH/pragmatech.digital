@@ -92,6 +92,11 @@
     {{ $demoJs = $demoJs | minify | fingerprint }}
     {{ end }}
     <script src="{{ $demoJs.RelPermalink }}" defer></script>
+    {{ $engineJs := resources.Get "js/engine.js" }}
+    {{ if hugo.IsProduction }}
+    {{ $engineJs = $engineJs | minify | fingerprint }}
+    {{ end }}
+    <script src="{{ $engineJs.RelPermalink }}" defer></script>
     {{ $exitPopupJs := resources.Get "js/exit-popup.js" }}
     {{ if hugo.IsProduction }}
     {{ $exitPopupJs = $exitPopupJs | minify }}

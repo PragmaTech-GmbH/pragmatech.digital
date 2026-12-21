@@ -11,17 +11,30 @@ function collectPageErrors(page: Page): Error[] {
 }
 
 test.describe("course landing page structure", () => {
-  test("hero CTAs point to pricing and curriculum", async ({ page }) => {
+  test("hero shows the outcome and the engine animation, without buttons", async ({ page }) => {
     const pageErrors = collectPageErrors(page);
     await page.route("**/api/ppp*", (route) => route.fulfill({ status: 404, body: "" }));
     await page.goto(coursePath);
 
-    await expect(page.locator("h1")).toContainText("Agentic Spring Boot Testing");
-    await expect(page.locator("[data-hero-primary-cta]")).toHaveCount(0);
-    await expect(page.locator("[data-hero-secondary-cta]")).toHaveCount(0);
+    await expect(page.locator("h1")).toContainText("Agents write the code.");
+    await expect(page.locator("h1")).toContainText("Your Fast Feedback Engine proves it works.");
+    // The search words stay in the page title.
+    await expect(page).toHaveTitle(/Agentic Spring Boot Testing/);
+    // All common coding agents, with a logo each.
+    await expect(page.locator("[data-hero-tools]")).toContainText("Works with");
+    for (const agentName of ["Claude Code", "Codex", "GitHub Copilot", "Cursor"]) {
+      await expect(page.locator("[data-hero-tools]")).toContainText(agentName);
+    }
+    await expect(page.locator("[data-hero-tools] .lp-blueprint__tool-icon")).toHaveCount(4);
+    // The hero has no buttons and no text below the animation.
+    await expect(page.locator("[data-hero-primary-cta], [data-hero-secondary-cta]")).toHaveCount(0);
+    await expect(page.locator("[data-engine-flow]")).toContainText("Regression/Failure detected");
     await expect(page.locator("[data-final-cta]")).toHaveAttribute("href", "#pricing");
+    await expect(page.locator("[data-proof-bar] a")).toHaveCount(4);
+    // The engine tokens are added by engine.js: both a developer and an AI agent change.
+    await expect(page.locator("[data-engine-tokens] > g")).toHaveCount(8);
 
-    for (const anchor of ["#demo", "#skills", "#curriculum", "#pricing", "#faq"]) {
+    for (const anchor of ["#problem", "#life", "#engine", "#inside", "#demo", "#sources", "#about", "#proof", "#skills", "#curriculum", "#pricing", "#faq"]) {
       await expect(page.locator(anchor)).toHaveCount(1);
     }
     expect(pageErrors).toEqual([]);
@@ -41,17 +54,65 @@ test.describe("course landing page structure", () => {
     });
   });
 
-  test("renders pains, status quo, demo and included sections from frontmatter", async ({ page }) => {
+  test("renders pains, life table, demo and included sections from frontmatter", async ({ page }) => {
     await page.goto(coursePath);
     await expect(page.locator("[data-pain-item]")).toHaveCount(6);
+    await expect(page.locator("[data-pain-fix]")).toHaveCount(6);
+    await expect(page.locator("[data-pain-survey]")).toContainText("Self-selected audience");
+    await expect(page.locator("[data-life-row]")).toHaveCount(7);
+    await expect(page.locator("[data-life-highlight]").first()).toContainText("replaced by evidence");
     await expect(page.locator("[data-demo-panel]")).toHaveCount(2);
     await expect(page.locator('[data-demo-panel="without"]')).toContainText("Time elapsed: 38.4 s");
     await expect(page.locator('[data-demo-panel="with"]')).toContainText("Time elapsed: 4.1 s");
     await expect(page.locator("[data-demo-focus]")).toHaveCount(4);
     await expect(page.locator("[data-demo-focus]").nth(3)).toContainText("Parallelizability");
-    await expect(page.locator("[data-included-item]")).toHaveCount(7);
+    await expect(page.locator("[data-included-item]")).toHaveCount(5);
     await expect(page.locator("[data-testimonial]")).toHaveCount(6);
     await expect(page.locator("[data-endorsement]")).toHaveCount(3);
+  });
+
+  test("explains the engine, lets visitors inspect its six parts and shows the sources", async ({ page }) => {
+    // The hotspots pulse. Reduced motion stops the pulse, so Playwright can click them.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(coursePath);
+    await expect(page.locator("[data-engine-definition]")).toContainText("fast, comprehensive test suite plus the agent setup around it");
+    await expect(page.locator("[data-engine-property]")).toHaveCount(3);
+    await expect(page.locator("[data-engine-stage]")).toHaveCount(3);
+    await expect(page.locator("[data-engine-dora]")).toContainText("DORA");
+
+    // Six parts, one visible at a time.
+    await expect(page.locator("[data-engine-part]")).toHaveCount(6);
+    await expect(page.locator('[data-engine-part="1"]')).toBeVisible();
+    await expect(page.locator('[data-engine-part="3"]')).toBeHidden();
+    await page.locator('[data-engine-hotspot="3"]').click();
+    await expect(page.locator('[data-engine-part="3"]')).toBeVisible();
+    await expect(page.locator('[data-engine-part="3"]')).toContainText("Where each instruction belongs");
+    await expect(page.locator('[data-engine-part="1"]')).toBeHidden();
+    await page.locator('[data-engine-tab="5"]').click();
+    await expect(page.locator('[data-engine-part="5"]')).toContainText("Plug the engine in");
+    await expect(page.locator("[data-engine-week] .grid > div")).toHaveCount(5);
+
+    await expect(page.locator("[data-source-item]")).toHaveCount(6); // visible on small screens only
+    await expect(page.locator("[data-sources-diagram]")).toContainText("PragmaTech's years");
+    await expect(page.locator("#sources")).not.toContainText("Survey");
+  });
+
+  test("shows who PragmaTech is and the two consulting cases with the honesty note", async ({ page }) => {
+    await page.goto(coursePath);
+    await expect(page.locator("[data-company-kpis] > div")).toHaveCount(4);
+    await expect(page.locator("[data-company-method] > div")).toHaveCount(3);
+    await expect(page.locator("[data-company-lifecycle] li")).toHaveCount(5);
+    await expect(page.locator("[data-safety-net-cta]")).toHaveAttribute("href", /cal\.com\/pragmatech/);
+
+    await expect(page.locator("[data-case]")).toHaveCount(2);
+    await expect(page.locator('[data-case="immoscout24"]')).toContainText("26 min");
+    await expect(page.locator('[data-case="immoscout24"]')).toContainText("26 min");
+    await expect(page.locator('[data-case="aboutbits"]')).toContainText("15 min");
+    await expect(page.locator('[data-case="aboutbits"]')).toContainText("in parallel");
+    await expect(page.locator("[data-case-bill]")).toHaveCount(2);
+    await expect(page.locator('[data-case="immoscout24"] [data-case-bill-total]')).toHaveText("84,000€");
+    await expect(page.locator('[data-case="aboutbits"] [data-case-bill-total]')).toHaveText("48,000€");
+    await expect(page.locator("[data-case-note]")).toContainText("Your result depends on your project");
   });
 
   test("curriculum shows module titles only, without lesson count and running time", async ({ page }) => {
@@ -69,7 +130,7 @@ test.describe("course landing page structure", () => {
   test("FAQ items open and close without JavaScript", async ({ page }) => {
     await page.goto(coursePath);
     const faqItems = page.locator("[data-faq-item]");
-    await expect(faqItems).toHaveCount(9);
+    await expect(faqItems).toHaveCount(14);
 
     const firstItem = faqItems.first();
     await expect(firstItem).not.toHaveAttribute("open", "");
@@ -90,57 +151,49 @@ test.describe("course landing page structure", () => {
     await expect(diagram).toContainText("Your project");
     await expect(diagram).toContainText("test-setup-reviewer");
 
-    // No bundled-course box above the cards, the Bundle card shows its add-on courses itself.
+    // The comparison table names the academy row once and has no bundled-course strip in a card.
     await expect(page.locator("[data-ppp-every-edition]")).toHaveCount(0);
-    // Cards build on each other, so no card repeats the bundled-course strip.
-    const bundleAddOns = page.locator('[data-product="bundle_edition"] [data-ppp-card-base]');
-    await expect(page.locator('[data-product="bundle_edition"] [data-addons-label]')).toHaveText("Everything in Course Edition, plus");
-    await expect(bundleAddOns).toContainText("Masterclass");
-    await expect(page.locator("[data-ppp-card-base]")).toHaveCount(1);
-    await expect(page.locator('[data-product="team_edition"]')).toContainText("Everything in Bundle Edition, plus");
+    await expect(page.locator("[data-pricing-table]")).toContainText("Access to the PragmaTech Testing Course Academy");
+    await expect(page.locator('[data-product="bundle_edition"]')).toContainText("yes (327€ value)");
+    await expect(page.locator('[data-product="course_edition"]')).toContainText("Developer License");
   });
 
-  test("renders story, callout, spotlights, concepts, format, audience, team and guarantee", async ({ page }) => {
+  test("renders story, concepts, format, team and guarantee", async ({ page }) => {
     await page.goto(coursePath);
-    await expect(page.locator("[data-story] p")).toHaveCount(4);
-    await expect(page.locator("[data-callout]")).toContainText("not a prompt-engineering course");
-    await expect(page.locator("[data-spotlight]")).toHaveCount(2);
-    await expect(page.locator("[data-spotlight]").first()).toContainText("Mudi Lukman");
+    await expect(page.locator("[data-story]")).toContainText("verification is now the bottleneck");
     await expect(page.locator("[data-format-item]")).toHaveCount(4);
     await expect(page.locator("[data-concept]")).toHaveCount(6);
     await expect(page.locator("[data-concept]").first()).toContainText("Context starvation");
-    await expect(page.locator("[data-audience]")).toHaveCount(2);
     await expect(page.locator("[data-ppp-guarantee]")).toHaveCount(2);
     await expect(page.locator("[data-ppp-guarantee]").first()).toContainText("money-back");
     await expect(page.locator("#team")).toHaveCount(1);
     await expect(page.locator("[data-team-cta]")).toHaveCount(0);
-    // The two spotlight students do not repeat in the grid.
     await expect(page.locator("[data-testimonial]")).toHaveCount(6);
-    await expect(page.locator("[data-testimonial]", { hasText: "Mudi Lukman" })).toHaveCount(0);
   });
 
-  test("pricing has Course and Bundle edition cards with the PPP contract and a fixed-price Team card", async ({ page }) => {
+  test("pricing is a comparison table with the PPP contract and a Team License that books a call", async ({ page }) => {
     await page.goto(coursePath);
-    const courseEditionCard = page.locator('[data-ppp-product="course_edition"]');
-    await expect(courseEditionCard).toHaveCount(1);
-    await expect(courseEditionCard.locator("[data-ppp-price]")).toHaveAttribute("data-ppp-base-price", "329");
-    // The Course Edition is for students who already own the bundled courses.
-    await expect(courseEditionCard.locator("[data-ppp-card-base]")).toHaveCount(0);
+    const developerColumn = page.locator('[data-ppp-product="course_edition"]');
+    await expect(developerColumn).toHaveCount(1);
+    await expect(developerColumn.locator("[data-ppp-price]")).toHaveAttribute("data-ppp-base-price", "329");
 
-    const bundleEditionCard = page.locator('[data-ppp-product="bundle_edition"]');
-    await expect(bundleEditionCard).toHaveCount(1);
-    await expect(bundleEditionCard.locator("[data-ppp-price]")).toHaveAttribute("data-ppp-base-price", "490");
-    await expect(bundleEditionCard.locator("[data-ppp-cta]")).toHaveAttribute("href", /copecart\.com/);
+    const completeColumn = page.locator('[data-ppp-product="bundle_edition"]');
+    await expect(completeColumn).toHaveCount(1);
+    await expect(completeColumn.locator("[data-ppp-price]")).toHaveAttribute("data-ppp-base-price", "490");
+    await expect(completeColumn.locator("[data-ppp-cta]")).toHaveAttribute("href", /copecart\.com/);
 
-    const teamCard = page.locator('[data-product="team_edition"]');
-    await expect(teamCard).toHaveCount(1);
-    await expect(teamCard).not.toHaveAttribute("data-ppp-product", /.*/);
-    await expect(teamCard.locator("[data-product-price]")).toHaveText("3,990€");
-    await expect(teamCard.locator("[data-quote-cta]")).toHaveCount(0);
-    await expect(teamCard.locator("[data-product-note]")).toContainText("Larger team");
+    // Team License: 5 seats, 2,990 EUR, no PPP and no checkout until the 5-seat product exists.
+    const teamColumn = page.locator('[data-product="team_edition"]');
+    await expect(teamColumn).toHaveCount(1);
+    await expect(teamColumn).not.toHaveAttribute("data-ppp-product", /.*/);
+    await expect(teamColumn.locator("[data-product-price]")).toHaveText("2,990€");
+    await expect(teamColumn).toContainText("5 seats");
+    await expect(teamColumn.locator("[data-product-cta]")).toHaveText("Book a team call");
+    await expect(teamColumn.locator("[data-product-cta]")).toHaveAttribute("href", /cal\.com\/pragmatech/);
+    await expect(teamColumn.locator("[data-product-note]")).toContainText("6 or more developers");
     await expect(page.locator("[data-ppp-product]")).toHaveCount(2);
     await expect(page.locator("[data-manager-template-link]")).toHaveAttribute("href", /agentic-spring-boot-testing-course\/convince-your-manager\/$/);
-    await expect(page.locator("[data-team-overflow]")).toContainText("Larger team");
+    await expect(page.locator("[data-team-overflow]")).toContainText("6 or more developers");
     await expect(page.locator("[data-ppp-banner]")).toBeHidden();
   });
 });

@@ -73,11 +73,9 @@ async function expectTeamEditionUntouched(page: Page) {
   const teamCard = page.locator('[data-product="team_edition"]');
   await expect(teamCard).toHaveCount(1);
   await expect(teamCard).not.toHaveAttribute("data-ppp-product", /.*/);
-  await expect(teamCard.locator("[data-product-price]")).toHaveText("3,990€");
-  await expect(teamCard.locator("[data-product-cta]")).toHaveAttribute(
-    "href",
-    "https://www.copecart.com/products/pid-team_edition/checkout?locale=en",
-  );
+  await expect(teamCard.locator("[data-product-price]")).toHaveText("2,990€");
+  // No checkout until the 5-seat CopeCart product exists: the button books a team call.
+  await expect(teamCard.locator("[data-product-cta]")).toHaveAttribute("href", /cal\.com\/pragmatech/);
 }
 
 test.describe("PPP pricing on the course landing page", () => {

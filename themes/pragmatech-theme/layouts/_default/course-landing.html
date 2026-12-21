@@ -1,25 +1,26 @@
 {{ define "main" }}
-{{/* Course sales landing page. All copy lives in the content frontmatter; the
-     sections are partials under layouts/partials/course/. Order follows the
-     persuasion flow: promise -> story -> pain -> before/after -> proof (demo) ->
-     positioning -> offer (included, skills, curriculum) -> trust (instructor,
-     testimonials) -> audience -> price -> team -> objections (FAQ) -> final CTA ->
-     secondary conversion (preview lesson). */}}
+{{/* Course sales landing page: Fast Feedback Engine for Spring Boot. All copy lives in the content
+     frontmatter; the sections are partials under layouts/partials/course/. Order follows the
+     persuasion flow (see the landing page restructure notes): promise and proof bar -> current pain ->
+     life without and with the engine -> what the engine is -> inspect the engine -> measured demo ->
+     what goes into the engine -> who is PragmaTech -> two consulting cases -> trust -> what you get
+     (included, skills, curriculum) -> audience -> price -> guarantee -> team -> objections (FAQ) -> final CTA. */}}
 {{ partial "course/hero.html" . }}
 {{ partial "course/story.html" . }}
 {{ partial "course/pains.html" . }}
-{{ partial "course/quote.html" (dict "quote" .Params.spotlights.afterPains "tone" "white") }}
-{{ partial "course/status-quo.html" . }}
+{{ partial "course/life.html" . }}
+{{ partial "course/engine.html" . }}
+{{ partial "course/inspect.html" . }}
 {{ partial "course/demo-terminal.html" . }}
-{{ partial "course/callout.html" . }}
-{{ partial "course/quote.html" (dict "quote" .Params.spotlights.afterDemo "tone" "slate") }}
+{{ partial "course/sources.html" . }}
+{{ partial "course/company.html" . }}
+{{ partial "course/instructor.html" . }}
+{{ partial "course/cases.html" . }}
+{{ partial "course/testimonials.html" . }}
 {{ partial "course/included.html" . }}
 {{ partial "course/skills.html" . }}
 {{ partial "course/skill-anatomy.html" . }}
 {{ partial "course/curriculum.html" . }}
-{{ partial "course/instructor.html" . }}
-{{ partial "course/testimonials.html" . }}
-{{ partial "course/audience.html" . }}
 {{ partial "course/pricing.html" . }}
 {{ partial "course/bundle.html" . }}
 {{ partial "course/guarantee.html" . }}

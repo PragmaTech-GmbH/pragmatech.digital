@@ -1,0 +1,52 @@
+{{/* What a Fast Feedback Engine is: definition, three properties, the DORA argument and the three stages.
+     Copy: params.engine */}}
+{{ with .Params.engine }}
+<section id="engine" class="bg-slate-900 border-b border-slate-800 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">{{ .eyebrow }}</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ .headline }}</h2>
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-emerald-400 mb-4">{{ .goalLabel }}</p>
+        <div class="grid md:grid-cols-3 gap-5">
+            {{ range .properties }}
+            <div class="rounded-2xl bg-gradient-to-b from-slate-800 to-slate-800/40 border-2 border-brand-400/60 p-6 xl:p-8 text-center shadow-lg shadow-brand-500/10" data-engine-property>
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mb-4" aria-hidden="true">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <p class="text-3xl md:text-4xl xl:text-5xl font-bold font-heading text-white break-words">{{ .title }}</p>
+                <p class="text-base text-slate-300 mt-3">{{ .text }}</p>
+            </div>
+            {{ end }}
+        </div>
+
+        <p class="max-w-4xl mt-8 rounded-xl border-l-4 border-brand-400 bg-slate-800/60 px-6 py-5 text-lg font-heading font-medium text-white leading-snug" data-engine-definition>{{ .definition }}</p>
+
+        {{ with .dora }}
+        <div class="grid lg:grid-cols-2 gap-8 mt-10 rounded-2xl border border-slate-700 bg-slate-800/40 p-6 md:p-8" data-engine-dora>
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-2">{{ .label }}</p>
+                <h3 class="text-2xl font-bold text-white mb-3">{{ .headline }}</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">{{ .text }}</p>
+            </div>
+            <div>
+                <ul class="space-y-3 text-sm text-slate-300 list-disc pl-5">
+                    {{ range .points }}<li>{{ . }}</li>{{ end }}
+                </ul>
+                <p class="mt-4 text-xs text-slate-400">{{ .source }}</p>
+            </div>
+        </div>
+        {{ end }}
+
+        <div class="grid md:grid-cols-3 gap-4 mt-10">
+            {{ range $index, $stage := .stages }}
+            <div class="rounded-xl bg-slate-800/60 border border-slate-700 p-6" data-engine-stage>
+                <p class="text-xs font-mono text-brand-400">{{ printf "STAGE %d" (add $index 1) }}</p>
+                <h3 class="text-2xl font-bold text-white mt-1 mb-2">{{ $stage.title }}</h3>
+                <p class="text-sm text-slate-300">{{ $stage.text }}</p>
+                <p class="mt-3 text-xs font-mono text-slate-400">{{ $stage.items }}</p>
+            </div>
+            {{ end }}
+        </div>
+        <p class="mt-6 text-slate-300">{{ .closing }}</p>
+    </div>
+</section>
+{{ end }}
