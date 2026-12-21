@@ -34,7 +34,7 @@ test.describe("course landing page structure", () => {
     // The engine tokens are added by engine.js: both a developer and an AI agent change.
     await expect(page.locator("[data-engine-tokens] > g")).toHaveCount(8);
 
-    for (const anchor of ["#problem", "#life", "#engine", "#inside", "#demo", "#sources", "#about", "#proof", "#skills", "#curriculum", "#pricing", "#faq"]) {
+    for (const anchor of ["#problem", "#life", "#engine", "#inside", "#demo", "#sources", "#instructor", "#proof", "#kit", "#skills", "#curriculum", "#pricing", "#faq"]) {
       await expect(page.locator(anchor)).toHaveCount(1);
     }
     expect(pageErrors).toEqual([]);
@@ -65,9 +65,9 @@ test.describe("course landing page structure", () => {
     await expect(page.locator('[data-demo-panel="without"]')).toContainText("Time elapsed: 38.4 s");
     await expect(page.locator('[data-demo-panel="with"]')).toContainText("Time elapsed: 4.1 s");
     await expect(page.locator("[data-demo-focus]")).toHaveCount(4);
-    await expect(page.locator("[data-demo-focus]").nth(3)).toContainText("Parallelizability");
+    await expect(page.locator("[data-demo-focus]").nth(3)).toContainText("CI gate");
     await expect(page.locator("[data-included-item]")).toHaveCount(5);
-    await expect(page.locator("[data-testimonial]")).toHaveCount(6);
+    await expect(page.locator("[data-testimonial]")).toHaveCount(3);
     await expect(page.locator("[data-endorsement]")).toHaveCount(3);
   });
 
@@ -97,12 +97,9 @@ test.describe("course landing page structure", () => {
     await expect(page.locator("#sources")).not.toContainText("Survey");
   });
 
-  test("shows who PragmaTech is and the two consulting cases with the honesty note", async ({ page }) => {
+  test("shows the two consulting cases with the honesty note", async ({ page }) => {
     await page.goto(coursePath);
-    await expect(page.locator("[data-company-kpis] > div")).toHaveCount(4);
-    await expect(page.locator("[data-company-method] > div")).toHaveCount(3);
-    await expect(page.locator("[data-company-lifecycle] li")).toHaveCount(5);
-    await expect(page.locator("[data-safety-net-cta]")).toHaveAttribute("href", /cal\.com\/pragmatech/);
+    await expect(page.locator("#about")).toHaveCount(0);
 
     await expect(page.locator("[data-case]")).toHaveCount(2);
     await expect(page.locator('[data-case="immoscout24"]')).toContainText("26 min");
@@ -142,14 +139,15 @@ test.describe("course landing page structure", () => {
   });
 
 
-  test("shows the course + skill set diagram and the pricing add-on box", async ({ page }) => {
+  test("shows the Engine Kit tree and the pricing add-on box", async ({ page }) => {
     await page.goto(coursePath);
-    const diagram = page.locator("[data-course-diagram]");
-    await expect(diagram).toHaveCount(1);
-    await expect(diagram).toContainText("Online course");
-    await expect(diagram).toContainText("Skill library");
-    await expect(diagram).toContainText("Your project");
-    await expect(diagram).toContainText("test-setup-reviewer");
+    const kitTree = page.locator("[data-kit-tree]");
+    await expect(kitTree).toHaveCount(1);
+    await expect(kitTree).toContainText("fast-feedback-engine/");
+    for (const directory of ["audit/", "ci/", "local/", "skills/", "mcp/"]) {
+      await expect(kitTree).toContainText(directory);
+    }
+    await expect(page.locator("[data-hero-ctas] a")).toHaveCount(2);
 
     // The comparison table names the academy row once and has no bundled-course strip in a card.
     await expect(page.locator("[data-ppp-every-edition]")).toHaveCount(0);
@@ -168,7 +166,7 @@ test.describe("course landing page structure", () => {
     await expect(page.locator("[data-ppp-guarantee]").first()).toContainText("money-back");
     await expect(page.locator("#team")).toHaveCount(1);
     await expect(page.locator("[data-team-cta]")).toHaveCount(0);
-    await expect(page.locator("[data-testimonial]")).toHaveCount(6);
+    await expect(page.locator("[data-testimonial]")).toHaveCount(3);
   });
 
   test("pricing is a comparison table with the PPP contract and a Team License that books a call", async ({ page }) => {

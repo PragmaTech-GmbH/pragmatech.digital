@@ -1,6 +1,6 @@
 ---
 title: "Agentic Spring Boot Testing - Build the Fast Feedback Engine for Your Project"
-description: "Agents write the code, your Fast Feedback Engine proves it works. Online course and skill library for Spring Boot: build a fast, comprehensive test suite that your team and your coding agents (Claude Code, Codex, GitHub Copilot, Cursor) can trust."
+description: "Agents write the code, your Fast Feedback Engine proves it works. Online course and Engine Kit for Spring Boot: build a fast, comprehensive test suite that your team and your coding agents (Claude Code, Codex, GitHub Copilot, Cursor) can trust."
 layout: "course-landing"
 # Publish date and author for link previews and the schema.org Course data (partials/course/seo.html).
 date: 2026-10-02T09:00:00+02:00
@@ -21,7 +21,10 @@ hero:
   eyebrow: "Now available - on-demand course"
   headlineLead: "Agents write the code."
   headlineAccent: "Your Fast Feedback Engine proves it works."
-  subline: "Online course to build your own Fast Feedback Engine and achieve confidence in every commit in the agentic development era."
+  subline: "Online course and Engine Kit to build your own Fast Feedback Engine and achieve confidence in every commit in the agentic development era."
+  ctas:
+    primary: { text: "See what you get", href: "#kit" }
+    secondary: { text: "See licenses", href: "#pricing" }
   toolsLabel: "Works with"
   tools:
     - { name: "Claude Code", icon: "images/logos/claude.svg", color: "#d97757" }
@@ -45,8 +48,8 @@ hero:
 proofBar:
   logosLabel: "Teams we worked with"
   stats:
-    - { value: "10+ years", label: "of Spring Boot testing and developer productivity consulting", href: "#about" }
-    - { value: "11,000+", label: "people in our academy, workshops, talks and webinars", href: "#about" }
+    - { value: "10+ years", label: "of Spring Boot testing and developer productivity consulting", href: "#instructor" }
+    - { value: "11,000+", label: "people in our academy, workshops, talks and webinars", href: "#instructor" }
     - { value: "26 to 12 min", label: "build time at ImmoScout24", href: "#proof" }
     - { value: "15 to 3 min", label: "build time at AboutBits", href: "#proof" }
 
@@ -165,7 +168,7 @@ inspect:
         - "Keep a few full integration tests for the paths that really need the whole application."
       mistake: "The agent starts the whole application for a utility class."
       artifact: "7 skills (the cylinders)"
-      taught: "Module 3 - Skill Library"
+      taught: "Kit: skills/"
     - id: 2
       name: "Speed"
       hotspot: { x: 280, y: 310 }
@@ -177,7 +180,7 @@ inspect:
         - "Run tests in parallel where they are independent."
       mistake: "Every test class starts its own context and its own containers."
       artifact: "Gauges: build time, context starts"
-      taught: "Module 3 and Module 4"
+      taught: "Kit: audit/ and skills/"
     - id: 3
       name: "Agent harness"
       hotspot: { x: 250, y: 30 }
@@ -189,7 +192,7 @@ inspect:
         - "Use a prompt only for the task at hand. Do not repeat rules in every prompt."
       mistake: "A long instruction file that the agent ignores half the time."
       artifact: "Fuel line: CLAUDE.md, AGENTS.md"
-      taught: "Module 3 and Module 4"
+      taught: "Kit: local/"
     - id: 4
       name: "Tools and MCP"
       hotspot: { x: 132, y: 170 }
@@ -201,7 +204,7 @@ inspect:
         - "Add only the MCP servers you need, and decide which commands the agent may run without asking."
       mistake: "Ten MCP servers and no rules for what the agent may run."
       artifact: "Connectors: LSP, Playwright, GitHub MCP"
-      taught: "Module 5"
+      taught: "Kit: mcp/ and local/"
     - id: 5
       name: "Gates"
       hotspot: { x: 540, y: 190 }
@@ -213,7 +216,7 @@ inspect:
         - "Review the test setup before each pull request, so anti-patterns show up early."
       mistake: "A green pipeline that nobody trusts, and tests that nobody dares to change."
       artifact: "Plug: CI pipeline and agent loop"
-      taught: "Module 3 and Module 4"
+      taught: "Kit: ci/"
     - id: 6
       name: "Daily workflow"
       hotspot: { x: 485, y: 322 }
@@ -225,7 +228,7 @@ inspect:
         - "Re-check your skills when you change the model or the tool. Behavior can differ."
       mistake: "The agent changes production code and tests in one large step, then you review 2,000 lines."
       artifact: "Service panel: reviewer skill, profiler, updates"
-      taught: "Module 5 and Module 2"
+      taught: "Kit: local/ and the Playbook lessons"
   week:
     headline: "From zero to a first running engine in less than a week"
     days:
@@ -238,7 +241,7 @@ inspect:
 
 sources:
   eyebrow: "What goes into the engine"
-  headline: "Ten years of work flow into one course and one skill library"
+  headline: "Ten years of work flow into one course and one Engine Kit"
   intro: "Everything the engine teaches comes from real projects, workshops, talks and open source. Not from a prompt."
   alt: "Diagram: six sources, from consulting to open source, feed PragmaTech's years of expertise in developer experience and in productive and automated testing for Spring Boot. One arrow leads from that expertise to the creation of the Fast Feedback Engine. The same content is listed below."
   expertiseTitle:
@@ -250,7 +253,7 @@ sources:
     - "testing for Spring Boot"
   resultTitle: "Fast Feedback Engine"
   resultLines:
-    - "The course, the Skill Library"
+    - "The course, the Engine Kit"
     - "and the setup for your agent"
   resultLabel: "Creation of the"
   items:
@@ -262,50 +265,6 @@ sources:
     - { group: "Open source", title: "Spring Test Profiler", short: "Open source tool", text: "Finds slow and wasteful Spring tests, for example too many context starts" }
 
 company:
-  eyebrow: "Who is PragmaTech"
-  headline: "We help Java and Spring Boot teams ship without fear"
-  intro: "PragmaTech GmbH works on the whole path of a commit, from code to production. The engine is the part of that work that your agents can use too."
-  mission: "Enable teams to ship with confidence in every commit."
-  lifecycle:
-    - { name: "Code", text: "trust agent changes" }
-    - { name: "Test", text: "green means it works" }
-    - { name: "Build", text: "fast feedback" }
-    - { name: "Review", text: "know what you merge" }
-    - { name: "Ship", text: "any day of the week" }
-  founder:
-    name: "Philip Riecks"
-    role: "Founder and Managing Director"
-    bullets:
-      - "Java since 2015, 6 years of consulting in 10+ teams"
-      - "Microsoft MVP for Java"
-      - "20+ international talks: Devoxx Belgium, Spring I/O, JCON Europe, SpringOne"
-      - "Author of Testing Spring Boot Applications Demystified, Stratospheric and the Java Testing Toolbox"
-      - "Creator of the open source Spring Test Profiler"
-      - "Blog since 2017, YouTube since 2018, newsletter with 10,000 readers"
-  kpis:
-    - { value: "10+", label: "years JVM experience" }
-    - { value: "10K", label: "newsletter readers" }
-    - { value: "8,500+", label: "academy members" }
-    - { value: "20+", label: "international talks" }
-  helpLabel: "How we help teams"
-  help:
-    - { title: "Find the bottleneck", text: "We look at how your team builds, tests and ships, and agree what to improve first." }
-    - { title: "Trust your tests", text: "Tests that your team trusts and can maintain." }
-    - { title: "Shorten feedback loops", text: "Slow and unreliable builds, fixed." }
-    - { title: "Grow team skills", text: "Practices that stay after we leave." }
-  methodLabel: "How a consulting project works"
-  method:
-    - { title: "Baseline analysis", text: "A direct look at where you stand: how fast is your feedback, how much is really protected, and where do flaky tests and slow builds hold the team back?" }
-    - { title: "Measures", text: "Hands-on in your code and pipeline: Spring context caching, parallelization, Testcontainers tuning, flaky-test removal and the missing tests where they protect you most, with AI agents guided by proven testing skills." }
-    - { title: "Target state, locked in", text: "A measurable target for speed and coverage, agreed up front. Then guardrails in CI, a standard workflow and team enablement, so the safety net does not erode." }
-  pillars:
-    - { tag: "Skin in the game", title: "The guarantee", text: "We agree on a measurable target after the baseline. If we do not meet it, you pay nothing." }
-    - { tag: "A handful at a time", title: "The exclusivity", text: "A short client list, direct access and no queues." }
-    - { tag: "The bonus", title: "The autopilot upgrade", text: "A custom MCP server or skill for your testing knowledge, plus optional monthly check-ins." }
-  safetyNetCheck:
-    label: "Get your free Safety Net Check"
-    href: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
-    note: "15-minute call, no pitch, one concrete quick win"
   logosLabel: "Teams that worked with or learned from PragmaTech"
   logos:
     - { file: "scout24", name: "ImmoScout24" }
@@ -349,7 +308,9 @@ cases:
       reduction: "-54%"
       saved: "14 minutes saved on every run"
       minutesSaved: 14
-      teamSize: 9
+      teamSize: 5
+      buildsPerDay: 3
+      workDays: 240
       enginePart: "IN THE ENGINE:"
       engineText: "the same speed checks are part of the course."
     - key: aboutbits
@@ -375,14 +336,14 @@ cases:
 
 demo:
   headline: "Same prompt, same project, different harness"
-  intro: "Claude Code on Spring PetClinic, asked to write tests for the OwnerController. Once without any skills, once with the Skill Library from this course. Scroll down and watch both sessions run."
+  intro: "Claude Code on Spring PetClinic, asked to write tests for the OwnerController. Once without the engine, once with the Fast Feedback Engine from this course. The difference is not one prompt. It is the setup around the agent. Scroll down and watch both sessions run."
   replayLabel: "Replay both sessions"
   caption: "Illustrative session, condensed. Output is shortened and numbers are rounded from a single local run; they will differ on your project and machine."
   panels:
     - key: without
       tone: bad
-      title: "spring-petclinic - claude - without skills"
-      badge: "no skills"
+      title: "spring-petclinic - claude - without the engine"
+      badge: "no engine"
       lines:
         - { type: cmd,      text: "claude" }
         - { type: user,     text: "write tests for the OwnerController" }
@@ -403,8 +364,8 @@ demo:
       footer: "green, slow, and 7 tests only check status 200"
     - key: with
       tone: good
-      title: "spring-petclinic - claude - with Fast Feedback Engine"
-      badge: "Skill Library loaded"
+      title: "spring-petclinic - claude - with the Fast Feedback Engine"
+      badge: "Engine Kit loaded"
       lines:
         - { type: cmd,      text: "claude" }
         - { type: user,     text: "write tests for the OwnerController" }
@@ -432,20 +393,20 @@ demo:
         - { type: ok,       text: "Time elapsed: 4.1 s" }
         - { type: muted,    text: "Done. 7 slice tests and 1 integration test, all following the project test strategy." }
       footer: "green, fast, and every test asserts behavior"
-  focusLabel: "What the Skill Library enforces"
+  focusLabel: "What the engine adds"
   focus:
     - icon: standards
-      title: "Testing standards"
-      text: "One test type per concern: unit, slice or integration. The skill decides before a line of test code is written, and the reviewer skill checks the result."
+      title: "Project files the agent follows"
+      text: "CLAUDE.md and AGENTS.md carry your test strategy, so the agent knows the rules before the first prompt."
     - icon: practices
-      title: "Best practices"
-      text: "Assertions on behavior, mocks only at real boundaries, one shared Testcontainers setup, no @SpringBootTest by default."
+      title: "Skills that pick the test type"
+      text: "Unit, slice or integration: the skill decides before a line of test code is written, and a reviewer checks the result."
     - icon: overhead
-      title: "Minimum overhead"
+      title: "Code navigation (LSP)"
       text: "LSP navigation instead of reading whole files, sliced contexts, and one cached integration context per build."
     - icon: parallel
-      title: "Parallelizability"
-      text: "Tests written to run in parallel forks from day one: no shared mutable state, isolated test data, reused containers."
+      title: "A CI gate on context starts"
+      text: "Tests run in parallel forks from day one, and the pipeline fails when a change adds context starts."
 
 diagram:
   courseLabel: "Part 1"
@@ -471,13 +432,20 @@ diagram:
   agents: ["Claude Code", "Codex", "GitHub Copilot", "Cursor"]
 
 included:
-  headline: "The blueprint for your engine"
-  intro: "Five building blocks, taught in the course and adapted to your project and your coding agent."
+  headline: "What you get: the Fast Feedback Engine Kit"
+  intro: "Five building blocks, taught in the course and adapted to your project and your coding agent. Markdown, pipeline files, scripts and configs - not just a folder of skills."
+  treeTitle: "fast-feedback-engine/"
+  tree:
+    - { dir: "audit/", text: "measure build time, context starts, slow and flaky tests" }
+    - { dir: "ci/", text: "pipeline blueprints with a context budget gate" }
+    - { dir: "local/", text: "agent project files, hooks, permissions, worktree helper" }
+    - { dir: "skills/", text: "the testing skills and the reviewer" }
+    - { dir: "mcp/", text: "MCP configurations and tool guide" }
   formatLabel: "Format"
   format:
     - "25 lessons (video and text), about 3 hours of video"
     - "Written summary and code for every lesson"
-    - "Skill library with 12 months of access to changes, 24 for teams"
+    - "Engine Kit with 12 months of updates, 24 for teams"
     - "Finish in one evening, apply the next morning"
   items:
     - icon: audit
@@ -603,7 +571,7 @@ instructor:
   image: "/images/rieckpil-speaker.jpeg"
   imageAlt: "Philip Riecks speaking at a conference"
   imageCaption: "Philip Riecks - international speaker and Spring Boot testing expert"
-  intro: "I started developing Java applications in 2015. Since 2017 I have published Spring Boot testing content on [rieckpil.de](https://rieckpil.de/), and since 2018 on [YouTube](https://www.youtube.com/@rieckpil). As a consultant I spend my days inside client teams fixing slow and flaky Spring Boot test suites. The Skill Library in this course is what I use in that work every day."
+  intro: "I started developing Java applications in 2015. Since 2017 I have published Spring Boot testing content on [rieckpil.de](https://rieckpil.de/), and since 2018 on [YouTube](https://www.youtube.com/@rieckpil). As a consultant I spend my days inside client teams fixing slow and flaky Spring Boot test suites. The engine in this course is what I build in that work every day."
   bullets:
     - "10+ years on the developer frontlines, 6 years as a consultant inside the engine rooms of 10+ Spring Boot teams"
     - "10,000+ students across my Spring Boot testing courses, including the Testing Spring Boot Applications Masterclass"
@@ -640,7 +608,7 @@ audience:
     - title: "You have let agents write tests and stopped trusting the result"
       text: "You know the green-but-empty test class. This course gives you the harness that turns the same agent into one that writes tests you would accept in review, plus a reviewer skill that catches the rest."
     - title: "You have not let agents touch your tests yet"
-      text: "Good instinct. Start with the guardrails in place: install the Skill Library, adopt my agentic development setup, and let the agent work inside them from the first prompt. You skip the cleanup phase most teams are in right now. If you still need the testing foundations, the bundled Masterclass covers them."
+      text: "Good instinct. Start with the guardrails in place: install the Engine Kit, adopt my agentic development setup, and let the agent work inside them from the first prompt. You skip the cleanup phase most teams are in right now. If you still need the testing foundations, the bundled Masterclass covers them."
 
 # Pricing v2: Course, Bundle and Team editions. `key` selects the CopeCart product ID env var
 # PPP_PRODUCT_ID_<KEY>. Purchase Power Parity applies only to products with
@@ -672,10 +640,10 @@ ppp:
     label: "Get the email template"
     href: "/agentic-spring-boot-testing-course/convince-your-manager/"
   rows:
-    - { label: "Course and Skill Library" }
+    - { label: "Course and Engine Kit" }
     - { label: "Access to the PragmaTech Testing Course Academy", links: [{ label: "Testing Masterclass", href: "https://rieckpil.de/testing-spring-boot-applications-masterclass/" }, { label: "TDD with Spring Boot", href: "https://rieckpil.de/courses/tdd-with-spring-boot-done-right/" }, { label: "Mockito", href: "https://rieckpil.de/courses/hands-on-mocking-with-mockito/" }] }
-    - { label: "Agentic skill updates" }
-    - { label: "Onboarding Workshop", note: "2 hours, on your codebase" }
+    - { label: "Engine Kit updates" }
+    - { label: "Onboarding Workshop", note: "2 hours on your codebase: plug the engine into your pipeline" }
     - { label: "Support" }
     - { label: "Invoice for your employer" }
   offerHref: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
@@ -689,7 +657,7 @@ ppp:
       seats: "1 seat"
       license: "one-time payment"
       ppp: true
-      tagline: "The course and the Skill Library."
+      tagline: "The course and the Engine Kit."
       checkoutAddOn: { title: "Offline Course Access (download all videos)", label: "add-on in checkout" }
       buyLabel: "Get the Developer License"
       cells: ["yes", "no", "12 months (renewable)", "no", "Course comments", "yes"]
@@ -701,7 +669,7 @@ ppp:
       seats: "1 seat"
       license: "one-time payment"
       ppp: true
-      tagline: "The course, the Skill Library and the full testing academy."
+      tagline: "The course, the Engine Kit and the full testing academy."
       checkoutAddOn: { title: "Offline Course Access (download all videos)", label: "add-on in checkout" }
       buyLabel: "Get the Bundle License"
       cells: ["yes", "yes (327€ value)", "12 months (renewable)", "no", "Course comments", "yes"]
@@ -713,7 +681,7 @@ ppp:
       license: "one-time payment"
       ppp: false
       guarantee: false
-      tagline: "Your team on the same skills, with an Onboarding Workshop on your codebase."
+      tagline: "One engine for your whole team, plugged into your pipeline in a 2-hour workshop on your codebase."
       # No checkout until the 5-seat CopeCart product exists: the button books a team call.
       ctaHref: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
       buyLabel: "Book a team call"
@@ -735,19 +703,19 @@ guarantee:
   text: "Not happy with the course or the skills? No problem. Write me within 60 days of getting access and I send you a refund. No questions asked."
   points:
     - title: "Try everything on your own project"
-      text: "Install the Skill Library, let your agent work with it in your codebase, and see the tests it writes. Sixty days is more than a full sprint cycle."
+      text: "Install the Engine Kit, run the audit on your project and let your agent work with it. See the tests it writes. Sixty days is more than a full sprint cycle."
     - title: "One email is enough"
       text: "No form, no reason, no phone call. Write from the address you bought with and the refund goes back the same way you paid."
     - title: "One exception: the Team License"
       text: "For the Team License the guarantee ends once the 2-hour Onboarding Workshop has taken place, because that time is already spent on your codebase."
 
 team:
-  headline: "Team License: your whole team on the same skills"
-  text: "One developer with the skills improves their own pull requests. Five developers with the same skills get a consistent test suite, faster reviews, and a build that stays fast while the agents write more code. The Team License adds a 2-hour Onboarding Workshop on your codebase, so the skills fit your conventions from day one. The skills may live in a shared team repository."
+  headline: "Team License: one Fast Feedback Engine for your whole team"
+  text: "One developer improves their own pull requests. A team with one shared engine gets a consistent test suite, faster reviews, and a build that stays fast while the agents write more code. In the workshop we plug the engine into your pipeline."
   bullets:
     - "5 seats and one invoice for your training budget"
     - "2-hour Onboarding Workshop on your codebase, not on a demo project"
-    - "30 days of async Q&A support and 24 months of skill updates"
+    - "30 days of async Q&A support and 24 months of Engine Kit updates"
   overflow: "6 or more developers? Request an offer."
   card:
     label: "Team License"
@@ -765,9 +733,9 @@ faqs:
     - question: "Do I need the Testing Spring Boot Applications Masterclass first?"
       answer: "No, and you do not need to buy it: the Masterclass is included in the Bundle and Team licenses. This course assumes you have written Spring Boot tests before and know what @SpringBootTest and @WebMvcTest do. Start with the Masterclass modules if you want the foundations first."
     - question: "I already own the Masterclass or one of the bundled courses. Do I pay twice?"
-      answer: "No. Take the Developer License for 329€: it is this course plus the skill library, without the three bundled courses."
+      answer: "No. Take the Developer License for 329€: it is this course plus the Engine Kit, without the three bundled courses."
     - question: "Which coding agents are supported?"
-      answer: "The course uses Claude Code for the demos. The skills are standardized, plain Markdown SKILL.md files, so you can easily adopt them for other coding agents like Codex, GitHub Copilot and Cursor. Any agent that reads project files and supports skills or rules works."
+      answer: "The course uses Claude Code for the demos. The kit consists of readable files (Markdown, pipeline files and scripts), so you can easily adopt it for other coding agents like Codex, GitHub Copilot and Cursor. Any agent that reads project files works."
     - question: "Can I use the skills with Codex?"
       answer: "Yes. The demos use Claude Code, but the skills follow the standardized SKILL.md format, so you can easily adopt them for Codex. The testing decisions in the skills are the same for every agent."
     - question: "Does it work with Maven and Gradle?"
@@ -775,7 +743,7 @@ faqs:
     - question: "Which Spring Boot and Java versions are covered?"
       answer: "Recorded with Spring Boot 4 and Java 21. The skills handle the differences to Spring Boot 3.x, for example @MockBean versus @MockitoBean."
     - question: "How long do I have access, and what happens after the update window?"
-      answer: "The lessons of all four courses stay yours forever. Skill updates are included for 12 months (Developer and Bundle licenses) or 24 months (Team License). After that you renew for 129€ per year to keep receiving updates, or you keep the version from your purchase window and nothing is taken away."
+      answer: "The lessons of all four courses stay yours forever. Engine Kit updates are included for 12 months (Developer and Bundle licenses) or 24 months (Team License). After that you renew for 129€ per year to keep receiving updates, or you keep the version from your purchase window and nothing is taken away."
     - question: "Can I pay from a company training budget or buy for a team?"
       answer: "Yes. Every license comes with an invoice for your employer on request, and 490€ fits most no-approval training budgets. For 6 or more developers, request an offer. For teams, the Team License has 5 seats, a 2-hour Onboarding Workshop on your codebase and 30 days of async Q&A. Email me if you need a purchase order or a custom invoice."
     - question: "Can I share my license with my team?"
@@ -793,7 +761,7 @@ faqs:
 
 finalCta:
   headline: "Put a Fast Feedback Engine into your development process"
-  text: "The course, the Skill Library and the full testing academy. Start on your own project today."
+  text: "The course, the Engine Kit and the full testing academy. Start on your own project today."
   primaryCta: { label: "See licenses", href: "#pricing" }
   companyNote: "Team of six or more? Request an offer or email me for a quote."
 
