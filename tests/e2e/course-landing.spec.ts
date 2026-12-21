@@ -77,7 +77,7 @@ test.describe("course landing page structure", () => {
     await page.goto(coursePath);
     await expect(page.locator("[data-engine-definition]")).toContainText("does this still work");
     await expect(page.locator("[data-engine-property]")).toHaveCount(3);
-    await expect(page.locator("[data-engine-stage]")).toHaveCount(3);
+    await expect(page.locator("[data-engine-stage]")).toHaveCount(0);
     await expect(page.locator("[data-engine-dora]")).toContainText("DORA");
 
     // Six parts, one visible at a time.

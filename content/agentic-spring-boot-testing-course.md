@@ -121,10 +121,6 @@ engine:
     headline: "Agents write code faster than anyone can read it."
     text: "Writing code is no longer the slow part. Reviewing and verifying it is, and that takes human time and attention. A fast feedback loop is how you keep up without shipping blind."
     source: "DORA lists fast feedback as a capability that predicts software delivery performance."
-  stages:
-    - { title: "Build it", text: "Skills, agent project files and a test strategy for your project." }
-    - { title: "Plug it in", text: "CI gates, local feedback and the tools your agent connects to." }
-    - { title: "Keep it running", text: "Guards for fast builds, a reviewer and regular updates." }
 
 inspect:
   eyebrow: "Teardown"
