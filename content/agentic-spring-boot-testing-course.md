@@ -564,7 +564,7 @@ instructor:
   # `intro` and `bullets` accept inline Markdown links (external links open in a new tab).
   headline: "Your instructor"
   name: "Philip Riecks"
-  role: "Founder of PragmaTech GmbH and rieckpil.de"
+  role: "Founder of PragmaTech GmbH"
   image: "/images/rieckpil-speaker.jpeg"
   imageAlt: "Philip Riecks speaking at a conference"
   imageCaption: "Philip Riecks - international speaker and Spring Boot testing expert"
