@@ -329,7 +329,7 @@ cases:
       teamSize: 6
       enginePart: "IN THE ENGINE:"
       engineText: "your agent learns to write tests that can run in parallel."
-  note: "These results came from my hands-on consulting work on specific projects. Your result depends on your project. The Fast Feedback Engine gives your team the same method. It does not promise the same numbers."
+  note: "These results came from our hands-on consulting work on specific projects. Your result depends on your project. The Fast Feedback Engine gives your team the same method. It does not promise the same numbers."
 
 demo:
   headline: "Same prompt, same project, different harness"
@@ -514,8 +514,8 @@ curriculum:
       title: "Keep it fast and trusted"
       summary: "Guards for fast builds, a context budget, finding unnecessary and flaky tests with the Spring Test Profiler, and keeping the kit updated."
     - stage: "Playbook"
-      title: "My agentic testing setup and wrap-up"
-      summary: "How I work with coding agents day to day as copy-paste best practices, a checklist for your team and where to go next."
+      title: "Our agentic testing setup and wrap-up"
+      summary: "How we work with coding agents day to day as copy-paste best practices, a checklist for your team and where to go next."
 
 instructor:
   # `intro` and `bullets` accept inline Markdown links (external links open in a new tab).
@@ -525,10 +525,10 @@ instructor:
   image: "/images/rieckpil-speaker.jpeg"
   imageAlt: "Philip Riecks speaking at a conference"
   imageCaption: "Philip Riecks - international speaker and Spring Boot testing expert"
-  intro: "I started developing Java applications in 2015. Since 2017 I have published Spring Boot testing content on [rieckpil.de](https://rieckpil.de/), and since 2018 on [YouTube](https://www.youtube.com/@rieckpil). As a consultant I spend my days inside client teams fixing slow and flaky Spring Boot test suites. The engine in this course is what I build in that work every day."
+  intro: "I started developing Java applications in 2015. Since 2017 I have published Spring Boot testing content on [rieckpil.de](https://rieckpil.de/), and since 2018 on [YouTube](https://www.youtube.com/@rieckpil). As a consultant I work every day inside client teams fixing slow and flaky Spring Boot test suites. The engine in this course is what I build in that work every day."
   bullets:
     - "10+ years on the developer frontlines, 6 years as a consultant inside the engine rooms of 10+ Spring Boot teams"
-    - "10,000+ students across my Spring Boot testing courses, including the Testing Spring Boot Applications Masterclass"
+    - "10,000+ students across our Spring Boot testing courses, including the Testing Spring Boot Applications Masterclass"
     - "20+ conference talks in the USA, Belgium, Spain, Germany and Switzerland"
     - "Author of Testing Spring Boot Applications Demystified, Stratospheric and the Java Testing Toolbox"
     - "Creator of the [Spring Test Profiler](https://github.com/PragmaTech-GmbH/spring-test-profiler) and a weekly testing newsletter read by 10,000 developers"
@@ -562,7 +562,7 @@ audience:
     - title: "You have let agents write tests and stopped trusting the result"
       text: "You know the green-but-empty test class. This course gives you the harness that turns the same agent into one that writes tests you would accept in review, plus a reviewer skill that catches the rest."
     - title: "You have not let agents touch your tests yet"
-      text: "Good instinct. Start with the guardrails in place: install the Engine Kit, adopt my agentic development setup, and let the agent work inside them from the first prompt. You skip the cleanup phase most teams are in right now. If you still need the testing foundations, the bundled Masterclass covers them."
+      text: "Good instinct. Start with the guardrails in place: install the Engine Kit, adopt our agentic development setup, and let the agent work inside them from the first prompt. You skip the cleanup phase most teams are in right now. If you still need the testing foundations, the bundled Masterclass covers them."
 
 # Pricing v2: Course, Bundle and Team editions. `key` selects the CopeCart product ID env var
 # PPP_PRODUCT_ID_<KEY>. Purchase Power Parity applies only to products with
@@ -590,7 +590,7 @@ ppp:
     cardBonus: "Free webinar gift: 1-hour 1:1 consulting call with me, worth 199€ (first 10 buyers)"
   managerTemplate:
     headline: "Need approval from your manager?"
-    text: "Use my ready-to-send email template. Copy the subject and body, fill in the placeholders and send it."
+    text: "Use our ready-to-send email template. Copy the subject and body, fill in the placeholders and send it."
     label: "Get the email template"
     href: "/agentic-spring-boot-testing-course/convince-your-manager/"
   rows:
