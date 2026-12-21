@@ -18,18 +18,21 @@
                 {{ $angle := sub (mul $step $index) 1.570796 }}
                 {{ $dx := mul 360 (math.Cos $angle) }}
                 {{ $dy := mul 215 (math.Sin $angle) }}
-                <line x1="{{ add 500 (mul $dx 0.34) }}" y1="{{ add 300 (mul $dy 0.34) }}" x2="{{ add 500 (mul $dx 0.6) }}" y2="{{ add 300 (mul $dy 0.6) }}" stroke="#0284c7" stroke-width="2.5" marker-end="url(#kit-arrow)"/>
+                <line x1="{{ add 500 (mul $dx 0.42) }}" y1="{{ add 300 (mul $dy 0.42) }}" x2="{{ add 500 (mul $dx 0.6) }}" y2="{{ add 300 (mul $dy 0.6) }}" stroke="#0284c7" stroke-width="2.5" marker-end="url(#kit-arrow)"/>
                 {{ end }}
-                <polygon fill="url(#kit-glow)" stroke="#d97706" stroke-width="2" points="{{ range $point := seq 0 15 }}{{ $pointAngle := sub (mul (div 6.283185 16) $point) 1.570796 }}{{ $radius := cond (eq (mod $point 2) 0) 118 72 }}{{ add 500 (mul $radius (math.Cos $pointAngle)) }},{{ add 300 (mul $radius (math.Sin $pointAngle)) }} {{ end }}"/>
+                <path d="M438 250 V222 a14 14 0 0 1 14-14 H548 a14 14 0 0 1 14 14 V250" fill="none" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
+                <rect x="395" y="245" width="210" height="140" rx="12" fill="url(#kit-glow)" stroke="#d97706" stroke-width="3"/>
+                <rect x="395" y="245" width="210" height="36" rx="12" fill="#f59e0b" stroke="#d97706" stroke-width="3"/>
+                <rect x="483" y="268" width="34" height="24" rx="5" fill="#fff" stroke="#92400e" stroke-width="3"/>
             </svg>
-            <div class="absolute text-center -translate-x-1/2 -translate-y-1/2 w-[11%]" style="left:50%;top:50%">
+            <div class="absolute text-center -translate-x-1/2 -translate-y-1/2 w-[17%]" style="left:50%;top:56%">
                 <p class="text-[0.625rem] font-bold uppercase tracking-widest text-amber-900">{{ $.Params.included.toolboxLabel }}</p>
-                <p class="text-base font-bold font-heading text-slate-900 leading-tight">{{ $.Params.included.toolboxTitle }}</p>
+                <p class="text-sm font-bold font-heading text-slate-900 leading-tight">{{ $.Params.included.toolboxTitle }}</p>
             </div>
             {{ range $index, $tool := . }}
             {{ $angle := sub (mul $step $index) 1.570796 }}
             <div class="absolute w-[22%] -translate-x-1/2 -translate-y-1/2 bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="left:{{ add 50 (mul 36 (math.Cos $angle)) }}%;top:{{ add 50 (mul 35.8 (math.Sin $angle)) }}%" data-kit-tool>
-                <p class="text-[0.625rem] font-mono text-brand-600">{{ $tool.dir }}</p>
+                <p class="text-[0.625rem] font-bold uppercase tracking-wide text-brand-600">{{ $tool.kind }}</p>
                 <h3 class="text-sm font-bold text-slate-900 leading-snug">{{ $tool.title }}</h3>
                 <p class="text-xs text-slate-600 leading-snug mt-1">{{ $tool.text }}</p>
             </div>
@@ -38,7 +41,7 @@
         <ul class="md:hidden grid gap-3 mb-10">
             {{ range . }}
             <li class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-                <p class="text-xs font-mono text-brand-600">{{ .dir }}</p>
+                <p class="text-xs font-bold uppercase tracking-wide text-brand-600">{{ .kind }}</p>
                 <h3 class="font-bold text-slate-900">{{ .title }}</h3>
                 <p class="text-sm text-slate-600">{{ .text }}</p>
             </li>

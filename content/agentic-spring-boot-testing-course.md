@@ -434,13 +434,13 @@ included:
   toolboxLabel: "Your toolbox"
   toolboxTitle: "Fast Feedback Engine Kit"
   toolbox:
-    - { title: "Testing Skill Library", dir: "skills/", text: "Unit, slice, integration and end-to-end testing skills for your agent, plus a reviewer." }
-    - { title: "Local development blueprints", dir: "local/", text: "Project files, hooks and a fast local loop, before the pull request." }
-    - { title: "CI/CD best practices", dir: "ci/", text: "Pipelines that stay fast and stop red changes from human and agent." }
-    - { title: "Guards for fast builds", dir: "ci/", text: "Fail the build when context starts or build time grow." }
-    - { title: "Unnecessary test finder", dir: "audit/", text: "Find slow, flaky, duplicate and useless tests." }
-    - { title: "Engine audit", dir: "audit/", text: "Measure your feedback engine and get a scorecard of bottlenecks." }
-    - { title: "MCPs and tools", dir: "mcp/", text: "What to connect to your agent and what to keep away from it." }
+    - { title: "Testing Skill Library", kind: "Skills", text: "Unit, slice, integration and end-to-end testing skills for your agent, plus a reviewer." }
+    - { title: "Local development blueprints", kind: "Best practices", text: "Project files, hooks and a fast local loop, before the pull request." }
+    - { title: "CI/CD best practices", kind: "Best practices", text: "Pipelines that stay fast and stop red changes from human and agent." }
+    - { title: "Guards for fast builds", kind: "Best practices", text: "Fail the build when context starts or build time grow." }
+    - { title: "Unnecessary test finder", kind: "Skills", text: "Find slow, flaky, duplicate and useless tests." }
+    - { title: "Engine audit", kind: "Tips", text: "Measure your feedback engine and get a scorecard of bottlenecks." }
+    - { title: "MCPs and tools", kind: "Tips", text: "What to connect to your agent and what to keep away from it." }
   formatLabel: "Format"
   format:
     - "25 lessons (video and text), about 3 hours of video"
