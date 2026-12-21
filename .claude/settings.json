@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "additionalDirectories": ["../business-development"],
+    "deny": [
+      "Edit(../business-development/**)",
+      "Write(../business-development/**)",
+      "NotebookEdit(../business-development/**)"
+    ]
+  }
+}
