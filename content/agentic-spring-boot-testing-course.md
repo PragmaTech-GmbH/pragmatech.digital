@@ -680,7 +680,6 @@ ppp:
     - { label: "Invoice for your employer" }
   offerHref: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
   offerLabel: "Request an offer"
-  footnote: "One license per developer. The Team License also lets your team keep the skills in a shared repository. Lessons stay available. Updates last 12 months (24 for the Team License), then you keep your version or renew for 129€ per year."
   products:
     # Keys stay the same: they select the CopeCart product ID env vars PPP_PRODUCT_ID_<KEY>.
     - key: course_edition
@@ -693,7 +692,7 @@ ppp:
       tagline: "The course and the Skill Library."
       checkoutAddOn: { title: "Offline Course Access (download all videos)", label: "add-on in checkout" }
       buyLabel: "Get the Developer License"
-      cells: ["yes", "no", "12 months", "no", "Course comments", "yes"]
+      cells: ["yes", "no", "12 months (renewable)", "no", "Course comments", "yes"]
     - key: bundle_edition
       name: "Bundle License"
       badge: "Best value for one developer"
@@ -705,7 +704,7 @@ ppp:
       tagline: "The course, the Skill Library and the full testing academy."
       checkoutAddOn: { title: "Offline Course Access (download all videos)", label: "add-on in checkout" }
       buyLabel: "Get the Bundle License"
-      cells: ["yes", "yes (327€ value)", "12 months", "no", "Course comments", "yes"]
+      cells: ["yes", "yes (327€ value)", "12 months (renewable)", "no", "Course comments", "yes"]
     - key: team_edition
       name: "Team License"
       audience: "For teams"
@@ -718,7 +717,7 @@ ppp:
       # No checkout until the 5-seat CopeCart product exists: the button books a team call.
       ctaHref: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
       buyLabel: "Book a team call"
-      cells: ["yes", "yes", "24 months", "yes", "30 days, direct", "One invoice, quote or purchase order"]
+      cells: ["yes", "yes", "24 months (renewable)", "yes", "30 days, direct", "One invoice, quote or purchase order"]
       note: "6 or more developers?"
 
 # Section below the pricing: what is in the bundle. Emblems: static/images/courses/terminal-<emblem>.svg.
