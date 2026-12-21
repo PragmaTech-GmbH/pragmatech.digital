@@ -32,7 +32,7 @@ hero:
     - "Faster feedback"
     - "More verified changes per day"
     - "Fewer failed deployments"
-    - "Tailored for Spring Boot Teams"
+    - { text: "Tailored for Spring Boot Teams", logo: "/generated/images/logos/spring.webp" }
   flow:
     alt: "Animation: code changes from developers and from AI agents flow into the Fast Feedback Engine. Changes that pass leave on the right and get deployed. Failing changes are thrown out below the engine."
     developer: "developer"
@@ -480,11 +480,26 @@ included:
     - "Skill library with 12 months of access to changes, 24 for teams"
     - "Finish in one evening, apply the next morning"
   items:
-    - { icon: blueprint, title: "The Fast Feedback Engine blueprint", text: "One plan for the whole engine: how the parts fit, which decisions to make first, and in which order to build." }
-    - { icon: code,      title: "Skill Library",                      text: "Testing judgment for your agent, as readable files. Maintained, so it keeps up with Spring Boot." }
-    - { icon: plug,      title: "MCP best practices",                 text: "Which tools to give your agent, and which to keep away from it." }
-    - { icon: developer, title: "Developer best practices",           text: "Habits and project files that keep human and agent changes small, checked and easy to review." }
-    - { icon: pipeline,  title: "CI/CD best practices",               text: "Gates in the pipeline: green changes ship, red changes stop." }
+    - icon: audit
+      title: "Engine audit tooling"
+      text: "Audit your existing feedback engine and find the bottlenecks."
+      points: ["Measure build time and test speed", "Spot slow, flaky and wasteful tests", "Know what to fix first"]
+    - icon: pipeline
+      title: "CI/CD blueprints"
+      text: "Pipeline setups that keep the engine fast and trusted."
+      points: ["Gates that stop red changes", "Fast, parallel builds", "Checks for human and agent changes"]
+    - icon: developer
+      title: "Local development blueprints"
+      text: "Feedback on the developer's machine, before the pull request."
+      points: ["Fast local test loops", "Project files for your agent", "Habits for small, checked changes"]
+    - icon: code
+      title: "Agentic Skill Library"
+      text: "An extensive library of testing skills for Spring Boot."
+      points: ["Unit, slice, integration and end-to-end tests", "For Claude Code, Codex, Copilot and Cursor", "Maintained, with updates"]
+    - icon: plug
+      title: "MCPs and tools"
+      text: "Recommended MCP servers and other tools for your agent."
+      points: ["What to connect", "What to keep away from your agent"]
 
 skillAnatomy:
   eyebrow: "Anatomy of a skill"

@@ -47,8 +47,10 @@
                 <ul class="flex flex-wrap gap-2">
                     {{ range .chips }}
                     <li class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        {{ . }}
+                        {{ $chipText := . }}{{ $chipLogo := "" }}
+                        {{ if reflect.IsMap . }}{{ $chipText = .text }}{{ $chipLogo = .logo }}{{ end }}
+                        {{ if $chipLogo }}<img src="{{ $chipLogo }}" alt="" width="16" height="16" class="w-4 h-4">{{ else }}<svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>{{ end }}
+                        {{ $chipText }}
                     </li>
                     {{ end }}
                 </ul>
