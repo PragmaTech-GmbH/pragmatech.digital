@@ -111,26 +111,20 @@ life:
 engine:
   eyebrow: "The idea"
   headline: "What is a Fast Feedback Engine?"
-  goalLabel: "The goal: every change is checked, and the check is"
-  definition: "A fast, comprehensive test suite plus the agent setup around it. It verifies every change, from a human or from an AI agent, in minutes and with confidence."
+  definition: "It answers one question after every change: does this still work? It is your test suite, your pipeline and the project files your coding agent reads. It treats a commit from a developer and a change from an agent the same way."
   properties:
-    - { title: "Fast", text: "Minutes, not tens of minutes." }
-    - { title: "Comprehensive", text: "Every change is verified by meaningful tests." }
-    - { title: "Trustworthy", text: "Green means safe to ship." }
+    - { title: "Fast", text: "You hear back in minutes, not tens of minutes." }
+    - { title: "Comprehensive", text: "Meaningful tests cover what changed." }
+    - { title: "Trustworthy", text: "When it is green, you can ship." }
   dora:
-    label: "Why it matters now"
-    headline: "Fast feedback is the engine of the AI world."
-    text: "When AI generates code by the bucket, the bottleneck moves from writing it to verifying it. Fast feedback loops - automated testing and CI - keep speed honest."
-    points:
-      - "Throughput is no longer the constraint. Human time, attention and QA capacity is."
-      - "The hard problem is designing environments, feedback loops and control systems so that agents can build and maintain reliable software."
-      - "Unattended agents parallelize the work, but only fast feedback keeps scarce developer attention from becoming the next bottleneck."
-    source: "DORA's Core Model lists fast feedback as a capability that predicts software delivery performance."
+    label: "Why now"
+    headline: "Agents write code faster than anyone can read it."
+    text: "Writing code is no longer the slow part. Reviewing and verifying it is, and that takes human time and attention. A fast feedback loop is how you keep up without shipping blind."
+    source: "DORA lists fast feedback as a capability that predicts software delivery performance."
   stages:
-    - { title: "Build", text: "Build the engine for your project.", items: "Skill Library - agent project files - test strategy" }
-    - { title: "Plug in", text: "Connect it to the development process.", items: "CI gates - agent loop - local feedback - MCP" }
-    - { title: "Maintain", text: "Keep it fast and trusted.", items: "Reviewer skill - context budget - profiler - updates" }
-  closing: "Once the engine is in place, it checks every change from your developers and from your agents. Reliably and blazingly fast."
+    - { title: "Build it", text: "Skills, agent project files and a test strategy for your project." }
+    - { title: "Plug it in", text: "CI gates, local feedback and the tools your agent connects to." }
+    - { title: "Keep it running", text: "Guards for fast builds, a reviewer and regular updates." }
 
 inspect:
   eyebrow: "Teardown"

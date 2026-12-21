@@ -75,7 +75,7 @@ test.describe("course landing page structure", () => {
     // The hotspots pulse. Reduced motion stops the pulse, so Playwright can click them.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(coursePath);
-    await expect(page.locator("[data-engine-definition]")).toContainText("fast, comprehensive test suite plus the agent setup around it");
+    await expect(page.locator("[data-engine-definition]")).toContainText("does this still work");
     await expect(page.locator("[data-engine-property]")).toHaveCount(3);
     await expect(page.locator("[data-engine-stage]")).toHaveCount(3);
     await expect(page.locator("[data-engine-dora]")).toContainText("DORA");
