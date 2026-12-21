@@ -22,9 +22,6 @@ hero:
   headlineLead: "Agents write the code."
   headlineAccent: "Your Fast Feedback Engine proves it works."
   subline: "Online course and Engine Kit to build your own Fast Feedback Engine and achieve confidence in every commit in the agentic development era."
-  ctas:
-    primary: { text: "See what you get", href: "#kit" }
-    secondary: { text: "See licenses", href: "#pricing" }
   toolsLabel: "Works with"
   tools:
     - { name: "Claude Code", icon: "images/logos/claude.svg", color: "#d97757" }

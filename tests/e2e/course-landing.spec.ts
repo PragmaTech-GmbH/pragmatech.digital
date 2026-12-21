@@ -147,7 +147,7 @@ test.describe("course landing page structure", () => {
     for (const directory of ["audit/", "ci/", "local/", "skills/", "mcp/"]) {
       await expect(kitTree).toContainText(directory);
     }
-    await expect(page.locator("[data-hero-ctas] a")).toHaveCount(2);
+    await expect(page.locator("[data-hero-ctas]")).toHaveCount(0);
 
     // The comparison table names the academy row once and has no bundled-course strip in a card.
     await expect(page.locator("[data-ppp-every-edition]")).toHaveCount(0);

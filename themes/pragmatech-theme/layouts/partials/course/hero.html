@@ -69,12 +69,6 @@
                 </div>
             </div>
 
-            {{ with $.Params.hero.ctas }}
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3" data-hero-ctas>
-                <a href="{{ .primary.href }}" class="inline-flex items-center justify-center px-7 py-3 rounded-lg font-bold text-white bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 shadow-md transition">{{ .primary.text }}</a>
-                <a href="{{ .secondary.href }}" class="inline-flex items-center justify-center px-7 py-3 rounded-lg font-bold border-2 border-brand-600 text-brand-600 bg-white hover:bg-brand-50 transition">{{ .secondary.text }}</a>
-            </div>
-            {{ end }}
         </div>
 
         {{ with $.Params.proofBar }}
