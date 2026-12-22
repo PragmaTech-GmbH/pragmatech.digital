@@ -1,11 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
+    if (window._paq) {
+        document.querySelectorAll('[data-course-action]').forEach(link => {
+            link.addEventListener('click', () => {
+                window._paq.push(['trackEvent', 'CourseV2', 'Click', link.dataset.courseAction]);
+            });
+        });
+        const pricing = new IntersectionObserver(([entry], observer) => {
+            if (!entry.isIntersecting) return;
+            window._paq.push(['trackEvent', 'CourseV2', 'View', 'pricing']);
+            observer.disconnect();
+        });
+        pricing.observe(document.querySelector('#pricing [data-pricing-cards]'));
+    }
+
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const tour = document.querySelector('#blueprint');
     const stage = tour.querySelector('.blueprint__stage');
-    const controls = stage.querySelector('.blueprint__switch');
-    const buttons = [...controls.querySelectorAll('button')];
-    const views = [...stage.querySelectorAll('[data-view]')];
-    const links = [...stage.querySelectorAll('a[href^="#layer-"]')];
     const steps = [...tour.querySelectorAll('[data-step]')];
     const drawing = stage.querySelector('[data-drawing]');
     const guides = stage.querySelector('[data-guides]');
@@ -50,24 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const clamp = n => Math.max(0, Math.min(1, n));
     let frame;
-    let selected = 0;
     let previousStep;
-
-    const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-            stage.setAttribute('data-visible', '');
-            observer.disconnect();
-        }
-    }, { threshold: 0.4 });
-    observer.observe(stage);
-    controls.hidden = false;
-    buttons.forEach((button, index) => {
-        button.addEventListener('click', () => {
-            selected = index;
-            buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
-            schedule();
-        });
-    });
 
     function draw() {
         frame = null;
@@ -88,19 +81,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const current = Math.round(position);
         const reveal = current >= parts.length;
-        controls.style.visibility = reveal ? 'hidden' : '';
-        views.forEach((view, i) => {
-            view.hidden = i !== (reveal ? 0 : selected);
-        });
         if (current !== previousStep) {
             previousStep = current;
-            links.forEach(link => {
-                if (link.hash === `#layer-${current + 1}`) link.setAttribute('aria-current', 'step');
-                else link.removeAttribute('aria-current');
-            });
             steps.forEach((step, i) => step.toggleAttribute('data-active', i === current));
         }
-        if (views[0].hidden) return;
 
         // The drawing folds into the Kit, then opens as the team's assembled engine.
         const fold = motion.matches ? Number(current === last - 1) : clamp(1.2 - Math.abs(position - (last - 1)) * 1.5);

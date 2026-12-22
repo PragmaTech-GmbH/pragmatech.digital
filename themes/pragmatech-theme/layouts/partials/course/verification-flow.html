@@ -1,34 +1,71 @@
-<figure class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7" data-cycle>
-    <figcaption class="flex items-center justify-between gap-3 mb-2">
-        <span class="font-bold">From change to release</span>
-        <button type="button" class="hidden text-sm text-sky-700 hover:underline" data-control>Pause</button>
+<figure class="blueprint__sheet rounded-2xl bg-slate-950 p-5 sm:p-7 text-white" data-cycle>
+    <figcaption class="flex items-center justify-between gap-3">
+        <span class="font-heading font-bold text-lg">Is yours keeping up?</span>
+        <button type="button" class="hidden text-sm text-sky-300 hover:underline" data-control>Pause</button>
     </figcaption>
-    <svg viewBox="0 0 500 226" class="w-full" role="img" aria-label="When verification waits until review, changes queue up. With continuous feedback, more issues return to developers before review.">
-        <g fill="#334155" font-size="20">
-            <text x="0" y="30">Late feedback</text>
-            <text x="0" y="146">Continuous feedback</text>
+    <svg class="w-full" viewBox="0 0 500 300" role="img" aria-label="Changes queue up behind a dusty Spring Boot engine. Its gauge barely moves and feedback trickles out.">
+        <defs>
+            <clipPath id="dusty-queue"><rect x="8" y="147" width="138" height="20"/></clipPath>
+            <filter id="dusty-finish" color-interpolation-filters="sRGB">
+                <feColorMatrix type="saturate" values=".28"/>
+                <feComponentTransfer>
+                    <feFuncR type="linear" slope=".95" intercept=".09"/>
+                    <feFuncG type="linear" slope=".8" intercept=".06"/>
+                    <feFuncB type="linear" slope=".62" intercept=".04"/>
+                </feComponentTransfer>
+            </filter>
+            <pattern id="dust-grain" width="29" height="23" patternUnits="userSpaceOnUse" fill="#fde4ae">
+                <circle cx="3" cy="5" r="1.3"/><circle cx="18" cy="16" r="1"/><circle cx="23" cy="7" r=".7"/>
+            </pattern>
+        </defs>
+        <g font-size="17" text-anchor="middle" font-weight="600" fill="#fcd34d">
+            <text x="71" y="130">Changes</text>
+            <text x="429" y="130">Feedback</text>
         </g>
-        {{ range $row := slice 0 1 }}
-        <g transform="translate(0 {{ add 72 (mul 116 $row) }})">
-            <path d="M10 0H484m-10 -8 10 8 -10 8" fill="none" stroke="#94a3b8" stroke-width="2"/>
-            {{ if eq $row 0 }}
-                {{ range $i := seq 1 7 }}
-                <circle r="8" fill="#d97706">
-                    <animateMotion dur="6s" repeatCount="indefinite" path="M10 0H{{ sub 305 (mul $i 22) }}" keyTimes="0;0.42;1" keyPoints="0;1;1" calcMode="linear" begin="-{{ $i }}.1s"/>
-                </circle>
+        <path d="M8 157H492" stroke="#92400e" stroke-width="3" stroke-dasharray="5 5"/>
+        {{ $cycle := "6s" }}
+        <g clip-path="url(#dusty-queue)">
+            <g fill="#fbbf24">
+                {{ range $i := seq 0 6 }}
+                <rect x="{{ sub (mul $i 23) 12 }}" y="149" width="15" height="16" rx="3"/>
                 {{ end }}
-                <circle r="8" fill="#059669"><animateMotion path="M385 0H475" dur="6s" repeatCount="indefinite"/></circle>
-            {{ else }}
-                {{ range $i := seq 0 3 }}
-                <circle r="8" fill="#0284c7">
-                    <animateMotion path="M10 0H475" dur="4s" begin="-{{ $i }}s" repeatCount="indefinite"/>
-                    <animate attributeName="fill" values="#0284c7;#0284c7;#059669;#059669" keyTimes="0;.65;.8;1" dur="4s" begin="-{{ $i }}s" repeatCount="indefinite"/>
-                </circle>
-                {{ end }}
+                <animateTransform attributeName="transform" type="translate" values="0 0;23 0;23 0" keyTimes="0;.12;1" dur="{{ $cycle }}" repeatCount="indefinite"/>
+            </g>
+        </g>
+        <circle cx="365" cy="157" r="7" fill="#fcd34d">
+            <animate attributeName="cx" values="354;354;485;485" keyTimes="0;.58;.96;1" dur="{{ $cycle }}" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.58;.62;.91;.96;1" dur="{{ $cycle }}" repeatCount="indefinite"/>
+        </circle>
+        <g fill="#d6b789" opacity=".45">
+            {{ range $i := seq 0 2 }}
+            <g opacity="0">
+                <circle cx="306" cy="69" r="9"/><circle cx="320" cy="63" r="12"/><circle cx="332" cy="67" r="7"/>
+                <animateTransform attributeName="transform" type="translate" values="0 0;0 0;{{ add 44 (mul $i 12) }} -44" keyTimes="0;.12;1" dur="{{ $cycle }}" begin="{{ mul $i 350 }}ms" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;0;.7;0;0" keyTimes="0;.12;.24;.82;1" dur="{{ $cycle }}" begin="{{ mul $i 350 }}ms" repeatCount="indefinite"/>
+            </g>
             {{ end }}
-            <rect x="299" y="-25" width="99" height="50" rx="10" fill="{{ if $row }}#0c4a6e{{ else }}#475569{{ end }}"/>
-            <text x="349" y="7" font-size="20" fill="white" text-anchor="middle">{{ if $row }}Engine{{ else }}Review{{ end }}</text>
         </g>
-        {{ end }}
+        <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-1 1;1 -1;-1 0;0 0;0 0" keyTimes="0;.11;.13;.15;.17;.2;1" dur="{{ $cycle }}" repeatCount="indefinite"/>
+            <g transform="translate(81 -64) scale(.65)" filter="url(#dusty-finish)">
+                {{ partial "course/blueprint-engine.html" (dict "id" "dusty" "hero" true) }}
+                <g transform="translate(100 220) skewY(9)">
+                    <path d="M0 0 88 -46H313V196L225 242 0 242Z" fill="url(#dust-grain)" opacity=".5"/>
+                    <path d="M24 -28H212L270 -58H82Z" fill="#d6b789" opacity=".25"/>
+                    <path d="M24 -28H212L270 -58M0 0H225L313 -46" fill="none" stroke="#d6b789" stroke-width="3" stroke-linecap="round"/>
+                </g>
+            </g>
+        </g>
+        <g transform="translate(416 233)">
+            <circle r="42" fill="#0f172a" stroke="#a8a29e" stroke-width="3"/>
+            <path d="M-29 4a29 29 0 0 1 58 0" fill="none" stroke="#475569" stroke-width="7"/>
+            <path d="M-29 4a29 29 0 0 1 9-21" fill="none" stroke="#f59e0b" stroke-width="7"/>
+            <path d="M0 4l-25-6" stroke="#fcd34d" stroke-width="4" stroke-linecap="round">
+                <animateTransform attributeName="transform" type="rotate" values="0 0 4;0 0 4;15 0 4;6 0 4;10 0 4;0 0 4;0 0 4" keyTimes="0;.11;.18;.25;.52;.63;1" dur="{{ $cycle }}" repeatCount="indefinite"/>
+            </path>
+            <circle cy="4" r="5" fill="#f8fafc"/>
+            <text y="25" fill="#fcd34d" text-anchor="middle" font-size="14" font-family="monospace">SLOW</text>
+        </g>
     </svg>
+    <p class="text-center text-sm text-amber-200">Slow builds · Flaky tests · Reviews piling up</p>
 </figure>

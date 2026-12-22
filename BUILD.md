@@ -115,6 +115,7 @@ environment variables (Project configuration > Environment variables):
 | Variable | Read by | Purpose |
 |---|---|---|
 | `PPP_PRODUCT_ID_COURSE_EDITION`, `PPP_PRODUCT_ID_BUNDLE_EDITION`, `PPP_PRODUCT_ID_TEAM_EDITION` | Hugo build (`os.Getenv`) | CopeCart product IDs for the checkout links (one per `ppp.products[].key`) |
+| `PPP_PRODUCT_ID_SOLO_EDITION` | Hugo build (`os.Getenv`) | Fast Feedback Engine for Spring Boot (Solo). Leave unset to disable Solo checkout. V2 Team uses `teamPurchase.checkoutUrl` in V2 front matter instead. |
 | `PPP_COUPON_TIER_2`, `PPP_COUPON_TIER_3`, `PPP_COUPON_TIER_4` | Edge function | Coupon codes for 30 / 50 / 70 % off (tier 1 has no coupon) |
 | `BLACK_FRIDAY_COUPON_TIER_1` to `_4` | Edge function | Combined coupon codes (30 / 51 / 65 / 79 %, first used for Black Friday 2026), active only inside the webinar gift window |
 | `PPP_TEST_TOKEN` | Edge function | Optional. Enables `?country=xx&now=...&token=<value>` on production for QA |

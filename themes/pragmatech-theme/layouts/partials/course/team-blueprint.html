@@ -1,55 +1,28 @@
 {{ $p := .course.Params }}
 <section id="curriculum" class="{{ .wrap }}">
-    <h2 class="{{ .heading }}">Learn in PetClinic. Apply it in your repository.</h2>
-    <p class="mt-4 max-w-3xl text-lg text-slate-600">For developers already writing Spring Boot tests. Follow Philip in Claude Code, then adapt the files for Claude Code, Codex, GitHub Copilot or Cursor.</p>
-    <div class="grid lg:grid-cols-2 gap-8 mt-9">
-        <div>
-            <h3 class="font-bold text-xl mb-4">Self-paced course · {{ len $p.curriculum.modules }} modules</h3>
-            {{ range $i, $module := $p.curriculum.modules }}
-            <details class="border-b border-slate-200 py-4">
-                <summary class="font-semibold cursor-pointer hover:text-sky-700">{{ add $i 1 }}. {{ .title }}</summary>
-                <p class="mt-3 text-slate-600">{{ .summary }}</p>
-            </details>
-            {{ end }}
-        </div>
-        <div class="rounded-xl bg-slate-950 text-white p-7">
-            <h3 class="font-bold text-xl text-white">Engine Kit · Editable files</h3>
-            <dl>
-                {{ range .page.Params.kit }}
-                <dt class="font-mono text-brand-400 mt-5">{{ .file }}</dt>
-                <dd class="mt-1 text-slate-300">{{ .description }}</dd>
-                {{ end }}
-            </dl>
-        </div>
-    </div>
-    <h3 class="mt-12 text-2xl font-bold">A first week with one service</h3>
-    <p class="mt-2 text-slate-600">A sample rollout. Start small and compare build time and context starts before extending it to more projects.</p>
-    <ol class="grid lg:grid-cols-5 mt-8">
-        {{ range $p.inspect.week.days }}
-        <li class="relative border-l-2 lg:border-l-0 lg:border-t-2 border-brand-400 pl-6 pb-6 lg:pl-0 lg:pr-6 lg:pt-6 lg:pb-0 last:border-transparent">
-            <span class="absolute -left-2 top-1 lg:-top-2 lg:left-0 size-3.5 rounded-full bg-brand-600 ring-4 ring-brand-100"></span>
-            <strong class="font-mono text-sm text-sky-700 block mb-2">{{ .day }}</strong>{{ .text }}
+    <p class="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-sky-700">Curriculum preview</p>
+    {{ with .page.Params.curriculum }}
+    <h2 class="{{ $.heading }}">{{ .title }}</h2>
+    <p class="mt-4 max-w-3xl text-lg text-slate-600 [&_a]:text-sky-700 [&_a]:underline [&_a]:underline-offset-4">{{ partial "course/inline-markdown.html" .intro }}</p>
+    <ol class="mt-8 divide-y divide-slate-200 border-y border-slate-200" data-course-journey>
+        {{ range $i, $stage := .stages }}
+        <li class="flex items-start gap-4 py-5">
+            <span class="font-mono font-bold text-sky-700 pt-1" aria-hidden="true">0{{ add $i 1 }}</span>
+            <div class="grid flex-1 gap-2 md:grid-cols-3 md:gap-6">
+                <h3 class="font-heading text-xl font-bold">{{ .title }}</h3>
+                <p class="md:col-span-2 text-slate-600">{{ .text }}</p>
+            </div>
         </li>
         {{ end }}
     </ol>
-</section>
-<section id="instructor" class="bg-slate-50">
-    <div class="{{ .wrap }}">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div class="flex items-center gap-5">
-                <img class="size-24 rounded-full object-cover" src="{{ $p.testimonials.photo.webp | relURL }}" alt="{{ $p.testimonials.photo.alt }}" loading="lazy">
-                <div>
-                    <h2 class="text-xl font-bold">Your instructor: {{ $p.instructor.name }}</h2>
-                    <p class="mt-2 text-slate-600">Founder of PragmaTech, creator of Spring Test Profiler and consultant to 10+ Spring Boot teams.</p>
-                </div>
-            </div>
-            {{ with $p.team.testimonial }}
-            <blockquote class="border-l-2 border-brand-400 pl-5">
-                <p>“{{ .text }}”</p>
-                <footer class="mt-3 text-sm font-bold">{{ .person }} · {{ .position }}</footer>
-            </blockquote>
-            {{ end }}
-        </div>
+    {{ end }}
+    <h3 class="mt-10 text-xl font-bold">What developers say about the PragmaTech Testing Academy</h3>
+    <div class="mt-4 grid md:grid-cols-2 gap-5">
+        {{ range first 2 (after 1 $p.testimonials.students) }}
+        <blockquote class="rounded-xl bg-slate-50 p-5" data-testimonial>
+            <p>“{{ .text }}”</p>
+            <footer class="mt-4 flex items-center gap-3 text-sm">{{ partial "course/testimonial-avatar.html" . }} {{ .person }} · {{ .position }}</footer>
+        </blockquote>
+        {{ end }}
     </div>
 </section>
-{{ partial "course/pricing.html" (dict "Params" $p "Site" site "Layout" .page.Layout "team" .team "button" .button) }}

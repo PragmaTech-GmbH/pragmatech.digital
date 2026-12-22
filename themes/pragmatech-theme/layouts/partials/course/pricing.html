@@ -1,7 +1,4 @@
-{{/* Pricing v2: Course, Bundle and Team editions. Bundle and Team carry the same content
-     and differ in seats, the implementation workshop, support and the update window; the
-     Course Edition is for students who already own the bundled courses. The Bundle card
-     shows its bundled courses as a green `addOns` box.
+{{/* Each course page defines its own products in display order.
      Purchase Power Parity (PPP) applies to products with `ppp: true` only: those cards
      carry the data-ppp-* attributes that ppp-pricing.js rewrites after calling
      /api/ppp (Netlify Edge Function). CopeCart product IDs come from the
@@ -63,6 +60,9 @@
         </div>
         {{ end }}
 
+        {{ if eq $.Layout "course-landing-v2" }}
+        {{ partial "course/engine-pricing.html" $ }}
+        {{ else }}
         {{/* Comparison table: one column per edition. Every column is a [data-product] container (the PPP script
              looks inside it for the price and the checkout link), and the columns share the rows through
              CSS subgrid (see .pricing-column in components/engine.css). On small screens each column is a card
@@ -80,12 +80,7 @@
                 <div></div>
             </div>
 
-            {{ $teamFirst := eq $.Layout "course-landing-v2" }}
-            {{ $products := .products }}
-            {{ if $teamFirst }}
-                {{ $products = (where .products "key" "team_edition") | append (where .products "key" "ne" "team_edition") }}
-            {{ end }}
-            {{ range $products }}
+            {{ range .products }}
             {{ $productKey := upper .key }}
             {{ $productId := os.Getenv (printf "PPP_PRODUCT_ID_%s" $productKey) }}
             {{ if and (not $productId) (not .ctaHref) }}{{ warnf "PPP: env var PPP_PRODUCT_ID_%s not set - rendering a placeholder checkout link" $productKey }}{{ end }}
@@ -94,7 +89,6 @@
             {{ if $productId }}{{ $checkoutUrl = printf "https://www.copecart.com/products/%s/checkout?locale=en" $productId }}{{ end }}
             {{ with .ctaHref }}{{ $checkoutUrl = . }}{{ end }}
             {{ $highlight := .highlight }}
-            {{ if $teamFirst }}{{ $highlight = eq .key "team_edition" }}{{ end }}
             <div class="pricing-column relative rounded-2xl border {{ if $highlight }}bg-slate-900 text-white border-slate-900 shadow-xl{{ else }}bg-white text-slate-700 border-slate-200 shadow-sm{{ end }}"
                  data-product="{{ .key }}"{{ if $pppEnabled }} data-ppp-product="{{ .key }}"{{ end }}>
                 <div class="pricing-cell pricing-cell--head">
@@ -138,9 +132,6 @@
                     {{ with .checkoutAddOn }}
                     <p class="text-xs {{ if $highlight }}text-slate-300{{ else }}text-slate-500{{ end }}" data-checkout-addon>+ {{ .title }} <span class="font-semibold">({{ .label }})</span></p>
                     {{ end }}
-                    {{ if and $teamFirst (eq .key "team_edition") }}
-                    {{ partial "course/team-purchase.html" $ }}
-                    {{ else }}
                     <a href="{{ $checkoutUrl }}"
                        {{ if not .ctaHref }}target="_blank" rel="noopener"{{ end }}
                        class="inline-flex justify-center items-center rounded-lg border-2 px-4 py-3 font-semibold text-center transition-colors {{ if $highlight }}bg-white text-slate-900 border-white hover:bg-brand-50{{ else }}bg-brand-600 text-white border-brand-600 hover:bg-brand-500{{ end }}"
@@ -150,7 +141,6 @@
                     {{ end }}
                     {{ with .note }}
                     <p class="text-xs {{ if $highlight }}text-slate-300{{ else }}text-slate-500{{ end }} text-center" data-product-note>{{ . }} <a href="{{ $.Params.ppp.offerHref | default (printf "mailto:%s" $.Site.Params.emails.contact) }}" class="underline underline-offset-4 font-semibold">{{ $.Params.ppp.offerLabel | default $.Site.Params.emails.contact }}</a></p>
-                    {{ end }}
                     {{ end }}
                 </div>
             </div>
@@ -180,6 +170,7 @@
                 </svg>
             </a>
         </div>
+        {{ end }}
         {{ end }}
     </div>
 </section>
