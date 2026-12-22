@@ -6,6 +6,56 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/agentic-spring-boot-testing-course-v2/");
 });
 
+test("the optional scorecard gives a next step before offering an inspection", async ({ page }) => {
+  const dialog = page.getByRole("dialog");
+  await page.getByRole("button", { name: /Assess your team/ }).click();
+  await expect(dialog.getByRole("link")).toHaveCount(0);
+  for (const answer of [2, 1, 2, 0, 1, 2]) {
+    await dialog.getByRole("radio").nth(answer).check();
+    await dialog.locator("[data-next]").click();
+  }
+  await expect(dialog.locator("[data-score]")).toHaveText("8/12");
+  await expect(dialog.locator("[data-focus]")).toContainText("Build confidence");
+  await expect(dialog.getByRole("link", { name: /free 15-minute/ })).toHaveAttribute("href", /cal\.eu\/pragmatech\/pragmatech-discovery/);
+  await dialog.locator("[data-restart]").click();
+  await expect(dialog.locator("input:checked")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
+
+test("Matomo records scorecard progress once per step without answers or scores", async ({ page }) => {
+  await page.addInitScript(() => Object.assign(window, { _paq: [] }));
+  await page.reload();
+  const start = page.locator("[data-scorecard] [data-start]");
+  const dialog = page.getByRole("dialog");
+  const events = () => page.evaluate(() =>
+    (window as Window & { _paq: string[][] })._paq
+      .filter(([type, category]) => type === "trackEvent" && category === "CourseV2")
+      .map(event => event.slice(2))
+  );
+  await start.scrollIntoViewIfNeeded();
+  await expect.poll(events).toContainEqual(["Scorecard", "view"]);
+  await start.click();
+  await dialog.getByRole("radio").first().check();
+  await dialog.locator("[data-next]").click();
+  await page.keyboard.press("Escape");
+  await expect.poll(events).toContainEqual(["Scorecard", "close-question-2"]);
+  await start.click();
+  await dialog.locator("[data-back]").click();
+  for (let i = 0; i < 6; i++) {
+    await dialog.getByRole("radio").last().check();
+    await dialog.locator("[data-next]").click();
+  }
+  const booking = dialog.getByRole("link");
+  await booking.evaluate(link => link.addEventListener("click", event => event.preventDefault()));
+  await booking.click();
+  expect(await events()).toEqual([
+    ...["view", "start", "question-1", "question-2", "close-question-2", "reopen",
+      "question-3", "question-4", "question-5", "question-6", "results"].map(step => ["Scorecard", step]),
+    ["Click", "engine-inspection"],
+  ]);
+});
+
 test("the hero opens the engine with a direct path to Team pricing", async ({ page }) => {
   await expect(page.locator("[data-exit-popup]")).toHaveCount(0);
   await page.getByRole("link", { name: /See inside the engine/ }).click();

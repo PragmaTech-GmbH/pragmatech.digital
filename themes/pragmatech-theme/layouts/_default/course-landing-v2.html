@@ -111,7 +111,7 @@
             </li>
             {{ end }}
         </ul>
-        <p class="mx-auto mt-8 max-w-3xl text-balance text-center font-heading text-xl font-bold text-sky-800 md:text-2xl">{{ .question }}</p>
+        {{ partial "course/engine-scorecard.html" (dict "question" .question "scorecard" $.Params.scorecard) }}
     </section>
     {{ end }}
     {{ with .Params.engine }}

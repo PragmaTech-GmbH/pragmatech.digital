@@ -144,6 +144,28 @@ outcomes:
         - "You dig through hundreds of changed lines to find what broke."
         - "Rolling back the code still leaves duplicate records to clean up."
 
+scorecard:
+  title: "How healthy is your team’s feedback engine?"
+  items:
+    - area: "Workspaces"
+      question: "Can an agent work on a change without interrupting a developer’s work in progress?"
+      next: "Try two changes side by side on one service. Note where shared files, test data or running services get in the way."
+    - area: "Agent access"
+      question: "Does everyone know which actions an agent can take without asking for approval?"
+      next: "Pick a recent task and agree on what the agent can read, change and run without approval."
+    - area: "Test strategy"
+      question: "Do agents choose tests that cover the risks your reviewers care about?"
+      next: "Pick a recent pull request. Ask two reviewers what could break, then compare their answers with the tests the agent wrote."
+    - area: "Build confidence"
+      question: "Can reviewers point to a test that would fail if the new behavior broke?"
+      next: "In a local copy, undo a recent fix but keep its test. Check whether the test fails for the reason you expected."
+    - area: "Feedback speed"
+      question: "Do developers get useful test results before they switch to another task?"
+      next: "Time the wait from a code change to the first useful test result. Start with the step that interrupts developers most often."
+    - area: "Release decisions"
+      question: "When a check fails, does your team know whether to hold the release?"
+      next: "Review the last failed build together. Agree on which failures block a release and who can make that call."
+
 engine:
   title: "Tune the engine you already have."
   definition: "Your feedback engine is how your team finds out whether a change works. You’ll build on the tools, tests and review practices you already use to catch mistakes before they reach a reviewer."
