@@ -80,7 +80,12 @@
                 <div></div>
             </div>
 
-            {{ range .products }}
+            {{ $teamFirst := eq $.Layout "course-landing-v2" }}
+            {{ $products := .products }}
+            {{ if $teamFirst }}
+                {{ $products = (where .products "key" "team_edition") | append (where .products "key" "ne" "team_edition") }}
+            {{ end }}
+            {{ range $products }}
             {{ $productKey := upper .key }}
             {{ $productId := os.Getenv (printf "PPP_PRODUCT_ID_%s" $productKey) }}
             {{ if and (not $productId) (not .ctaHref) }}{{ warnf "PPP: env var PPP_PRODUCT_ID_%s not set - rendering a placeholder checkout link" $productKey }}{{ end }}
@@ -89,6 +94,7 @@
             {{ if $productId }}{{ $checkoutUrl = printf "https://www.copecart.com/products/%s/checkout?locale=en" $productId }}{{ end }}
             {{ with .ctaHref }}{{ $checkoutUrl = . }}{{ end }}
             {{ $highlight := .highlight }}
+            {{ if $teamFirst }}{{ $highlight = eq .key "team_edition" }}{{ end }}
             <div class="pricing-column relative rounded-2xl border {{ if $highlight }}bg-slate-900 text-white border-slate-900 shadow-xl{{ else }}bg-white text-slate-700 border-slate-200 shadow-sm{{ end }}"
                  data-product="{{ .key }}"{{ if $pppEnabled }} data-ppp-product="{{ .key }}"{{ end }}>
                 <div class="pricing-cell pricing-cell--head">

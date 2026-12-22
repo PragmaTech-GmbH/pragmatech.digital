@@ -9,6 +9,200 @@
 
 @source "hugo_stats.json";
 
+.blueprint__sheet {
+    --line: rgb(56 189 248 / 9%);
+    background-image: linear-gradient(to right, var(--line) 0.05rem, transparent 0.05rem),
+                      linear-gradient(to bottom, var(--line) 0.05rem, transparent 0.05rem);
+    background-size: 1.5rem 1.5rem;
+}
+
+.blueprint__engine {
+    @apply w-full;
+}
+
+.blueprint__engine [data-drawing] {
+    transform-origin: center;
+}
+
+.blueprint__engine .blueprint__assembly {
+    fill-opacity: var(--ink, 0.2);
+    stroke: #7dd3fc;
+}
+
+.blueprint__engine .blueprint__assembly text {
+    stroke: none;
+}
+
+.blueprint__number {
+    font-size: 2em;
+}
+
+.blueprint__stage {
+    @apply sticky top-0 z-10 flex min-w-0 items-center self-start bg-slate-950;
+    height: var(--stage-height);
+}
+
+.blueprint__layout {
+    --stage-height: max(13rem, 34svh);
+}
+
+.blueprint__stage .blueprint__sheet,
+.blueprint__canvas > [data-view],
+.blueprint__stage .blueprint__engine {
+    @apply size-full;
+}
+
+.blueprint__stage .blueprint__sheet {
+    @apply flex flex-col p-2 sm:px-5 lg:p-6;
+}
+
+.blueprint__switch:not([hidden]) {
+    @apply flex shrink-0 rounded-lg bg-slate-950 p-1 text-xs sm:text-sm font-semibold;
+}
+
+.blueprint__switch button {
+    @apply grow cursor-pointer rounded-md px-1 py-1.5 text-slate-300 hover:text-white;
+}
+
+.blueprint__switch button[aria-pressed="true"] {
+    @apply bg-brand-400 text-slate-950;
+}
+
+.blueprint__canvas {
+    @apply min-h-0 flex-1 pt-2 lg:pt-5;
+}
+
+.blueprint__plan:not([hidden]),
+.blueprint__workflow:not([hidden]) {
+    @apply flex flex-col gap-3;
+}
+
+.blueprint__legend {
+    @apply hidden lg:flex justify-between font-mono text-xs uppercase tracking-widest text-brand-400;
+}
+
+.blueprint__rooms {
+    @apply relative grid flex-1 grid-cols-2 grid-rows-3;
+    outline: 0.0625rem solid var(--color-brand-400);
+    outline-offset: 0.2rem;
+}
+
+.blueprint__walls {
+    @apply absolute inset-0 size-full fill-none stroke-sky-200 pointer-events-none;
+    stroke-width: 3;
+    stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .blueprint__stage[data-visible] .blueprint__walls path {
+        animation: blueprint-draft 1.2s ease-out;
+    }
+    @keyframes blueprint-draft {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+}
+
+.blueprint__room {
+    @apply relative flex items-center gap-2 px-2 text-xs sm:text-sm lg:flex-col lg:items-start lg:justify-center lg:px-5 lg:text-base xl:text-lg;
+}
+
+.blueprint__symbol {
+    @apply hidden lg:block absolute right-4 top-3 w-8 text-sky-300;
+}
+
+.blueprint__index {
+    @apply font-mono text-xs font-bold text-brand-400 lg:text-sm;
+}
+
+.blueprint__caption {
+    @apply hidden lg:block text-sm text-sky-200;
+}
+
+.blueprint__door {
+    @apply absolute text-sky-200 bg-slate-900;
+    width: 1.5rem;
+    right: 8%;
+    bottom: -0.125rem;
+}
+
+.blueprint__room:nth-of-type(odd) .blueprint__door {
+    right: -0.125rem;
+    bottom: 8%;
+    transform: rotate(90deg);
+}
+
+.blueprint__room:last-child .blueprint__door { display: none; }
+
+.blueprint__workflow ol {
+    @apply relative grid flex-1 grid-rows-6 gap-1 lg:gap-4 mr-5 lg:mr-9;
+}
+
+.blueprint__workflow ol::after {
+    content: "◀";
+    @apply absolute border-y border-r border-dashed border-amber-300 text-amber-300 text-xs rounded-r-xl;
+    inset: 9% -1rem 9% 100%;
+    line-height: 0;
+}
+
+.blueprint__workflow a {
+    @apply relative flex h-full items-center gap-3 rounded-md border border-brand-400/50 bg-slate-900 px-3 text-xs sm:text-sm lg:text-base;
+}
+
+.blueprint__workflow .blueprint__caption {
+    @apply ml-auto text-right text-xs;
+}
+
+.blueprint__workflow li:not(:last-child) a::after {
+    content: "";
+    @apply absolute top-full left-6 h-5 border-l-2 border-brand-400;
+}
+
+.blueprint__canvas a:is(:hover, :focus-visible, [aria-current="step"]) {
+    @apply bg-brand-900 ring-2 ring-inset ring-brand-400;
+}
+
+@media (max-width: 63.999rem) {
+    .blueprint__door { width: 0.75rem; }
+}
+
+@media (max-height: 40rem) {
+    .blueprint__symbol, .blueprint__caption, .blueprint__legend { display: none; }
+}
+
+.blueprint__step {
+    @apply flex flex-col items-start justify-center gap-4 border-b border-slate-800 py-8 lg:text-lg;
+    min-height: 62svh;
+    scroll-margin-top: var(--stage-height);
+}
+
+.blueprint__step[data-active] > h3 {
+    @apply text-sky-100;
+}
+
+@media (min-width: 48rem) {
+    .blueprint__number { font-size: 1.35em; }
+    .blueprint__layout {
+        @apply grid grid-cols-2 gap-6 lg:gap-12;
+        --stage-height: min(78svh, 46rem);
+    }
+    .blueprint__stage { top: calc((100svh - var(--stage-height)) / 2); }
+    .blueprint__step {
+        min-height: 78svh;
+        scroll-margin-top: 11svh;
+    }
+    .blueprint__step:last-child {
+        min-height: 100svh;
+        scroll-margin-top: 0;
+    }
+}
+
+@media print {
+    .blueprint__stage { position: static; height: 32rem; }
+    .blueprint__stage .blueprint__sheet { height: 100%; }
+    .blueprint__step[data-step] { min-height: auto; scroll-margin-top: 0; }
+}
+
 @theme {
     --font-sans: 'Inter', sans-serif;
     --font-heading: 'Space Grotesk', 'Inter', sans-serif;

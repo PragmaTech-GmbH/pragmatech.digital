@@ -1,0 +1,39 @@
+<figure class="blueprint__sheet rounded-2xl bg-slate-900 text-white p-4 sm:p-7 shadow-2xl shadow-brand-900/20" data-cycle>
+    <figcaption class="flex justify-between items-center gap-2 border-b border-brand-400/30 pb-3">
+        <span class="font-heading text-lg sm:text-xl font-bold">Fast Feedback Engine</span>
+        <button type="button" class="hidden text-sm text-brand-400 hover:text-white" data-control>Pause</button>
+    </figcaption>
+    <svg viewBox="0 0 560 338" class="w-full" role="img" aria-label="Developers using different agents share one engine. Feedback returns to the team while verified changes move toward release.">
+        <g font-size="20" font-weight="600" fill="#e0f2fe">
+            <text x="4" y="37">Your team</text>
+            <text x="322" y="37" text-anchor="middle">Shared engine</text>
+            <text x="504" y="104" text-anchor="middle" fill="#6ee7b7">Release</text>
+            {{ range $i, $agent := .Params.agents }}
+            {{ $y := add 79 (mul $i 51) }}
+            <g transform="translate(0 {{ $y }})">
+                <circle cx="14" cy="-6" r="7" fill="#7dd3fc"/>
+                <path d="M2 12Q2 -1 14 -1T26 12Z" fill="#7dd3fc"/>
+                <text x="35" y="7">{{ $agent }}</text>
+            </g>
+            {{ $path := printf "M172 %d C210 %d 192 155 244 155" $y $y }}
+            <path d="{{ $path }}" stroke="#38bdf8" stroke-opacity=".65" stroke-width="2" fill="none"/>
+            <circle r="6" fill="#7dd3fc">
+                <animateMotion path="{{ $path }}" dur="2.8s" begin="-{{ $i }}.2s" repeatCount="indefinite"/>
+            </circle>
+            {{ end }}
+            <path d="M394 155H484" stroke="#34d399" stroke-width="2"/>
+            <circle cx="508" cy="155" r="24" stroke="#34d399" stroke-width="2" fill="#064e3b"/>
+            <path d="m497 155 8 8 15 -17" stroke="#6ee7b7" stroke-width="4" fill="none"/>
+            <circle r="6" fill="#6ee7b7"><animateMotion path="M394 155H484" dur="1.8s" repeatCount="indefinite"/></circle>
+            {{ $return := "M326 226V257Q326 278 305 278H36Q14 278 14 256" }}
+            <path d="{{ $return }}" stroke="#fbbf24" stroke-width="2" fill="none"/>
+            <path d="M6 262 14 251 22 262Z" fill="#fbbf24"/>
+            <circle r="6" fill="#fbbf24"><animateMotion path="{{ $return }}" dur="3s" repeatCount="indefinite"/></circle>
+            <text x="170" y="310" text-anchor="middle" fill="#fcd34d">Feedback while you code</text>
+        </g>
+        <svg x="175" y="36" width="294" height="244" viewBox="0 116 520 444">
+            {{ partial "course/blueprint-engine.html" (dict "id" "hero" "hero" true) }}
+        </svg>
+    </svg>
+    <a href="#blueprint" class="block text-center text-brand-400 font-bold border-t border-brand-400/30 pt-4">See inside the engine ↓</a>
+</figure>
