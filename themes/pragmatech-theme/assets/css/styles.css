@@ -38,12 +38,9 @@
 }
 
 .blueprint__stage {
-    @apply sticky top-0 z-10 flex min-w-0 items-center self-start bg-slate-950;
-    height: var(--stage-height);
-}
-
-.blueprint__layout {
-    --stage-height: max(13rem, 34svh);
+    @apply flex min-w-0 items-center self-start bg-slate-950;
+    height: min(125vw, 32rem);
+    --ink: 1;
 }
 
 .blueprint__stage .blueprint__sheet,
@@ -57,8 +54,6 @@
 
 .blueprint__step {
     @apply flex flex-col items-start justify-center gap-4 border-b border-slate-800 py-8 lg:text-lg;
-    min-height: 62svh;
-    scroll-margin-top: var(--stage-height);
 }
 
 .blueprint__step[data-active] > h3 {
@@ -71,7 +66,11 @@
         @apply grid grid-cols-2 gap-6 lg:gap-12;
         --stage-height: min(78svh, 46rem);
     }
-    .blueprint__stage { top: calc((100svh - var(--stage-height)) / 2); }
+    .blueprint__stage {
+        @apply sticky z-10;
+        height: var(--stage-height);
+        top: calc((100svh - var(--stage-height)) / 2);
+    }
     .blueprint__step {
         min-height: 78svh;
         scroll-margin-top: 11svh;

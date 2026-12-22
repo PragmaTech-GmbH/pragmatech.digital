@@ -32,6 +32,10 @@
             {{ range .features }}
             <li class="flex gap-3"><span class="{{ if $team }}text-emerald-300{{ else }}text-emerald-700{{ end }}" aria-hidden="true">✓</span>{{ . }}</li>
             {{ end }}
+            <li class="flex gap-3">
+                <span class="{{ if $team }}text-emerald-300{{ else }}text-emerald-700{{ end }}" aria-hidden="true">✓</span>
+                <span>Access to our <a href="#bundle" class="underline underline-offset-4">Testing Academy</a></span>
+            </li>
             <li class="flex gap-3"><span class="{{ if $team }}text-emerald-300{{ else }}text-emerald-700{{ end }}" aria-hidden="true">✓</span>{{ .updateMonths }} months of Engine Kit updates</li>
         </ul>
         {{ if $checkout }}

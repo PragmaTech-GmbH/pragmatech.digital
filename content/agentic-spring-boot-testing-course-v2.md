@@ -10,7 +10,7 @@ build:
 hero:
   title: "Review AI-generated code"
   accent: "with confidence."
-  subtitle: "Build faster, more reliable tests in your own project with PragmaTech’s on-demand training and editable Engine Kit."
+  subtitle: "An on-demand course for Spring Boot teams. Build your own Fast Feedback Engine and ship every commit with confidence."
   cta: "See inside the engine"
 
 ppp:
@@ -26,7 +26,6 @@ ppp:
       highlight: true
       features:
         - "Lifetime access to the training and editable Engine Kit"
-        - "Access to our Testing Academy"
         - "Two-hour onboarding workshop"
         - "Adapt the Kit to your codebase and CI together"
         - "30 days of direct Q&A"
@@ -41,7 +40,6 @@ ppp:
       features:
         - "Step-by-step, on-demand training"
         - "Editable Engine Kit with Spring Boot agent skills"
-        - "Access to our Testing Academy"
         - "Lifetime access to all training"
       updateMonths: 12
       renewal: 149
@@ -63,7 +61,7 @@ teamPurchase:
   refundTitle: "60-day money-back guarantee"
   refund: "For Team, the guarantee ends earlier if your onboarding workshop takes place first."
   checkoutUrl: ""
-  note: "Need more seats or a company invoice?"
+  note: "Need more seats or alternative payment options?"
   approval: |-
     Subject: Training approval for our Spring Boot team
 
@@ -99,7 +97,7 @@ faqs:
     - question: "Do I lose access if I don’t renew?"
       answer: "No. You keep lifetime access to the training and can keep using and adapting your Engine Kit. Renewal is optional and covers only future Kit updates."
     - question: "Can we use a training budget or add more seats?"
-      answer: "Each developer needs a seat. Team includes five seats and one invoice. Use the email template below pricing to request approval. Contact us for additional seats or a purchase order."
+      answer: "Both Solo and Team include an invoice. Each developer needs a seat, and Team includes five. Use the email template below pricing to request approval. Contact us for additional seats or a purchase order."
     - question: "What if it isn’t a fit?"
       answer: "Email us within 60 days of getting access for a full refund. For Team, the guarantee ends when the onboarding workshop takes place if that happens sooner."
 
@@ -107,7 +105,6 @@ problem:
   title: "Every team already has a feedback engine."
   intro: "Your IDE, tests, builds and code reviews all tell you whether a change works. Together, they’re your feedback engine. Sometimes the first useful signal comes from a customer reporting a bug."
   scenario: "Agents write code in minutes. Can your engine tell you what broke before the next change lands?"
-  fit: "For engineering leads and senior developers who already write Spring Boot tests. This isn’t a first course in Java or Spring Boot testing."
   symptoms:
     - title: "Review takes longer than writing."
       text: "Senior developers trace each change by hand while the next pull request waits."

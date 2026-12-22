@@ -44,6 +44,19 @@ test("the five-stage journey leads into the scroll-driven engine without a toggl
   await expect(page.locator("#layer-2")).toHaveAttribute("data-active", "");
 });
 
+test("mobile shows a static engine above compact stacked layers", async ({ page }) => {
+  await page.locator("#kit").evaluate(el => el.scrollIntoView({ block: "center" }));
+  await expect(page.locator("#kit")).toHaveAttribute("data-active", "");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const stage = page.locator("#blueprint .blueprint__stage");
+  await expect(stage).toHaveCSS("position", "static");
+  await expect(stage.locator("[data-drawing]")).toHaveCSS("opacity", "1");
+  await page.locator("#layer-2").evaluate(el => el.scrollIntoView({ block: "start" }));
+  await expect(stage).not.toBeInViewport();
+  await expect(page.locator("#layer-3")).toBeInViewport();
+  await expect(page.locator("#blueprint [data-active]")).toHaveCount(0);
+});
+
 test("an unset Team checkout never sends a buyer to a placeholder or call", async ({ page }) => {
   const team = page.locator('[data-product="team_edition"]');
   await expect(team.getByRole("button", { name: "Get Team" })).toBeDisabled();
@@ -53,8 +66,13 @@ test("an unset Team checkout never sends a buyer to a placeholder or call", asyn
 
 test("both editions include the Testing Academy bonus and optional Kit renewals", async ({ page }) => {
   await expect(page.locator("main")).not.toContainText(/Agentic Testing for Spring Boot|129€|Bundle License|Developer License/i);
-  await expect(page.locator("#pricing [data-product]")).toContainText(["Access to our Testing Academy", "Access to our Testing Academy"]);
+  const links = page.locator("#pricing [data-product]").getByRole("link", { name: "Testing Academy" });
+  await expect(links).toHaveCount(2);
   const academy = page.locator("#pricing ~ #bundle");
+  for (const link of await links.all()) {
+    await link.click();
+    await expect(academy.locator("h2")).toBeInViewport();
+  }
   await expect(academy).toContainText("Bonus included with Solo and Team");
   await expect(academy.locator("h3:visible")).toHaveCount(3);
   await expect(academy).not.toContainText(/Bundle and Team|€/);

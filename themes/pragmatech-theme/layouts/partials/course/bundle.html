@@ -19,9 +19,7 @@
                 <ul class="space-y-2 text-sm text-slate-700">
                     {{ range .get }}<li class="flex gap-2"><span class="text-emerald-600" aria-hidden="true">&#10003;</span><span>{{ . }}</span></li>{{ end }}
                 </ul>
-                {{ if not $bonus }}
                 <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }} class="mt-auto pt-5 text-sm font-semibold text-brand-600 hover:text-brand-500">{{ .linkLabel }} &rarr;<span class="sr-only">: {{ .title }}</span></a>
-                {{ end }}
             </li>
             {{ end }}
         </ul>

@@ -15,7 +15,6 @@
         <div class="w-full flex-1 mx-auto max-w-7xl px-5 sm:px-8 py-5 xl:py-8 grid lg:grid-cols-2 gap-6 lg:gap-12 items-center content-center">
             {{ with .Params.hero }}
             <div>
-                <p class="{{ $label }} text-sky-700 mb-3">Fast Feedback Engine for Spring Boot</p>
                 {{ partial "lp-blueprint/tool-icons.html" (dict "tools" $p.hero.tools "class" "text-slate-600 mb-4 max-sm:[&_li_span:last-child]:sr-only") }}
                 <h1 class="font-heading text-4xl sm:text-5xl lg:text-[2.625rem] xl:text-5xl leading-[1.06] font-bold tracking-tight text-balance">{{ .title }} <span class="block text-brand-600">{{ .accent }}</span></h1>
                 <h2 class="mt-5 font-sans text-lg font-normal tracking-normal leading-relaxed text-slate-700 text-pretty">{{ .subtitle }}</h2>
@@ -51,18 +50,7 @@
                 </ul>
             </div>
             {{ end }}
-            <div>
-                {{ partial "course/verification-flow.html" . }}
-                {{ with $p.pains.survey }}
-                <div class="mt-6 grid grid-cols-2 gap-5">
-                    {{ range .stats }}
-                    <p class="text-sm text-slate-600"><strong class="block font-heading text-3xl text-slate-900">{{ .value }}</strong>{{ .label }}</p>
-                    {{ end }}
-                </div>
-                <p class="mt-3 text-xs text-slate-500">{{ .note }}</p>
-                {{ end }}
-                <p class="mt-6 border-l-2 border-brand-500 pl-4 text-slate-700">{{ .Params.problem.fit }}</p>
-            </div>
+            {{ partial "course/verification-flow.html" . }}
         </div>
     </section>
     {{ with .Params.outcomes }}
