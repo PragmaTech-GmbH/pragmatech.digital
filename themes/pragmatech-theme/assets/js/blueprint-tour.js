@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const drawing = stage.querySelector('[data-drawing]');
     const guides = stage.querySelector('[data-guides]');
     const kit = stage.querySelector('[data-kit]');
+    const tools = kit.querySelector('[data-tools]');
     const flow = stage.querySelector('[data-flow]');
     const parts = [...drawing.querySelectorAll('[data-engine-part]')].map(node => ({
         node,
@@ -28,11 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
         function sync() {
             if (visible && !paused) svg.unpauseAnimations();
             else svg.pauseAnimations();
-            control.textContent = paused ? 'Play' : 'Pause';
+            if (control) control.textContent = paused ? 'Play' : 'Pause';
         }
 
-        control.classList.remove('hidden');
-        control.addEventListener('click', () => {
+        control?.classList.remove('hidden');
+        control?.addEventListener('click', () => {
             paused = !paused;
             sync();
         });
@@ -108,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         drawing.style.transform = `scale(${1 - fold * 0.6}, ${1 - fold * 0.9}) rotate(${fold * -6}deg)`;
         drawing.style.opacity = clamp(1 - fold * 1.5);
         kit.style.opacity = clamp(fold * 2 - 0.6);
+        tools.setAttribute('transform', `translate(0 ${70 * (1 - fold)})`);
         flow.style.opacity = motion.matches ? Number(current === last) : clamp((position - last + 0.5) * 2);
         guides.style.opacity = spread * 0.8;
         parts.forEach(({ node, index, open, closed, leader }) => {

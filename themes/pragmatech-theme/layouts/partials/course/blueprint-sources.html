@@ -1,0 +1,64 @@
+<section id="sources" class="bg-slate-950 text-white border-t border-slate-800">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-14 lg:py-20">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-brand-400">{{ .sources.eyebrow }}</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-balance">{{ .origins.title }}</h2>
+        <p class="mt-4 max-w-3xl text-lg text-slate-300">{{ .origins.intro }}</p>
+        <div class="blueprint__sheet mt-8 rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6 lg:p-8 lg:grid lg:grid-cols-[30%_14%_22%_10%_24%] lg:items-center" data-sources-diagram>
+            <ul class="grid grid-rows-6 gap-2">
+                {{ range $i, $item := .sources.items }}
+                <li class="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-800 px-3 py-3" data-source-item>
+                    <span class="font-mono text-xs text-brand-400" aria-hidden="true">0{{ add $i 1 }}</span>
+                    <div>
+                        <p class="text-sm font-bold">{{ .title }}</p>
+                        <p class="text-xs text-slate-300">{{ .short }}</p>
+                    </div>
+                </li>
+                {{ end }}
+            </ul>
+            <svg class="hidden lg:block size-full" viewBox="0 0 160 420" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="source-ribbon">
+                        <stop stop-color="#0284c7" stop-opacity=".35"/>
+                        <stop offset="1" stop-color="#38bdf8" stop-opacity=".85"/>
+                    </linearGradient>
+                </defs>
+                {{ range $i, $item := .sources.items }}
+                {{ $start := add 35 (mul $i 70) }}
+                {{ $end := add 150 (mul $i 24) }}
+                <path d="M0 {{ $start }} C80 {{ $start }} 80 {{ $end }} 160 {{ $end }}" fill="none" stroke="url(#source-ribbon)" stroke-width="19"/>
+                {{ end }}
+            </svg>
+            <svg class="lg:hidden mx-auto w-4/5 h-14" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true">
+                {{ range $i, $item := .sources.items }}
+                {{ $start := add 25 (mul $i 50) }}
+                {{ $end := add 110 (mul $i 16) }}
+                <path d="M{{ $start }} 0 C{{ $start }} 28 {{ $end }} 28 {{ $end }} 56" fill="none" stroke="#38bdf8" stroke-opacity=".65" stroke-width="10"/>
+                {{ end }}
+            </svg>
+            <div class="rounded-xl border border-brand-400 bg-slate-950 px-4 py-6 lg:py-10 text-center">
+                <p class="font-heading text-3xl font-bold text-brand-400">10+ years</p>
+                <p class="mt-2 font-semibold text-balance">{{ .origins.experience }}</p>
+                <p class="mt-5 border-t border-slate-700 pt-4 font-mono text-sm text-sky-200">10+ teams<br>10,000+ students</p>
+            </div>
+            <div class="flex items-center justify-center h-16 lg:h-auto" aria-hidden="true">
+                <svg viewBox="0 0 100 60" class="w-16 rotate-90 lg:w-full lg:rotate-0">
+                    <path d="M0 13H68V3L100 30 68 57V47H0Z" fill="#38bdf8"/>
+                </svg>
+            </div>
+            <div class="rounded-xl border border-emerald-400/60 bg-slate-950 p-5 text-center">
+                <svg class="w-36 lg:w-4/5 mx-auto" viewBox="0 100 520 460" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="sources-metal">
+                            <stop stop-color="#38bdf8"/>
+                            <stop offset=".5" stop-color="#bae6fd"/>
+                            <stop offset="1" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+                    {{ partial "course/engine-toolbox.html" (dict "id" "sources" "static" true) }}
+                </svg>
+                <h3 class="mt-2 text-xl font-bold text-emerald-300">{{ .origins.result }}</h3>
+                <p class="mt-2 text-sm text-slate-300">{{ .origins.description }}</p>
+            </div>
+        </div>
+    </div>
+</section>

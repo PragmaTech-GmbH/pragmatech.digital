@@ -138,6 +138,9 @@
                     {{ with .checkoutAddOn }}
                     <p class="text-xs {{ if $highlight }}text-slate-300{{ else }}text-slate-500{{ end }}" data-checkout-addon>+ {{ .title }} <span class="font-semibold">({{ .label }})</span></p>
                     {{ end }}
+                    {{ if and $teamFirst (eq .key "team_edition") }}
+                    {{ partial "course/team-purchase.html" $ }}
+                    {{ else }}
                     <a href="{{ $checkoutUrl }}"
                        {{ if not .ctaHref }}target="_blank" rel="noopener"{{ end }}
                        class="inline-flex justify-center items-center rounded-lg border-2 px-4 py-3 font-semibold text-center transition-colors {{ if $highlight }}bg-white text-slate-900 border-white hover:bg-brand-50{{ else }}bg-brand-600 text-white border-brand-600 hover:bg-brand-500{{ end }}"
@@ -147,6 +150,7 @@
                     {{ end }}
                     {{ with .note }}
                     <p class="text-xs {{ if $highlight }}text-slate-300{{ else }}text-slate-500{{ end }} text-center" data-product-note>{{ . }} <a href="{{ $.Params.ppp.offerHref | default (printf "mailto:%s" $.Site.Params.emails.contact) }}" class="underline underline-offset-4 font-semibold">{{ $.Params.ppp.offerLabel | default $.Site.Params.emails.contact }}</a></p>
+                    {{ end }}
                     {{ end }}
                 </div>
             </div>

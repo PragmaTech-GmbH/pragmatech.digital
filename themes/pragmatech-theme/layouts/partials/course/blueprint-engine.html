@@ -55,7 +55,8 @@
                 {{ range slice 65 88 111 134 157 180 }}
                 <path transform="translate({{ . }} 0)" d="M0 -33 38 -53" stroke="#075985" stroke-width="6"/>
                 {{ end }}
-                <text x="112" y="22" text-anchor="middle" fill="white" font-size="16" font-weight="bold" letter-spacing="3">PRAGMATECH</text>
+                <image href="{{ "generated/images/logos/spring.webp" | relURL }}" x="32" y="3" width="26" height="26"/>
+                <text x="66" y="23" fill="white" font-size="21" font-weight="bold">Spring Boot</text>
             {{ else if eq $i 1 }}
                 {{ range slice 42 86 130 174 }}
                 <g transform="translate({{ . }} 0)">
@@ -97,22 +98,7 @@
     {{ end }}
     {{ if not .hero }}
     </g>
-    <g data-kit opacity="0" aria-hidden="true">
-        <path d="M60 194H215L250 231H460V492H60Z" fill="#0369a1" stroke="#7dd3fc" stroke-width="2"/>
-        {{ range $i := slice 2 1 0 }}
-        <g transform="rotate({{ mul $i 5 }} 260 430)">
-            <rect x="89" y="153" width="340" height="306" rx="8" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2"/>
-        </g>
-        {{ end }}
-        <g fill="#bae6fd" font-size="22" font-family="monospace">
-            <text x="120" y="204">AGENTS.md</text>
-            <text x="120" y="243">skills/</text>
-            <text x="120" y="282">local/ + mcp/</text>
-            <text x="120" y="321">audit/ + ci/</text>
-        </g>
-        <path d="M60 492 36 344H484L460 492Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
-        <text x="260" y="433" text-anchor="middle" font-weight="bold" font-size="38" fill="white">Engine Kit</text>
-    </g>
+    {{ partial "course/engine-toolbox.html" . }}
     <g data-flow opacity="0" text-anchor="middle" font-family="monospace" font-size="24" fill="#bae6fd" aria-hidden="true">
         <text x="260" y="53">Developers + agents</text>
         {{ range slice 0 1 2 3 4 }}

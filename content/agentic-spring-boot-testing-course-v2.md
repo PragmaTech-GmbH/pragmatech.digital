@@ -8,22 +8,45 @@ build:
   list: never
 
 hero:
-  label: "Agentic Testing for Spring Boot"
-  title: "Different agents."
-  accent: "One engineering standard."
-  intro: "Your agents can write more code than your team can review. Build your own Fast Feedback Engine to catch mistakes as you develop, before they pile up in pull requests."
-  offer: "Equip five developers with the Spring Boot course, the Fast Feedback Engine Kit and a two-hour workshop with Philip Riecks on your codebase."
+  subtitle: "An online course and Engine Kit for Spring Boot teams. Build your own Fast Feedback Engine and commit with confidence."
+  cta: "See inside the engine"
+
+teamPurchase:
+  checkoutUrl: ""
+  label: "Buy the Team License"
+  note: "Need an invoice or more than 5 seats?"
 
 problem:
-  title: "More code to review. Less time to verify it."
-  intro: "An agent opens a pull request with hundreds of lines of code and a dozen new tests. The build is green. Would your team merge it?"
+  title: "Agents write code faster than your team can verify it."
+  intro: "For many teams, automated testing was already an afterthought. The feature shipped. The tests went into the backlog. Now coding agents can add hundreds of lines before your Spring Boot test suite finishes a single run."
+  scenario: "An agent changes your checkout code and adds a dozen passing tests. Is it safe to ship?"
   symptoms:
-    - title: "The tests miss the same mistake."
-      text: "When the agent writes both the feature and its tests, a misunderstood requirement can slip through both."
-    - title: "Feedback arrives too late."
-      text: "By the time CI reports a failure, the developer has moved on and the agent has started the next change."
-    - title: "Reviewers become the safety net."
-      text: "Instead of reviewing design decisions, senior developers have to reconstruct what each change actually does."
+    - title: "The tests miss the same edge case."
+      text: "The agent checks that a payment succeeds. It never checks whether retrying after a timeout charges the customer twice."
+    - title: "Slow builds make every fix more expensive."
+      text: "By the time CI flags a failure, the developer has switched tasks and the agent is two changes ahead."
+    - title: "Your senior developers become the test suite."
+      text: "They trace every change by hand while more pull requests pile up."
+
+outcomes:
+  title: "Stay in flow. Make releases routine."
+  cards:
+    - stage: "Development"
+      icon: "bolt"
+      before: "Waiting for CI"
+      after: "Get feedback as you code"
+    - stage: "Code review"
+      icon: "review"
+      before: "Retesting by hand"
+      after: "Focus on design decisions"
+    - stage: "Release"
+      icon: "rocket"
+      before: "Fear of Friday deploys"
+      after: "Ship with confidence"
+    - stage: "Recovery"
+      icon: "rollback"
+      before: "Hunting through commits"
+      after: "Roll back quickly"
 
 engine:
   title: "We give you the blueprint. You build the engine."
@@ -44,7 +67,18 @@ engine:
     - title: "Trustworthy"
       text: "Check the intended behavior, not just a successful response. A useful test goes red when you break the feature it protects."
 
-agents: ["Claude Code", "Copilot", "Codex", "Cursor"]
+participants: ["Agents", "Humans"]
+
+origins:
+  title: "A decade of Spring Boot testing, distilled into one blueprint."
+  intro: "We turned the practices we use with client teams into lessons you can follow and files you can adapt to your own projects."
+  experience: "Spring Boot testing and developer productivity"
+  result: "Course + Engine Kit"
+  description: "Learn the approach. Build your own Fast Feedback Engine."
+
+consulting:
+  immoscout24: "We expanded resource sharing across the test suite, cutting down on repeated setup and teardown."
+  aboutbits: "We designed a parallel testing strategy that distributes the workload across all available CPU cores."
 
 layers:
   - title: "Engineering practices"
@@ -89,24 +123,6 @@ layers:
     text: "Apply the team's release criteria to every change. Track how long verification takes so the pipeline stays useful as the codebase grows."
     examples: "CI pipelines · Build budgets · Regression detection"
     kit: "ci/ + audit/ · Pipeline examples and build budgets"
-
-demo:
-  title: "Would your tests catch a missing validation rule?"
-  intro: "A coding agent changes the Spring PetClinic owner form. A missing last name should trigger a field error. The form still returns HTTP 200, even if the controller forgets to validate it."
-  checks:
-    - title: "Without a shared rule"
-      code: |-
-        mockMvc.perform(invalidForm)
-            .andExpect(status().isOk());
-      result: "Still green. The server responded, but the test never checked the validation error."
-    - title: "With your team's web testing skill"
-      code: |-
-        mockMvc.perform(invalidForm)
-            .andExpect(model()
-                .attributeHasFieldErrors(
-                    "owner", "lastName"));
-      result: "Fails as intended. The model no longer reports the missing last name."
-  takeaway: "Fix it once in the team's workflow: teach the skill to check field errors, run the test locally, then keep it in CI. The next developer starts with the same rule."
 
 kit:
   - file: "AGENTS.md / CLAUDE.md"

@@ -1,24 +1,4 @@
 {{ $p := .course.Params }}
-<section id="team" class="bg-slate-900 text-white">
-    <div class="{{ .wrap }} grid lg:grid-cols-2 gap-10 items-center">
-        <div>
-            <p class="{{ .label }} text-brand-400 mb-3">Team License · Live onboarding</p>
-            <h2 class="{{ .heading }}">Bring your repository to the workshop.</h2>
-            <p class="mt-5 text-lg text-slate-200">Pick one slow or unreliable part of your build. In two hours with Philip, adapt the blueprint to your project, run a focused check and connect it to your pipeline.</p>
-            <p class="mt-4 text-slate-300">Your team owns the files. Review them in pull requests, change the rules and reuse them when someone switches coding agents.</p>
-        </div>
-        <div class="rounded-2xl bg-white text-slate-900 p-7">
-            <h3 class="text-2xl font-bold">{{ $p.team.card.title }}</h3>
-            <p class="mt-2">Course, Engine Kit and the full testing academy</p>
-            <ul class="list-disc pl-5 space-y-2 my-5 text-slate-700">
-                {{ range $p.team.bullets }}<li>{{ . }}</li>{{ end }}
-            </ul>
-            <a class="{{ .button }}" href="{{ .team.ctaHref }}">{{ .team.buyLabel }} →</a>
-            <p class="mt-4 text-sm">{{ $p.team.card.text }}</p>
-            <a class="text-sm underline text-sky-700" href="{{ $p.ppp.offerHref }}">{{ $p.team.overflow }}</a>
-        </div>
-    </div>
-</section>
 <section id="curriculum" class="{{ .wrap }}">
     <h2 class="{{ .heading }}">Learn in PetClinic. Apply it in your repository.</h2>
     <p class="mt-4 max-w-3xl text-lg text-slate-600">For developers already writing Spring Boot tests. Follow Philip in Claude Code, then adapt the files for Claude Code, Codex, GitHub Copilot or Cursor.</p>
@@ -53,28 +33,13 @@
         {{ end }}
     </ol>
 </section>
-<section id="proof" class="bg-slate-50">
+<section id="instructor" class="bg-slate-50">
     <div class="{{ .wrap }}">
-        <h2 class="{{ .heading }}">How two Spring Boot teams cut build time</h2>
-        <p class="my-4 text-slate-600">These are hands-on consulting projects, not course outcomes.</p>
-        <div class="grid md:grid-cols-2 gap-5">
-            {{ range $p.cases.items }}
-            <article class="p-6 rounded-xl bg-white border border-slate-200">
-                <h3 class="font-bold">{{ .company }} · {{ .metricLabel }}</h3>
-                <p class="font-heading text-3xl font-bold my-3">{{ .before }} → <span class="text-sky-700">{{ .after }}</span></p>
-                <div class="mb-5 space-y-1" aria-hidden="true">
-                    <div class="h-2 rounded-full bg-slate-200"></div>
-                    <div class="h-2 rounded-full bg-brand-500" style="width: {{ .afterPercent }}%"></div>
-                </div>
-                <p>{{ delimit .did " " }}</p>
-            </article>
-            {{ end }}
-        </div>
-        <div class="mt-10 grid md:grid-cols-2 gap-8 items-center">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
             <div class="flex items-center gap-5">
                 <img class="size-24 rounded-full object-cover" src="{{ $p.testimonials.photo.webp | relURL }}" alt="{{ $p.testimonials.photo.alt }}" loading="lazy">
                 <div>
-                    <h3 class="text-xl font-bold">Your instructor: {{ $p.instructor.name }}</h3>
+                    <h2 class="text-xl font-bold">Your instructor: {{ $p.instructor.name }}</h2>
                     <p class="mt-2 text-slate-600">Founder of PragmaTech, creator of Spring Test Profiler and consultant to 10+ Spring Boot teams.</p>
                 </div>
             </div>
@@ -87,4 +52,4 @@
         </div>
     </div>
 </section>
-{{ partial "course/pricing.html" (dict "Params" $p "Site" site "Layout" .page.Layout) }}
+{{ partial "course/pricing.html" (dict "Params" $p "Site" site "Layout" .page.Layout "team" .team "button" .button) }}

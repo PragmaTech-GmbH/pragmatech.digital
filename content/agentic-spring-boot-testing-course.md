@@ -625,7 +625,7 @@ ppp:
       license: "one-time payment"
       ppp: false
       guarantee: false
-      tagline: "One engine for your whole team, plugged into your pipeline in a 2-hour workshop on your codebase."
+      tagline: "One bundle, five seats."
       # No checkout until the 5-seat CopeCart product exists: the button books a team call.
       ctaHref: "https://cal.com/pragmatech/pragmatech-discovery?orgRedirection=true"
       buyLabel: "Book a team call"
