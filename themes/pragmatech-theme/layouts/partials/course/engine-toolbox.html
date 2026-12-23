@@ -1,0 +1,37 @@
+<g {{ if not .static }}data-kit opacity="0"{{ end }} stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+    <path d="M64 366 88 293H432L456 366Z" fill="#020617" stroke="#7dd3fc"/>
+    <path d="M149 314V221Q149 198 172 198H348Q371 198 371 221V314" fill="none" stroke="#7dd3fc" stroke-width="15"/>
+    <rect x="186" y="182" width="148" height="32" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
+    <g data-tools stroke="#bae6fd">
+        {{/* Hammer */}}
+        <g transform="translate(122 182) rotate(-21)">
+            <rect x="-14" y="0" width="28" height="212" rx="6" fill="#fbbf24" stroke="#fde68a"/>
+            <path d="M-60 -26H-36L-28 -18H-15V-28H19Q67 -28 84 19Q48 -3 19 10V25H-15V14H-28L-36 23H-60Z" fill="url(#{{ .id }}-metal)"/>
+            <path d="M-36 -26V23M-14 38H14" stroke="#075985"/>
+        </g>
+        {{/* Rolled construction drawing */}}
+        <g transform="translate(267 242) rotate(-7)">
+            <rect x="-53" y="0" width="106" height="166" fill="#0369a1"/>
+            <path d="M-42 14H42V95H-42ZM-42 54H42M0 14V95M-33 26H-9V42H-33ZM10 65H32V85H10Z" fill="none" stroke-dasharray="5 2"/>
+            <rect x="-64" y="-16" width="128" height="32" rx="10" fill="#0284c7"/>
+            <ellipse cx="58" rx="10" ry="16" fill="#0c4a6e"/>
+            <ellipse cx="58" rx="4" ry="8" fill="#38bdf8"/>
+        </g>
+        {{/* Wrench */}}
+        <g transform="translate(406 195) rotate(23)">
+            <path d="M-16 205V43Q-67 2 -22 -44V-2L0 11 22 -2V-44Q67 2 16 43V205Z" fill="url(#{{ .id }}-metal)"/>
+            <path d="M0 58V168" stroke="#075985" stroke-width="8" stroke-linecap="round"/>
+        </g>
+    </g>
+    <rect x="62" y="366" width="396" height="159" rx="14" fill="#0369a1" stroke="#7dd3fc"/>
+    <rect x="52" y="348" width="416" height="42" rx="8" fill="#0284c7" stroke="#bae6fd"/>
+    <path d="M72 506H448M73 400H447" stroke="#0c4a6e" stroke-width="6"/>
+    {{ range slice 95 383 }}
+    <g transform="translate({{ . }} 373)" stroke="#082f49">
+        <rect width="42" height="48" rx="5" fill="url(#{{ $.id }}-metal)"/>
+        <rect x="9" y="10" width="24" height="14" rx="3" fill="#0c4a6e"/>
+        <circle cx="21" cy="36" r="3" fill="#082f49"/>
+    </g>
+    {{ end }}
+    <text x="260" y="469" text-anchor="middle" font-weight="bold" font-size="40" fill="white">Engine Kit</text>
+</g>

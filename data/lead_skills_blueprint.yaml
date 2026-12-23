@@ -29,7 +29,7 @@ popup:
   eyebrow: "Before you go"
   headline: "Don't Leave"
   highlight: "Empty-Handed"
-  formTitle: "Get a Blueprint of My Agentic Skill Setup"
+  formTitle: "Get the Fast Feedback Engine Blueprint"
 
 worksWithLabel: "Made for"
 tools:
@@ -125,7 +125,7 @@ download:
   courseText: "The blueprint shows the structure. The on-demand course shows it at work, in about three hours."
   courseBenefits:
     - "Learn how I work with coding agents on Spring Boot tests"
-    - "Get access to my testing skill library"
+    - "Get access to our testing skill library"
     - "See how to adapt the skills to your project"
   courseButton: "Explore the course"
   coursePath: "/agentic-spring-boot-testing-course/"

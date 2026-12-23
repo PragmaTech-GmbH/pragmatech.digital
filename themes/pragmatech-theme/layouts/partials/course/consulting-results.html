@@ -1,0 +1,38 @@
+{{ with .cases }}
+{{ $bill := .bill }}
+<section id="proof" class="mx-auto max-w-7xl px-5 sm:px-8 py-14 lg:py-20">
+    <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-700 mb-3">Two Spring Boot consulting projects</p>
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance">What faster builds are worth to a team</h2>
+    <p class="mt-4 max-w-3xl text-lg text-slate-600">We helped these teams shorten the wait for test results. Here’s how the minutes saved on each build add up over a year.</p>
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+        {{ range .items }}
+        {{ $builds := .buildsPerDay | default $bill.buildsPerDay }}
+        {{ $days := .workDays | default $bill.workDays }}
+        {{ $hours := div (mul .teamSize $builds $days .minutesSaved) 60.0 }}
+        <article class="flex flex-col rounded-2xl border border-slate-200 overflow-hidden" data-case="{{ .key }}">
+            <div class="flex-1 p-6 sm:p-8">
+                <header class="flex flex-wrap items-center justify-between gap-4">
+                    <img src="{{ printf "generated/images/clients/%s.webp" .logo | relURL }}" alt="" loading="lazy" class="h-10 max-w-36 object-contain">
+                    <h3 class="mr-auto text-xl font-bold">{{ .company }}</h3>
+                    <span class="text-sm font-mono text-slate-600">{{ index .tags 0 }}</span>
+                </header>
+                <p class="mt-6 text-base font-semibold text-slate-600">{{ .metricLabel }}</p>
+                <p class="font-heading text-3xl font-bold mt-1">{{ .before }} → <span class="text-sky-700">{{ .after }}</span></p>
+                <div class="my-4 space-y-1.5" aria-hidden="true">
+                    <div class="h-2 rounded-full bg-slate-200"></div>
+                    <div class="h-2 rounded-full bg-brand-500" style="width: {{ .afterPercent }}%"></div>
+                </div>
+                <p class="font-bold mb-3">{{ .saved }} ({{ .reduction }})</p>
+                <p class="text-slate-600">{{ index $.summaries .key }}</p>
+            </div>
+            <div class="bg-slate-900 text-white p-6 sm:p-8" data-case-bill>
+                <p class="text-sm text-slate-300">Estimated annual value of developer time</p>
+                <p class="text-4xl font-heading font-bold text-emerald-300 mt-1" data-case-bill-total>€{{ lang.FormatNumber 0 (mul $hours $bill.hourlyRate) }}</p>
+                <p class="mt-2">{{ lang.FormatNumber 0 $hours }} hours × €{{ $bill.hourlyRate }} per hour</p>
+                <p class="mt-4 border-t border-slate-700 pt-4 text-sm text-slate-300">{{ .teamSize }} developers × {{ $builds }} builds per developer per day × {{ $days }} working days × {{ .minutesSaved }} minutes saved per build</p>
+            </div>
+        </article>
+        {{ end }}
+    </div>
+</section>
+{{ end }}

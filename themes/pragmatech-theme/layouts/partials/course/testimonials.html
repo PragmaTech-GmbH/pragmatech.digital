@@ -6,7 +6,7 @@
         <p class="text-slate-600 text-center mb-10 max-w-2xl mx-auto">{{ .intro }}</p>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {{ range .students }}
+            {{ range first 3 .students }}
             <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col" data-testimonial>
                 <blockquote class="text-slate-700 leading-relaxed flex-1 mb-5">&ldquo;{{ .text }}&rdquo;</blockquote>
                 <div class="flex items-center gap-3">

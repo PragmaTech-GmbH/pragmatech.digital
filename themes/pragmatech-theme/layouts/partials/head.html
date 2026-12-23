@@ -42,7 +42,9 @@
     <meta name="twitter:description" content="{{ $desc }}">
     <meta name="twitter:image" content="{{ $fullTwitterImagePath }}">
 
-    {{ with (templates.Defer (dict "key" "global")) }}
+    {{ $versionPreview := and hugo.IsDevelopment (eq .Layout "course-landing-v2") }}
+    {{ with (templates.Defer (dict "key" (cond $versionPreview "course-preview" "global") "data" (dict "versionPreview" $versionPreview))) }}
+        {{ $versioned := .versionPreview }}
         {{ $t := debug.Timer "tailwindcss" }}
         {{ with resources.Get "css/styles.css" }}
             {{ $opts := dict
@@ -51,7 +53,11 @@
             }}
         {{ with . | css.TailwindCSS $opts }}
         {{ if hugo.IsDevelopment }}
+        {{ if $versioned }}
+        <link rel="stylesheet" href="{{ (. | fingerprint).RelPermalink }}" />
+        {{ else }}
         <link rel="stylesheet" href="{{ .RelPermalink }}" />
+        {{ end }}
         {{ else }}
         {{ with . | minify | fingerprint }}
         <link
@@ -78,7 +84,7 @@
     {{ end }}
     <script src="{{ $menu.RelPermalink }}"></script>
 
-    {{ if eq .Layout "course-landing" }}
+    {{ if in (slice "course-landing" "course-landing-v2") .Layout }}
     {{ $pppJs := resources.Get "js/ppp-pricing.js" }}
     {{/* Always fingerprint: the file is served with a 1 year immutable cache, so deploy previews
          would otherwise keep serving a stale copy to browsers that loaded an earlier build. */}}
@@ -87,11 +93,18 @@
     {{ end }}
     {{ $pppJs = $pppJs | fingerprint }}
     <script src="{{ $pppJs.RelPermalink }}" defer></script>
+    {{ end }}
+    {{ if eq .Layout "course-landing" }}
     {{ $demoJs := resources.Get "js/demo-terminal.js" }}
     {{ if hugo.IsProduction }}
     {{ $demoJs = $demoJs | minify | fingerprint }}
     {{ end }}
     <script src="{{ $demoJs.RelPermalink }}" defer></script>
+    {{ $engineJs := resources.Get "js/engine.js" }}
+    {{ if hugo.IsProduction }}
+    {{ $engineJs = $engineJs | minify | fingerprint }}
+    {{ end }}
+    <script src="{{ $engineJs.RelPermalink }}" defer></script>
     {{ $exitPopupJs := resources.Get "js/exit-popup.js" }}
     {{ if hugo.IsProduction }}
     {{ $exitPopupJs = $exitPopupJs | minify }}
@@ -127,7 +140,14 @@
     <script src="{{ $bundleJs.RelPermalink }}" defer></script>
     {{ end }}
 
+    {{ if .IsHome }}
+    {{/* Same denser type as the course page: 14px root shows more text per screen. */}}
+    <style>html{font-size:87.5%}</style>
+    {{ end }}
+
     {{ if eq .Layout "course-landing" }}
+    {{/* Denser type on the course page: Tailwind sizes use rem, so 14px root shows more text per screen. */}}
+    <style>html{font-size:87.5%}</style>
     {{ partial "course/seo.html" . }}
     {{ end }}
 

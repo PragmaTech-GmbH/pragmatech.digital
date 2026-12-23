@@ -1,14 +1,18 @@
-{{/* Narrative opener between hero and pain boxes. Copy: params.story */}}
+{{/* The new bottleneck, as one prominent statement. Copy: params.story */}}
 {{ with .Params.story }}
-<section class="bg-white border-b border-slate-200">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20" data-story>
-        {{ with .eyebrow }}
-        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-6">{{ . }}</p>
-        {{ end }}
-        <div class="space-y-6 border-l-4 border-brand-100 pl-6">
-            {{ range .paragraphs }}
-            <p class="text-lg md:text-xl text-slate-700 leading-relaxed">{{ . }}</p>
-            {{ end }}
+<section class="bg-slate-900 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center" data-story>
+        <p class="text-xs font-bold uppercase tracking-widest text-red-400 mb-6">{{ .eyebrow }}</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-white leading-tight mb-10">{{ .headline }}</h2>
+        <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-4">
+                <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-1">{{ .cheap.label }}</p>
+                <p class="text-white font-semibold">{{ .cheap.text }}</p>
+            </div>
+            <div class="rounded-xl border border-red-500/50 bg-red-500/10 px-5 py-4">
+                <p class="text-xs font-bold uppercase tracking-widest text-red-400 mb-1">{{ .expensive.label }}</p>
+                <p class="text-white font-semibold">{{ .expensive.text }}</p>
+            </div>
         </div>
     </div>
 </section>

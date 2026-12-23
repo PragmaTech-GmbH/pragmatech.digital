@@ -1,0 +1,44 @@
+{{/* What a Fast Feedback Engine is: plain definition, three properties, why now, three steps.
+     Copy: params.engine */}}
+{{ with .Params.engine }}
+<section id="engine" class="bg-slate-900 border-b border-slate-800 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">{{ .eyebrow }}</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{{ .headline }}</h2>
+        <p class="text-lg text-slate-300 leading-relaxed max-w-3xl mb-12" data-engine-definition>{{ .definition }}</p>
+
+        <div class="grid md:grid-cols-[14rem_9rem_1fr] items-stretch mb-14" data-engine-arrows>
+            <div class="flex items-center justify-center rounded-2xl border-2 border-brand-400 bg-slate-800 px-5 py-6 text-center shadow-lg shadow-brand-500/10 mb-6 md:mb-0">
+                <p class="text-2xl font-bold font-heading text-white leading-tight">{{ $.Params.hero.engineName | default "Fast Feedback Engine" }}</p>
+            </div>
+            <div class="relative hidden md:block" aria-hidden="true">
+                <svg viewBox="0 0 100 300" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+                    <path d="M0 150 C 55 150 45 50 100 50" fill="none" stroke="#38bdf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 150 L100 150" fill="none" stroke="#38bdf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 150 C 55 150 45 250 100 250" fill="none" stroke="#38bdf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <span class="absolute right-0 top-[16.667%] -translate-y-1/2 border-y-[6px] border-y-transparent border-l-[10px] border-l-brand-400"></span>
+                <span class="absolute right-0 top-1/2 -translate-y-1/2 border-y-[6px] border-y-transparent border-l-[10px] border-l-brand-400"></span>
+                <span class="absolute right-0 top-[83.333%] -translate-y-1/2 border-y-[6px] border-y-transparent border-l-[10px] border-l-brand-400"></span>
+            </div>
+            <div class="grid md:grid-rows-3 gap-4 md:gap-0 md:pl-3">
+                {{ range .properties }}
+                <div class="flex flex-col justify-center border-l-2 border-brand-400 pl-4 md:border-l-0 md:pl-0 md:h-24" data-engine-property>
+                    <p class="text-3xl md:text-4xl font-bold font-heading text-white leading-none">{{ .title }}</p>
+                    <p class="text-slate-300 mt-1.5">{{ .text }}</p>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+
+        {{ with .dora }}
+        <div class="max-w-3xl" data-engine-dora>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">{{ .label }}</p>
+            <h3 class="text-2xl font-bold text-white mb-3">{{ .headline }}</h3>
+            <p class="text-slate-300 leading-relaxed">{{ .text }}</p>
+            <p class="mt-3 text-sm text-slate-500">{{ .source }}</p>
+        </div>
+        {{ end }}
+    </div>
+</section>
+{{ end }}

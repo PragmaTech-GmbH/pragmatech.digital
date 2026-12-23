@@ -1,0 +1,53 @@
+engine:
+  title: "What is a Fast Feedback Engine?"
+  lead: "Your team already has a feedback engine. It’s the combination of your development setup, coding standards, automated tests and release checks that tells you whether a change works. A fast one gives developers and AI agents that answer while they’re still working on the change."
+  before:
+    title: "Old way · Wait for review"
+    text: "An agent adds a retry for failed payments. CI takes 25 minutes and passes. Only when a reviewer picks up the change does someone ask: could a customer be charged twice?"
+  after:
+    title: "New way · Check before review"
+    text: "Your team turns that question into a shared rule: one order, one charge. An agent skill runs a focused test that simulates a lost payment response. The agent catches the duplicate charge and fixes it before opening the pull request."
+  assessment:
+    title: "How fast does your team spot a mistake?"
+    text: "Answer two questions per layer to see where your feedback slows down and which checks your team can trust."
+workflow:
+  title: "Fast feedback keeps developers in flow"
+  lead: "A developer pushes a change, starts another task and comes back to a failed build. Now they have to reconstruct what they were thinking. We work with teams to shorten that loop at every step."
+  stages:
+    - name: Build
+      title: "Develop"
+      problem: "Waiting for CI"
+      change: "Run the checks that matter for this change locally, while the code is still in your head."
+    - name: Test
+      title: "Test"
+      problem: "Rerunning flaky tests"
+      change: "Isolate test data and use the smallest test that catches the regression. Save full Spring startup for tests that need it."
+    - name: Deploy
+      title: "Deploy"
+      problem: "Bundling risky changes"
+      change: "Release in small steps. Use a feature flag to separate deploying code from switching it on for customers."
+    - name: Operate
+      title: "Operate"
+      problem: "Fixing the same bug twice"
+      change: "Turn a production incident into a failing test before fixing the bug. The next developer gets a warning immediately."
+agents:
+  title: "An AI coding agent inherits your development process"
+  lead: "If running the tests takes half an hour, the agent waits too. If the release checklist lives in a senior developer’s head, the agent hands that work back to them."
+  text: "We help teams turn those decisions into project instructions, reusable agent skills and automated checks. Developers and agents run the same checks locally and in CI. We call that setup a Fast Feedback Engine."
+retry:
+  title: "Catch the double charge before review"
+  lead: "In a pre-AI workflow, an experienced reviewer might be the first person to ask about duplicate payments. Give the agent that requirement before it starts."
+  steps:
+    - title: "Write down the rule"
+      text: "One order can produce at most one charge, even when a request times out."
+    - title: "Automate the failure"
+      text: "Simulate a successful charge with a lost response. Retry the payment and verify that the customer was charged once."
+    - title: "Change the review"
+      text: "Have the agent run the test and include the result in the pull request. Reviewers can now challenge the design and the scenarios the test misses."
+  text: "That’s what we mean by a Fast Feedback Engine: your team’s standards, agent skills and automated tests working together before a reviewer opens the diff."
+projects:
+  title: "Inside our Spring Boot consulting projects"
+  lead: "Sometimes the biggest productivity gain comes from changing how tests start. Sometimes it comes from changing how a team releases."
+teaching:
+  title: "What we learn on projects, we teach"
+  lead: "The Testing Spring Boot Applications Masterclass helps developers decide when a unit test is enough and when a real database matters. Our books and courses give teams examples they can revisit back at work."

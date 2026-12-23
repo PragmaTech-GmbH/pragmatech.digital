@@ -5,8 +5,87 @@
 @import "components/blog.css";
 @import "components/advent-banner.css";
 @import "components/about.css";
+@import "components/engine.css";
 
 @source "hugo_stats.json";
+
+.blueprint__sheet {
+    --line: rgb(56 189 248 / 9%);
+    background-image: linear-gradient(to right, var(--line) 0.05rem, transparent 0.05rem),
+                      linear-gradient(to bottom, var(--line) 0.05rem, transparent 0.05rem);
+    background-size: 1.5rem 1.5rem;
+}
+
+.blueprint__engine {
+    @apply w-full;
+}
+
+.blueprint__engine [data-drawing] {
+    transform-origin: center;
+}
+
+.blueprint__engine .blueprint__assembly {
+    fill-opacity: var(--ink, 0.2);
+    stroke: #7dd3fc;
+}
+
+.blueprint__engine .blueprint__assembly text {
+    stroke: none;
+}
+
+.blueprint__number {
+    font-size: 2em;
+}
+
+.blueprint__stage {
+    @apply flex min-w-0 items-center self-start bg-slate-950;
+    height: min(125vw, 32rem);
+    --ink: 1;
+}
+
+.blueprint__stage .blueprint__sheet,
+.blueprint__stage .blueprint__engine {
+    @apply size-full;
+}
+
+.blueprint__stage .blueprint__sheet {
+    @apply flex flex-col p-2 sm:px-5 lg:p-6;
+}
+
+.blueprint__step {
+    @apply flex flex-col items-start justify-center gap-4 border-b border-slate-800 py-8 lg:text-lg;
+}
+
+.blueprint__step[data-active] > h3 {
+    @apply text-sky-100;
+}
+
+@media (min-width: 48rem) {
+    .blueprint__number { font-size: 1.35em; }
+    .blueprint__layout {
+        @apply grid grid-cols-2 gap-6 lg:gap-12;
+        --stage-height: min(78svh, 46rem);
+    }
+    .blueprint__stage {
+        @apply sticky z-10;
+        height: var(--stage-height);
+        top: calc((100svh - var(--stage-height)) / 2);
+    }
+    .blueprint__step {
+        min-height: 78svh;
+        scroll-margin-top: 11svh;
+    }
+    .blueprint__step:last-child {
+        min-height: 100svh;
+        scroll-margin-top: 0;
+    }
+}
+
+@media print {
+    .blueprint__stage { position: static; height: 32rem; }
+    .blueprint__stage .blueprint__sheet { height: 100%; }
+    .blueprint__step[data-step] { min-height: auto; scroll-margin-top: 0; }
+}
 
 @theme {
     --font-sans: 'Inter', sans-serif;

@@ -1,0 +1,198 @@
+{{ define "main" }}
+{{ $course := site.GetPage "/agentic-spring-boot-testing-course" }}
+{{ $p := $course.Params }}
+{{ $team := .Params.teamPurchase }}
+{{ $button := "inline-flex justify-center rounded-lg bg-brand-400 hover:bg-brand-500 px-5 py-3 font-bold text-slate-950" }}
+{{ $wrap := "mx-auto max-w-7xl px-5 sm:px-8 py-14 lg:py-20" }}
+{{ $heading := "font-heading text-3xl md:text-[2rem] font-bold tracking-tight text-balance" }}
+{{ $label := "font-mono text-xs font-bold uppercase tracking-widest" }}
+<section class="bg-white text-slate-900">
+    <div class="min-h-svh flex flex-col">
+    <header class="flex flex-col flex-1 bg-gradient-to-b from-white to-brand-50/60">
+        <nav class="w-full mx-auto max-w-7xl px-5 sm:px-8 py-3 sm:py-5 flex items-center gap-4 sm:gap-6 border-b border-slate-200">
+            <a class="mr-auto flex items-center gap-2 text-xl font-bold" href="{{ "/" | relURL }}"><img class="h-8 w-auto" src="{{ "generated/images/logo.webp" | relURL }}" alt=""><span>Pragma<span class="text-brand-600">Tech</span></span></a>
+        </nav>
+        <div class="w-full flex-1 mx-auto max-w-7xl px-5 sm:px-8 py-5 xl:py-8 grid lg:grid-cols-2 gap-6 lg:gap-12 items-center content-center">
+            {{ with .Params.hero }}
+            <div>
+                {{ partial "lp-blueprint/tool-icons.html" (dict "tools" $p.hero.tools "class" "text-slate-600 mb-4 max-sm:[&_li_span:last-child]:sr-only") }}
+                <h1 class="font-heading text-4xl sm:text-5xl lg:text-[2.625rem] xl:text-5xl leading-[1.06] font-bold tracking-tight text-balance">{{ .title }} <span class="block text-brand-600">{{ .accent }}</span></h1>
+                <h2 class="mt-5 font-sans text-lg font-normal tracking-normal leading-relaxed text-slate-700 text-pretty">{{ .subtitle }}</h2>
+                <a class="{{ $button }} mt-6" href="#engine" data-course-action="hero">{{ .cta }} ↓</a>
+            </div>
+            {{ end }}
+            {{ partial "course/engine-cycle.html" (dict "participants" .Params.participants) }}
+        </div>
+    </header>
+    <aside class="border-b border-slate-200 bg-white" data-hero-logos>
+        <div class="mx-auto max-w-7xl px-5 sm:px-8 py-6 text-center">
+            <p class="{{ $label }} text-slate-600 mb-5">{{ $p.company.logosLabel }}</p>
+            <div class="grid grid-cols-3 md:grid-cols-9 items-center justify-items-center gap-5">
+            {{ range $p.company.logos }}
+                <img src="{{ printf "generated/images/clients/%s.webp" .file | relURL }}" alt="{{ .name }}" class="h-8 w-full object-contain grayscale opacity-80">
+            {{ end }}
+            </div>
+        </div>
+    </aside>
+    </div>
+    <section id="example" class="{{ $wrap }}">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {{ with .Params.problem }}
+            <div>
+                <p class="{{ $label }} text-amber-800 mb-3">Your current setup</p>
+                <h2 class="{{ $heading }}">{{ .title }}</h2>
+                <p class="mt-5 text-lg text-slate-600">{{ .intro }}</p>
+                <p class="mt-4 text-lg font-semibold">{{ .scenario }}</p>
+                <ul class="mt-5 space-y-4 text-slate-600">
+                    {{ range .symptoms }}
+                    <li class="border-l-2 border-amber-400 pl-4"><strong class="text-slate-900">{{ .title }}</strong> {{ .text }}</li>
+                    {{ end }}
+                </ul>
+            </div>
+            {{ end }}
+            {{ partial "course/verification-flow.html" (dict) }}
+        </div>
+    </section>
+    {{ with .Params.outcomes }}
+    <section id="outcomes" class="{{ $wrap }} border-t border-slate-200" aria-labelledby="outcomes-title">
+        <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div>
+                <p class="{{ $label }} text-sky-700 mb-3">Your review queue</p>
+                <h2 id="outcomes-title" class="{{ $heading }}">{{ .title }}</h2>
+                <p class="mt-5 text-lg font-semibold">{{ .intro }}</p>
+                <p class="mt-2 text-lg text-slate-600">{{ .dilemma }}</p>
+            </div>
+            {{ with .review }}
+            <figure class="rounded-2xl bg-slate-950 text-white shadow-lg">
+                <figcaption class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 px-5 py-4 text-sm">
+                    <span class="flex items-center gap-2 font-mono text-sky-200">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/>
+                            <path d="M5 7.5v9M19 16.5V9a4 4 0 0 0-4-4h-4m3-3-3 3 3 3"/>
+                        </svg>
+                        PetClinic · Example PR
+                    </span>
+                    <span class="rounded-full bg-amber-400/10 px-3 py-1 font-semibold text-amber-300">3 more waiting</span>
+                </figcaption>
+                <div class="p-5 sm:p-6">
+                    <p class="text-xl font-bold">{{ .title }}</p>
+                    <div class="mt-3 flex flex-wrap items-center gap-4 text-sm font-semibold">
+                        <span class="text-emerald-300">✓ Build passed</span>
+                        <span class="font-mono"><span class="text-emerald-300">+428</span> <span class="text-rose-300">−72</span></span>
+                    </div>
+                    <dl class="mt-5 rounded-xl border border-slate-700 bg-slate-900 p-4">
+                        <dt class="font-bold text-brand-400">What changed?</dt>
+                        <dd class="mt-1 text-slate-200">{{ .change }}</dd>
+                        <dt class="mt-4 font-bold text-amber-300">What’s missing?</dt>
+                        <dd class="mt-1 text-slate-200">{{ .test }}</dd>
+                    </dl>
+                </div>
+            </figure>
+            {{ end }}
+        </div>
+        <ul class="mt-8 grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {{ range .cards }}
+            <li class="rounded-2xl border border-slate-200 p-5">
+                <h3 class="flex items-center gap-3 font-heading text-xl font-bold">
+                    <svg class="size-11 rounded-xl bg-brand-50 p-2 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        {{ if eq .icon "bolt" }}<path d="M14 2 4 14h7l-1 8 10-12h-7z"/>
+                        {{ else if eq .icon "review" }}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/>
+                        {{ else if eq .icon "rocket" }}<path d="M7 14C9 7 15 3 21 3c0 6-4 12-11 14zM9 10H5l-3 4h5m7 1v4l-4 3v-5M6 18l-3 3"/><circle cx="15" cy="9" r="1.5"/>
+                        {{ else if eq .icon "rollback" }}<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/>
+                        {{ end }}
+                    </svg>
+                    {{ .stage }}
+                </h3>
+                <ul class="mt-5 space-y-3">
+                    {{ range .pains }}
+                    <li class="flex gap-2 text-slate-700"><span class="font-bold text-amber-700" aria-hidden="true">✕</span>{{ . }}</li>
+                    {{ end }}
+                </ul>
+            </li>
+            {{ end }}
+        </ul>
+        <div id="scorecard" class="scroll-mt-8">
+            {{ partial "course/engine-scorecard.html" (dict "question" .question "scorecard" $.Params.scorecard) }}
+        </div>
+    </section>
+    {{ end }}
+    {{ with .Params.engine }}
+    <section id="engine" class="bg-brand-50 border-t border-brand-100" aria-labelledby="engine-title">
+        <div class="{{ $wrap }}">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div>
+                    <p class="{{ $label }} text-sky-700 mb-3">What is a Fast Feedback Engine?</p>
+                    <h2 id="engine-title" class="{{ $heading }}">{{ .title }}</h2>
+                    <p class="mt-5 text-lg text-slate-800">{{ .definition }}</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-brand-100 p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-xl font-bold">{{ .kitTitle }}</h3>
+                    <ul class="mt-4 space-y-3">
+                        {{ range .contents }}
+                        <li class="flex gap-3"><span class="text-sky-700 font-bold" aria-hidden="true">✓</span>{{ . }}</li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{ end }}
+    {{ partial "course/consulting-results.html" (dict "cases" $p.cases "summaries" .Params.consulting) }}
+    {{ partial "course/team-blueprint.html" (dict "page" . "course" $course "wrap" $wrap "heading" $heading) }}
+    <section id="blueprint" class="bg-slate-950 text-white" aria-label="Inside the Fast Feedback Engine">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8 py-6">
+            <h2 class="{{ $heading }} text-white">Inside the Fast Feedback Engine</h2>
+        </div>
+        <div class="blueprint__layout mx-auto max-w-7xl md:px-6 lg:px-8">
+            <div class="blueprint__stage">
+                <div class="blueprint__sheet bg-slate-900 lg:rounded-2xl">
+                    {{ partial "course/blueprint-engine.html" (dict "id" "tour") }}
+                </div>
+            </div>
+            <div class="min-w-0 px-5 sm:px-8 md:px-0">
+                {{ range $i, $layer := .Params.layers }}
+                <article id="layer-{{ add $i 1 }}" class="blueprint__step" data-step>
+                    <h3 class="{{ $heading }} text-white"><span class="font-mono text-brand-400">0{{ add $i 1 }}</span> {{ (index hugo.Data.scorecard.layers $i).title }}</h3>
+                    <p class="max-w-md text-slate-300">{{ .text }}</p>
+                </article>
+                {{ end }}
+                <div class="blueprint__step" data-step id="kit">
+                    {{ with .Params.engineKit }}
+                    <h3 class="{{ $heading }} text-white">{{ .title }}</h3>
+                    <p class="max-w-lg text-slate-300">{{ .intro }}</p>
+                    <dl class="max-w-lg space-y-4">
+                        {{ range .items }}
+                        <div class="border-l-2 border-brand-400 pl-4">
+                            <dt class="font-bold text-sky-200">{{ .title }}</dt>
+                            <dd class="mt-1 text-base text-slate-300">{{ .text }}</dd>
+                        </div>
+                        {{ end }}
+                    </dl>
+                    {{ end }}
+                </div>
+                <div class="blueprint__step" data-step>
+                    <h3 class="{{ $heading }} text-white">One team standard</h3>
+                    <p class="max-w-md text-slate-300">Everyone follows the same checks, even when they use different agents.</p>
+                    <a href="#pricing" class="{{ $button }} text-base" data-course-action="tour-end">{{ $team.cta }}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{ $tour := slice (resources.Get "js/engine-motion.js") (resources.Get "js/blueprint-tour.js") | resources.Concat "js/course-tour.js" | fingerprint }}
+    <script src="{{ $tour.RelPermalink }}" defer></script>
+    {{ partial "course/instructor.html" (dict "Params" (dict "instructor" (merge $p.instructor (dict "intro" .Params.instructor.intro "bullets" (first 2 $p.instructor.bullets))))) }}
+    {{ partial "course/blueprint-sources.html" (dict "origins" .Params.origins "sources" $p.sources) }}
+    {{ partial "course/engine-recap.html" (dict "page" . "wrap" $wrap "heading" $heading "label" $label) }}
+    {{ partial "course/pricing.html" (dict "Params" .Params "Site" site "Layout" .Layout "team" $team "button" $button) }}
+    {{ partial "course/bundle.html" (dict "Params" (dict "bundle" (merge .Params.academy (dict "items" $p.bundle.items)))) }}
+    {{ partial "course/faq.html" (dict "Params" .Params) }}
+    <section class="bg-slate-900 text-white text-center">
+        <div class="{{ $wrap }}">
+            <h2 class="{{ $heading }} mb-5 text-white">Give your team faster feedback before review.</h2>
+            <p>Build your engine together with five seats, the editable Kit and a two-hour workshop on your codebase.</p>
+            <p class="mt-2 mb-7 text-sm text-slate-300">{{ $team.refundTitle }}. {{ $team.refund }}</p>
+            <a href="#pricing" class="{{ $button }}" data-course-action="closer">{{ $team.cta }}</a>
+        </div>
+    </section>
+</section>
+{{ end }}

@@ -63,6 +63,7 @@ export default defineConfig({
         env: {
           PPP_PRODUCT_ID_COURSE_EDITION: "pid-course_edition",
           PPP_PRODUCT_ID_BUNDLE_EDITION: "pid-bundle_edition",
+          PPP_PRODUCT_ID_SOLO_EDITION: "pid-solo_edition",
           PPP_PRODUCT_ID_TEAM_EDITION: "pid-team_edition",
         },
       },

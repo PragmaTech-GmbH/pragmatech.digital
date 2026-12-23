@@ -1,0 +1,57 @@
+{{/* What goes into the engine: a sankey diagram (sources -> engine -> outputs). Flow widths are
+     illustrative. The same facts follow as a card grid, which is also the mobile layout.
+     Copy: params.sources */}}
+{{ with .Params.sources }}
+<section id="sources" class="bg-slate-50 border-b border-slate-200 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-3 text-center">{{ .eyebrow }}</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 text-center">{{ .headline }}</h2>
+        <p class="text-slate-600 text-center mb-10 max-w-2xl mx-auto">{{ .intro }}</p>
+
+        <div class="hidden md:block bg-slate-900 border border-slate-700 rounded-2xl shadow-xl shadow-slate-300/40 p-6" data-sources-diagram>
+            <svg viewBox="0 0 960 460" class="w-full h-auto block" role="img" aria-label="{{ .alt }}" font-family="JetBrains Mono, monospace">
+                                {{ range $index, $item := .items }}
+                {{ $nodeY := add 20 (mul $index 70) }}
+                {{ $targetY := add 130 (mul $index 34) }}
+                <path d="M240 {{ add $nodeY 25 }}C310 {{ add $nodeY 25 }} 310 {{ $targetY }} 380 {{ $targetY }}" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="{{ add 12 (mul (mod (mul $index 5) 3) 5) }}"/>
+                <rect x="0" y="{{ $nodeY }}" width="240" height="50" rx="10" fill="#1e293b" stroke="#334155"/>
+                <text x="12" y="{{ add $nodeY 21 }}" font-size="12" font-weight="700" fill="#fff">{{ $item.title }}</text>
+                <text x="12" y="{{ add $nodeY 38 }}" font-size="9" fill="#94a3b8">{{ $item.short }}</text>
+                {{ end }}
+
+                <rect x="380" y="60" width="240" height="340" rx="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                {{ range $titleIndex, $titleLine := .expertiseTitle }}
+                <text x="500" y="{{ add 125 (mul $titleIndex 22) }}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">{{ $titleLine }}</text>
+                {{ end }}
+                {{ range $lineIndex, $line := .expertiseLines }}
+                <text x="500" y="{{ add 185 (mul $lineIndex 26) }}" text-anchor="middle" font-size="13" fill="#7dd3fc">{{ $line }}</text>
+                {{ end }}
+                <text x="500" y="320" text-anchor="middle" font-size="10" fill="#94a3b8">10+ years - 10+ teams</text>
+                <text x="500" y="338" text-anchor="middle" font-size="10" fill="#94a3b8">10,000+ students</text>
+
+                <path d="M620 230H700" fill="none" stroke="#38bdf8" stroke-width="14" stroke-opacity=".6"/>
+                <path d="M696 214L734 230L696 246z" fill="#38bdf8"/>
+                <text x="678" y="196" text-anchor="middle" font-size="10" fill="#94a3b8">{{ .resultLabel }}</text>
+
+                <rect x="740" y="160" width="220" height="140" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+                {{ range seq 0 4 }}<rect x="{{ add 770 (mul . 34) }}" y="176" width="22" height="34" rx="5" fill="#0f172a" stroke="#34d399"/>{{ end }}
+                <text x="850" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#6ee7b7">{{ .resultTitle }}</text>
+                {{ range $lineIndex, $line := .resultLines }}
+                <text x="850" y="{{ add 262 (mul $lineIndex 16) }}" text-anchor="middle" font-size="10" fill="#a7f3d0">{{ $line }}</text>
+                {{ end }}
+            </svg>
+            
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 mt-6 md:hidden">
+            {{ range .items }}
+            <div class="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-600 shadow-sm" data-source-item>
+                <p class="text-[0.6875rem] font-mono font-semibold uppercase text-brand-600">{{ .group }}</p>
+                <p class="font-bold font-heading text-slate-900">{{ .title }}</p>
+                <p>{{ .text }}</p>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

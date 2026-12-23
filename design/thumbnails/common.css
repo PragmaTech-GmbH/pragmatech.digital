@@ -1,0 +1,7 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:720px;overflow:hidden;font-family:"Space Grotesk","Inter","Helvetica Neue",Arial,sans-serif;background:#0b1120;color:#fff;position:relative}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.brand{position:absolute;left:56px;bottom:36px;font-weight:700;font-size:28px;letter-spacing:.2px;display:flex;align-items:center;gap:12px}
+.brand img{height:44px;width:44px;object-fit:contain}
+.brand b{color:#38bdf8}
+.tag{position:absolute;right:56px;bottom:40px;font-size:20px;color:#94a3b8;letter-spacing:.12em;text-transform:uppercase}

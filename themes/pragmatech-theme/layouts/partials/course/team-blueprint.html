@@ -1,0 +1,28 @@
+{{ $p := .course.Params }}
+<section id="curriculum" class="{{ .wrap }}">
+    <p class="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-sky-700">Curriculum preview</p>
+    {{ with .page.Params.curriculum }}
+    <h2 class="{{ $.heading }}">{{ .title }}</h2>
+    <p class="mt-4 max-w-3xl text-lg text-slate-600 [&_a]:text-sky-700 [&_a]:underline [&_a]:underline-offset-4">{{ partial "course/inline-markdown.html" .intro }}</p>
+    <ol class="mt-8 divide-y divide-slate-200 border-y border-slate-200" data-course-journey>
+        {{ range $i, $stage := .stages }}
+        <li class="flex items-start gap-4 py-5">
+            <span class="font-mono font-bold text-sky-700 pt-1" aria-hidden="true">0{{ add $i 1 }}</span>
+            <div class="grid flex-1 gap-2 md:grid-cols-3 md:gap-6">
+                <h3 class="font-heading text-xl font-bold">{{ .title }}</h3>
+                <p class="md:col-span-2 text-slate-600">{{ .text }}</p>
+            </div>
+        </li>
+        {{ end }}
+    </ol>
+    {{ end }}
+    <h3 class="mt-10 text-xl font-bold">What developers say about the PragmaTech Testing Academy</h3>
+    <div class="mt-4 grid md:grid-cols-2 gap-5">
+        {{ range first 2 (after 1 $p.testimonials.students) }}
+        <blockquote class="rounded-xl bg-slate-50 p-5" data-testimonial>
+            <p>“{{ .text }}”</p>
+            <footer class="mt-4 flex items-center gap-3 text-sm">{{ partial "course/testimonial-avatar.html" . }} {{ .person }} · {{ .position }}</footer>
+        </blockquote>
+        {{ end }}
+    </div>
+</section>

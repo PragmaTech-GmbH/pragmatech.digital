@@ -1,0 +1,51 @@
+{{ $variant := .Params.variant }}
+{{ $flow := eq $variant "flow" }}
+{{ $practice := eq $variant "practice" }}
+{{ $css := resources.Get "home/landing.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ with .Params.hero }}
+<section class="{{ if $practice }}bg-slate-50 text-slate-900{{ else }}blueprint__sheet bg-slate-950 text-white{{ end }}">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 {{ if $flow }}hero-demo__layout py-10 text-center{{ else }}grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20{{ end }}">
+        <div class="{{ if $flow }}mx-auto max-w-6xl{{ end }}">
+            {{ with .label }}<p class="mb-4 font-mono text-sm font-bold uppercase tracking-widest {{ if $practice }}text-sky-800{{ else }}text-sky-300{{ end }}">{{ . }}</p>{{ end }}
+            <h1 class="font-heading text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl xl:text-6xl {{ if $practice }}text-slate-900{{ else }}text-white{{ end }}">
+                {{ .headline }} <span class="block {{ if $practice }}text-sky-700{{ else }}text-emerald-300{{ end }}">{{ .accent }}</span>
+            </h1>
+            {{ if $flow }}
+            <h2 class="mx-auto mt-5 max-w-3xl font-sans text-lg leading-relaxed font-normal tracking-normal text-pretty text-slate-200 md:text-xl">{{ .lead }}</h2>
+            {{ else }}
+            <p class="mt-5 text-lg leading-relaxed {{ if $practice }}text-slate-700{{ else }}text-slate-200{{ end }}">{{ .lead }}</p>
+            {{ end }}
+            <a href="{{ .target }}" class="mt-6 inline-flex rounded-lg px-5 py-3 font-bold {{ if $practice }}bg-sky-800 text-white hover:bg-sky-900{{ else }}bg-brand-400 text-slate-950 hover:bg-brand-300{{ end }}">{{ .link }} →</a>
+            {{ with .note }}<p class="mt-3 text-sm text-slate-300">{{ . }}</p>{{ end }}
+        </div>
+        {{ if $flow }}
+        {{ partial "home/hero-alternatives.html" . }}
+        {{ else if $practice }}
+        <figure>
+            <img src="{{ "generated/images/webinar/philip-presenting.webp" | relURL }}" {{ partial "home/image-size.html" "generated/images/webinar/philip-presenting.webp" }} alt="" class="h-auto w-full rounded-2xl shadow-lg">
+            <figcaption class="mt-4 text-sm text-slate-600">{{ .caption }}</figcaption>
+        </figure>
+        {{ else }}
+        {{ with $.Params.example }}
+        <figure class="overflow-hidden rounded-2xl border border-slate-600 bg-slate-900">
+            <figcaption class="border-b border-slate-700 bg-slate-800 px-6 py-4 font-mono text-sm text-sky-200">{{ .title }}</figcaption>
+            <ol class="space-y-5 p-6">
+                {{ range .steps }}
+                <li class="border-l-2 border-sky-400 pl-4">
+                    <strong class="font-mono text-sm text-sky-300">{{ .stage }}</strong>
+                    <p class="mt-1 text-slate-100">{{ .text }}</p>
+                </li>
+                {{ end }}
+            </ol>
+            <p class="bg-amber-100 px-6 py-4 font-bold text-amber-950">{{ .risk }}</p>
+        </figure>
+        {{ end }}
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+{{ if $flow }}
+{{ $js := resources.Get "home/landing.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

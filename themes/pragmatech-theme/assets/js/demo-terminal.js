@@ -85,11 +85,29 @@
     if (cursor) cursor.classList.add('hidden');
   }
 
+  // The panels would grow with every typed line. Measure the full transcript once and keep that height.
+  function reserveHeight() {
+    var linesAreas = panels.map(function (panel) { return panel.querySelector('[data-demo-lines]'); }).filter(Boolean);
+    if (!linesAreas.length || linesAreas[0].dataset.demoHeightReserved) return;
+    var tallestHeight = 0;
+    linesAreas.forEach(function (area) {
+      var cursor = area.querySelector('[data-demo-cursor]');
+      if (cursor) cursor.classList.remove('hidden');
+      tallestHeight = Math.max(tallestHeight, area.scrollHeight);
+      if (cursor) cursor.classList.add('hidden');
+    });
+    linesAreas.forEach(function (area) {
+      area.style.minHeight = tallestHeight + 'px';
+      area.dataset.demoHeightReserved = 'true';
+    });
+  }
+
   async function runSessions() {
     runToken += 1;
     var token = runToken;
     if (replayButton) replayButton.classList.add('hidden');
 
+    reserveHeight();
     panels.forEach(prepare);
     await Promise.all(panels.map(function (panel) {
       return play(panel, token);
@@ -106,6 +124,7 @@
   }
 
   // Hide the transcript now (JavaScript is available), play when the section is in view.
+  reserveHeight();
   panels.forEach(prepare);
 
   if ('IntersectionObserver' in window) {
