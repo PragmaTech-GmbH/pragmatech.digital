@@ -15,6 +15,40 @@ hero:
   link: "Feedback Engine Assessment"
   target: "/scorecard/"
   note: "12 questions · Free score and interactive results matrix · No email required for the preview"
+  timelines:
+    - id: "ci"
+      label: "CI wait"
+      title: "Two minutes to code. How long to find the bug?"
+      intro: "An AI agent adds payment retries. A test catches a double charge. The same fix takes two minutes either way."
+      before: "Full CI build only"
+      after: "Focused local test first"
+      takeaway: "The full CI build still runs. The agent can fix the bug before pushing, while the change is fresh."
+    - id: "review"
+      label: "Review queue"
+      title: "Three agents finished. One reviewer is still catching up."
+      intro: "Three pull requests arrive together. Who checks the edge cases?"
+      before: "Reviewer checks every change by hand"
+      after: "Agents run the team’s checks first"
+      takeaway: "Give agents the same test rules your senior developers use. Save review time for design decisions."
+    - id: "handoff"
+      label: "Developer focus"
+      title: "How often does your agent interrupt you?"
+      intro: "An agent adds payment retries while you work on checkout."
+      before: "The developer drives every step"
+      after: "The agent has a test plan and clear boundaries"
+      takeaway: "Put the test command and retry rules in a shared skill. The agent can check its own work while you stay on task."
+  retry:
+    - { actor: "AI agent", text: "Retries a payment after a timeout." }
+    - { actor: "Test failed", text: "The first charge went through. The retry charged the customer twice." }
+    - { actor: "AI agent", text: "Reuses the same payment key on every attempt." }
+    - { actor: "Test passed", text: "Two attempts, one charge. Ready for human review." }
+  checks:
+    - "Start in an isolated workspace."
+    - "Load the team’s coding rules."
+    - "Choose the test that catches the risk."
+    - "Check that the test fails without the fix."
+    - "Run focused checks before pushing."
+    - "Review the evidence and decide whether to ship."
 sections: [engine, workflow, projects]
 
 speakingPhotos:

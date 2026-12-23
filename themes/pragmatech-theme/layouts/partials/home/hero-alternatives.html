@@ -1,0 +1,140 @@
+{{ $css := resources.Get "home/hero-alternatives.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<div class="hero-demo mx-auto mt-7 max-w-3xl text-left" data-hero-demo>
+    <div class="mb-3 flex flex-wrap items-center justify-center gap-1 text-sm" data-switcher hidden>
+        {{ range .timelines }}
+        <a href="?hero={{ .id }}" class="rounded-lg px-2 py-2 text-slate-300 hover:bg-slate-800 aria-current:bg-sky-900 aria-current:text-white">{{ .label }}</a>
+        {{ end }}
+        {{ range slice "timeline" "retry" "layers" "original" }}
+        <a href="?hero={{ . }}" class="rounded-lg px-2 py-2 text-slate-300 hover:bg-slate-800 aria-current:bg-sky-900 aria-current:text-white">{{ index (dict "timeline" "Timeline" "retry" "Payment retry" "layers" "Six layers" "original" "Original") . }}</a>
+        {{ end }}
+        <button type="button" class="cursor-pointer px-3 py-2 text-sky-300 underline" data-pause>Pause</button>
+    </div>
+    {{ range $i, $timeline := .timelines }}
+    <figure class="hero-demo__panel" data-preview="{{ .id }}" {{ if $i }}hidden{{ end }}>
+        <figcaption class="font-heading text-lg font-bold sm:text-xl">{{ .title }}</figcaption>
+        <p class="mt-1 text-sm text-slate-300">{{ .intro }}</p>
+        {{ if eq .id "ci" }}
+        <div class="mt-5 rounded-xl bg-slate-800 px-4 py-3">
+            <label for="ci-wait" class="flex items-center justify-between gap-3 text-sm font-semibold">
+                How long does your CI take?
+                <output for="ci-wait" class="shrink-0 font-mono text-amber-300" data-ci-wait>20 min</output>
+            </label>
+            <input id="ci-wait" type="range" min="1" max="60" value="20" class="mt-2 block h-5 w-full cursor-pointer accent-sky-400">
+            <div class="flex justify-between font-mono text-xs text-slate-400" aria-hidden="true"><span>1 min</span><span>60 min</span></div>
+        </div>
+        {{ end }}
+        {{ range $fast := slice false true }}
+        <div class="mt-5">
+            <div class="mb-2 flex items-baseline justify-between gap-2 text-sm">
+                {{ if $fast }}<strong class="text-emerald-300">{{ $timeline.after }}</strong>
+                {{ else }}<strong class="text-amber-300">{{ $timeline.before }}</strong>{{ end }}
+                {{ if eq $timeline.id "ci" }}
+                <strong class="shrink-0 font-mono">{{ if $fast }}5 min{{ else }}<span data-ci-total>24 min</span>{{ end }}</strong>
+                {{ end }}
+            </div>
+            {{ if eq $timeline.id "review" }}
+            <div class="hero-demo__track hero-demo__queue {{ if $fast }}hero-demo__queue--fast{{ end }}">
+                {{ range $pr := seq 3 }}
+                <div class="hero-demo__request">
+                    <span class="font-mono text-xs text-sky-200">PR {{ $pr }}</span>
+                    <div class="hero-demo__work">
+                        {{ if $fast }}<span class="hero-demo__agent">Test</span>
+                        {{ else if gt $pr 1 }}<span class="hero-demo__wait">Waiting</span>{{ end }}
+                        <span class="hero-demo__review">Review</span>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+            {{ else if eq $timeline.id "ci" }}
+            <div class="hero-demo__track hero-demo__build {{ if $fast }}hero-demo__build--fast{{ end }}" aria-hidden="true">
+                <span class="hero-demo__agent"></span>
+                <span class="hero-demo__wait"></span>
+                <span class="hero-demo__review"></span>
+            </div>
+            <p class="mt-1.5 text-xs text-slate-300">2 min coding · {{ if $fast }}1 min local test{{ else }}<span data-ci-duration>20</span> min in CI{{ end }} · 2 min fixing</p>
+            {{ else }}
+            <div class="hero-demo__track hero-demo__handoff">
+                <span class="text-sky-200">You</span>
+                {{ if $fast }}
+                <span class="hero-demo__agent col-span-4">Stay focused on checkout</span><span class="hero-demo__review">Review</span>
+                {{ else }}
+                <span class="hero-demo__agent">Code</span><span class="hero-demo__wait">Explain</span><span class="hero-demo__agent">Code</span><span class="hero-demo__wait">Debug</span><span class="hero-demo__review">Review</span>
+                {{ end }}
+                <span class="text-sky-200">Agent</span>
+                {{ if $fast }}
+                <span class="hero-demo__agent">Code</span><span class="hero-demo__review">Test</span><span class="hero-demo__agent">Fix</span><span class="hero-demo__review">Retest</span>
+                {{ else }}
+                <span class="hero-demo__agent">Code</span><span class="hero-demo__wait">Ask</span><span class="hero-demo__agent">Test</span><span class="hero-demo__wait">Ask</span>
+                {{ end }}
+                <span class="hero-demo__done">PR ✓</span>
+            </div>
+            {{ end }}
+        </div>
+        {{ end }}
+        {{ if eq .id "ci" }}
+        <p class="mt-5 font-heading text-xl font-bold text-emerald-300" data-ci-gain>Bug fixed 19 minutes earlier</p>
+        <p class="mt-1 text-sm text-slate-200">{{ .takeaway }}</p>
+        <p class="mt-2 text-xs text-slate-400">Illustrative time to fix one regression, not time to release.</p>
+        {{ else }}
+        <p class="mt-5 border-t border-slate-700 pt-3 text-sm text-slate-200">{{ .takeaway }}</p>
+        <p class="mt-2 text-xs text-slate-400">Illustrative workflow · Time runs left to right</p>
+        {{ end }}
+    </figure>
+    {{ end }}
+    <figure class="hero-demo__panel" data-preview="timeline" hidden>
+        <figcaption class="mb-5 font-heading text-lg font-bold sm:text-xl">Same change. Same bug. When do you find out?</figcaption>
+        <div class="flex justify-between gap-3 text-sm">
+            <strong class="text-amber-300">CI only</strong><span>After switching tasks</span>
+        </div>
+        <div class="hero-demo__lane mt-2">
+            <span class="bg-sky-900">Code</span>
+            <span class="bg-slate-700">Wait for CI</span>
+            <span class="bg-amber-950 text-amber-200">Switch back</span>
+            <span class="bg-rose-950 text-rose-200">Fix</span>
+        </div>
+        <div class="mt-5 flex justify-between gap-3 text-sm">
+            <strong class="text-emerald-300">Local checks + CI</strong><span>While coding</span>
+        </div>
+        <div class="hero-demo__lane hero-demo__lane--fast mt-2">
+            <span class="bg-sky-900">Code</span>
+            <span class="bg-rose-950 text-rose-200">Fix</span>
+            <span class="bg-emerald-950 text-emerald-200">Ready for review ✓</span>
+        </div>
+        <p class="mt-5 text-sm text-slate-300">A focused test catches the bug before the next task takes your attention.</p>
+    </figure>
+    <figure class="hero-demo__panel" data-preview="retry" hidden>
+        <figcaption class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4">
+            <strong class="font-heading text-lg">One order. One charge.</strong>
+            <span class="font-mono text-xs text-sky-200">PR · Retry timed-out payments</span>
+        </figcaption>
+        <ol class="mt-4 grid gap-3 text-sm sm:text-base">
+            {{ range $i, $step := .retry }}
+            <li class="hero-demo__event grid gap-1 sm:grid-cols-[8rem_1fr]" style="--step: {{ $i }}">
+                <strong class="font-mono text-sm {{ if eq $i 1 }}text-rose-300{{ else if eq $i 3 }}text-emerald-300{{ else }}text-sky-300{{ end }}">{{ .actor }}</strong>
+                <span>{{ .text }}</span>
+            </li>
+            {{ end }}
+        </ol>
+        <div class="mt-5 h-1 overflow-hidden rounded bg-slate-700" aria-hidden="true"><div class="hero-demo__progress h-full bg-emerald-400"></div></div>
+    </figure>
+    <figure class="hero-demo__panel" data-preview="layers" hidden>
+        <figcaption class="mb-4 font-heading text-lg font-bold sm:text-xl">From a code change to a release decision</figcaption>
+        <ol class="grid gap-1.5">
+            {{ range $i, $layer := hugo.Data.scorecard.layers }}
+            <li class="hero-demo__layer grid items-center gap-x-3 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm sm:grid-cols-[auto_11rem_1fr]" style="--step: {{ $i }}">
+                <span class="row-span-2 font-mono text-sky-300 sm:row-span-1">0{{ add $i 1 }}</span>
+                <strong>{{ .title }}</strong>
+                <span class="col-start-2 text-slate-200 sm:col-start-auto">{{ index $.checks $i }}</span>
+            </li>
+            {{ end }}
+        </ol>
+    </figure>
+    {{ with index hugo.Data.landing.heroes 0 }}
+    <div data-preview="original" hidden>
+        <canvas class="he-loop" data-loop="{{ .key }}" role="img" aria-label="{{ .alt }}"></canvas>
+    </div>
+    {{ end }}
+</div>
+{{ $js := resources.Get "home/hero-alternatives.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>

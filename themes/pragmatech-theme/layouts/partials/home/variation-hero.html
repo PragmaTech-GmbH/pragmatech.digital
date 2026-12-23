@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ with .Params.hero }}
 <section class="{{ if $practice }}bg-slate-50 text-slate-900{{ else }}blueprint__sheet bg-slate-950 text-white{{ end }}">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 {{ if $flow }}py-10 text-center{{ else }}grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20{{ end }}">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 {{ if $flow }}hero-demo__layout py-10 text-center{{ else }}grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20{{ end }}">
         <div class="{{ if $flow }}mx-auto max-w-6xl{{ end }}">
             {{ with .label }}<p class="mb-4 font-mono text-sm font-bold uppercase tracking-widest {{ if $practice }}text-sky-800{{ else }}text-sky-300{{ end }}">{{ . }}</p>{{ end }}
             <h1 class="font-heading text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl xl:text-6xl {{ if $practice }}text-slate-900{{ else }}text-white{{ end }}">
@@ -20,9 +20,7 @@
             {{ with .note }}<p class="mt-3 text-sm text-slate-300">{{ . }}</p>{{ end }}
         </div>
         {{ if $flow }}
-        {{ with index hugo.Data.landing.heroes 0 }}
-        <canvas class="he-loop mx-auto mt-8 max-w-3xl" data-loop="{{ .key }}" role="img" aria-label="{{ .alt }}"></canvas>
-        {{ end }}
+        {{ partial "home/hero-alternatives.html" . }}
         {{ else if $practice }}
         <figure>
             <img src="{{ "generated/images/webinar/philip-presenting.webp" | relURL }}" {{ partial "home/image-size.html" "generated/images/webinar/philip-presenting.webp" }} alt="" class="h-auto w-full rounded-2xl shadow-lg">
