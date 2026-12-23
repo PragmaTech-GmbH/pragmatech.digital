@@ -1,0 +1,99 @@
+{{ $landing := hugo.Data.landing }}
+{{ range $id := .Params.sections }}
+{{ with index hugo.Data.homeVariations $id }}
+<section id="{{ $id }}" class="scroll-mt-20 border-t border-slate-200 bg-slate-50 text-slate-900 even:bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+        <h2 class="font-heading text-3xl font-bold tracking-tight text-balance md:text-4xl">{{ .title }}</h2>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">{{ .lead }}</p>
+        {{ if eq $id "engine" }}
+        <div class="mt-8 grid items-start gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+            <div>
+                {{ partial "course/verification-flow.html" (dict "caption" .before.title) }}
+                <p class="mt-4 leading-relaxed text-slate-700">{{ .before.text }}</p>
+            </div>
+            <span aria-hidden="true" class="mx-auto rotate-90 text-4xl font-bold text-sky-700 md:mt-32 md:rotate-0 lg:mt-44">→</span>
+            <div>
+                {{ partial "course/engine-cycle.html" (dict "caption" .after.title "participants" (site.GetPage "/agentic-spring-boot-testing-course-v2").Params.participants) }}
+                <p class="mt-4 leading-relaxed text-slate-700">{{ .after.text }}</p>
+            </div>
+        </div>
+        <div class="mt-9 rounded-2xl bg-sky-50 p-6 text-center md:p-8">
+            <h3 class="font-heading text-2xl font-bold">{{ .assessment.title }}</h3>
+            <p class="mx-auto mt-2 max-w-2xl text-slate-700">{{ .assessment.text }}</p>
+            <ol class="mx-auto my-6 grid max-w-3xl gap-x-6 gap-y-3 text-left sm:grid-cols-2 lg:grid-cols-3">
+                {{ range $i, $layer := hugo.Data.scorecard.layers }}
+                <li class="font-semibold"><span class="mr-2 font-mono text-sm text-sky-700">0{{ add $i 1 }}</span>{{ .title }}</li>
+                {{ end }}
+            </ol>
+            <a class="inline-flex rounded-lg bg-slate-950 px-5 py-3 font-bold text-white hover:bg-sky-900" href="{{ $.Params.hero.target }}">{{ $.Params.hero.link }} →</a>
+        </div>
+        {{ $cycles := resources.Get "js/engine-motion.js" | fingerprint }}
+        <script src="{{ $cycles.RelPermalink }}" defer></script>
+        {{ else if eq $id "workflow" }}
+        <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {{ range .stages }}
+            <li class="he-stage">
+                <div>
+                    {{ partial "home/abstract.html" .name }}
+                    <h3 class="he-stage__name">{{ .title }}</h3>
+                    <p class="he-stage__line he-stage__line--bad">{{ .problem }}</p>
+                </div>
+                <p class="text-slate-600">{{ .change }}</p>
+            </li>
+            {{ end }}
+        </ol>
+        <p class="mt-10 text-center font-heading text-2xl font-bold">{{ $landing.boring.line }} <code class="rounded bg-slate-900 px-2 py-1 text-emerald-300">{{ $landing.boring.command }}</code></p>
+        {{ else if eq $id "projects" }}
+        <div class="mt-8">
+            {{ range $landing.success.builds }}
+            {{ $story := index $landing.stories .team }}
+            <article class="he-case">
+                <img src="{{ printf "generated/images/clients/%s.webp" (path.BaseName .logo) | relURL }}" alt="{{ .team }}" class="w-auto max-w-full object-contain object-left" loading="lazy">
+                <ul class="he-badges"><li>Java</li><li>Spring Boot</li><li>{{ .codeSize }}</li><li>One team</li></ul>
+                <h3 class="he-subtitle">{{ $story.headline }}</h3>
+                <dl class="he-figures">
+                    <div><dt>{{ .before }} → {{ .after }} min</dt><dd>Build time</dd></div>
+                    <div><dt>{{ sub .before .after }} min</dt><dd>Less waiting per build</dd></div>
+                </dl>
+                <p>{{ $story.text }}</p>
+            </article>
+            {{ end }}
+            <div class="grid gap-x-6 lg:grid-cols-2">
+            {{ with $landing.digdir }}
+            <article class="he-case">
+                <img src="{{ .logo | relURL }}" alt="{{ .team }}" class="w-auto max-w-full object-contain object-left" loading="lazy">
+                <ul class="he-badges">{{ range .badges }}<li>{{ . }}</li>{{ end }}</ul>
+                <h3 class="he-subtitle">{{ .headline }}</h3>
+                <p>{{ .text }}</p>
+            </article>
+            {{ end }}
+            {{ with $landing.success.extenda }}
+            <article class="he-case">
+                <img src="{{ .logo | relURL }}" alt="{{ .team }}" class="w-auto max-w-full object-contain object-left" loading="lazy">
+                <ul class="he-badges"><li>Release safety</li><li>Feature flags</li></ul>
+                <h3 class="he-subtitle">{{ .headline }}</h3>
+                <p>{{ .text }}</p>
+            </article>
+            {{ end }}
+            </div>
+        </div>
+        {{ else if eq $id "teaching" }}
+        {{ partial "home/books.html" . }}
+        <a href="#academy" class="mt-8 block text-center font-bold text-sky-800 underline underline-offset-4">Explore the Testing Academy →</a>
+        {{ else if eq $id "retry" }}
+        <ol class="mt-8 grid gap-6 md:grid-cols-3">
+            {{ range $i, $step := .steps }}
+            <li class="border-t-2 border-sky-600 pt-4">
+                <h3 class="text-xl font-bold"><span class="mr-2 font-mono text-sky-700">0{{ add $i 1 }}</span>{{ .title }}</h3>
+                <p class="mt-2 leading-relaxed text-slate-600">{{ .text }}</p>
+            </li>
+            {{ end }}
+        </ol>
+        {{ end }}
+        {{ with .text }}
+        <p class="mt-6 max-w-3xl border-l-4 border-emerald-500 pl-5 text-lg leading-relaxed">{{ . }}</p>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+{{ end }}

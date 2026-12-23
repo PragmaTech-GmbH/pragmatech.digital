@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
             observer.disconnect();
         });
         pricing.observe(document.querySelector('#pricing [data-pricing-cards]'));
+        const scorecard = new IntersectionObserver(([entry], observer) => {
+            if (!entry.isIntersecting) return;
+            window._paq.push(['trackEvent', 'CourseV2', 'Scorecard', 'view']);
+            observer.disconnect();
+        });
+        scorecard.observe(document.querySelector('[data-scorecard] [data-start]'));
     }
 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,34 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
         closed: Number(node.dataset.closed),
         leader: node.querySelector('[data-leader]')
     }));
-
-    document.querySelectorAll('[data-cycle]').forEach(cycle => {
-        const svg = cycle.querySelector('svg');
-        const control = cycle.querySelector('[data-control]');
-        let paused = motion.matches;
-        let visible = false;
-
-        function sync() {
-            if (visible && !paused) svg.unpauseAnimations();
-            else svg.pauseAnimations();
-            if (control) control.textContent = paused ? 'Play' : 'Pause';
-        }
-
-        control?.classList.remove('hidden');
-        control?.addEventListener('click', () => {
-            paused = !paused;
-            sync();
-        });
-        motion.addEventListener('change', () => {
-            paused = motion.matches;
-            sync();
-        });
-        new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            sync();
-        }).observe(cycle);
-        sync();
-    });
 
     const clamp = n => Math.max(0, Math.min(1, n));
     const wide = matchMedia('(min-width: 48rem)');

@@ -1,0 +1,9 @@
+<div class="mt-10 grid gap-10 md:grid-cols-[1fr_1.4fr_1fr] md:gap-6">
+    {{ range hugo.Data.homepage.authority.books }}
+    <a class="group flex flex-col items-center text-center" href="{{ .link }}">
+        <img src="{{ printf "generated/images/books/%s.webp" (path.BaseName .cover) | relURL }}" alt="" loading="lazy" class="mb-5 h-64 w-auto object-contain drop-shadow-xl motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
+        <h3 class="text-xl font-bold text-balance">{{ .title }}</h3>
+        <span class="mt-1 text-sm text-slate-600">{{ .subtitle }}</span>
+    </a>
+    {{ end }}
+</div>

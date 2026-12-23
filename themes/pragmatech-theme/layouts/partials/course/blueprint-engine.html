@@ -24,7 +24,7 @@
         <g id="{{ $id }}-wheel" stroke="#7dd3fc">
             <circle r="28" fill="#082f49" stroke-width="4"/>
             <circle r="19" fill="none" stroke-dasharray="5 5" stroke-width="8">
-                {{ if $.hero }}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>{{ end }}
+                {{ if and $.hero (not $.static) }}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>{{ end }}
             </circle>
             <circle r="9" fill="url(#{{ $id }}-metal)"/>
         </g>

@@ -8,8 +8,8 @@ build:
   list: never
 
 hero:
-  title: "Review AI-generated code"
-  accent: "with confidence."
+  title: "AI writes code faster."
+  accent: "Does your team ship faster?"
   subtitle: "An on-demand course for Spring Boot teams. Build your own Fast Feedback Engine and ship every commit with confidence."
   cta: "See inside the engine"
 
@@ -121,7 +121,7 @@ outcomes:
     title: "Prevent duplicate owner registrations"
     change: "The agent rewrote the registration form, the database code and the tests in one pull request."
     test: "The new tests click Save once. What happens if someone clicks twice?"
-  question: "Is this what a typical day with coding agents looks like for your team?"
+  question: "Where does your team lose time between a change and a release?"
   cards:
     - stage: "Development"
       icon: "bolt"
@@ -146,25 +146,12 @@ outcomes:
 
 scorecard:
   title: "How healthy is your team’s feedback engine?"
-  items:
-    - area: "Workspaces"
-      question: "Can an agent work on a change without interrupting a developer’s work in progress?"
-      next: "Try two changes side by side on one service. Note where shared files, test data or running services get in the way."
-    - area: "Agent access"
-      question: "Does everyone know which actions an agent can take without asking for approval?"
-      next: "Pick a recent task and agree on what the agent can read, change and run without approval."
-    - area: "Test strategy"
-      question: "Do agents choose tests that cover the risks your reviewers care about?"
-      next: "Pick a recent pull request. Ask two reviewers what could break, then compare their answers with the tests the agent wrote."
-    - area: "Build confidence"
-      question: "Can reviewers point to a test that would fail if the new behavior broke?"
-      next: "In a local copy, undo a recent fix but keep its test. Check whether the test fails for the reason you expected."
-    - area: "Feedback speed"
-      question: "Do developers get useful test results before they switch to another task?"
-      next: "Time the wait from a code change to the first useful test result. Start with the step that interrupts developers most often."
-    - area: "Release decisions"
-      question: "When a check fails, does your team know whether to hold the release?"
-      next: "Review the last failed build together. Agree on which failures block a release and who can make that call."
+  call:
+    title: "Feedback Engine Quick Check"
+    url: "https://cal.com/pragmatech/feedback-engine-quick-check"
+    text: "Talk through your results with PragmaTech. Together we’ll choose one bottleneck, one change to try next sprint and a way to tell if it helped."
+    note: "No code access or preparation needed. Your results stay in this tab."
+    cta: "Book a free 15-minute call"
 
 engine:
   title: "Tune the engine you already have."
@@ -189,18 +176,12 @@ consulting:
   aboutbits: "We designed a parallel testing strategy that distributes the workload across all available CPU cores."
 
 layers:
-  - title: "Room to work in parallel"
-    text: "An agent can explore a change while you review another. Neither of you has to put work aside or untangle changes in the same files."
-  - title: "Autonomy with clear boundaries"
-    text: "Agents need enough context to make good decisions. Your team defines what they can inspect, what they can change and when to ask for approval."
-  - title: "A shared testing instinct"
-    text: "Experienced Spring Boot developers know where a change is likely to break something. Make that judgment part of how every developer and agent decides what to test."
-  - title: "The evidence behind a green build"
-    text: "A passing test can still miss the bug. Reviewers should be able to see which behavior a test protects and what would make it fail."
-  - title: "Feedback that keeps you in flow"
-    text: "The most useful feedback arrives before you switch tasks. You can act on a failure while you still remember why you made the change."
-  - title: "A clear path to release"
-    text: "When a check fails, the team knows what’s at risk, who needs to act and whether the release should wait."
+  - text: "An agent can explore a change while you review another. Neither of you has to put work aside or untangle changes in the same files."
+  - text: "Agents need enough context to make good decisions. Your team defines what they can inspect, what they can change and when to ask for approval."
+  - text: "Experienced Spring Boot developers know where a change is likely to break something. Make that judgment part of how every developer and agent decides what to test."
+  - text: "A passing test can still miss the bug. Reviewers should be able to see which behavior a test protects and what would make it fail."
+  - text: "The most useful feedback arrives before you switch tasks. You can act on a failure while you still remember why you made the change."
+  - text: "When a check fails, the team knows what’s at risk, who needs to act and whether the release should wait."
 
 engineKit:
   title: "Inside the Engine Kit"
@@ -250,6 +231,6 @@ recap:
   leadership:
     label: "For team leads and heads of engineering"
     title: "Give reviewers time for design."
-    text: "Set a shared standard for what agents must verify before opening a pull request. Reviewers can focus on the decisions that need their judgment."
+    text: "Give every author two questions to answer before review: What could go wrong for a customer? Which check would catch it? Senior engineers can spend review time on design decisions instead of reconstructing the change."
 
 ---

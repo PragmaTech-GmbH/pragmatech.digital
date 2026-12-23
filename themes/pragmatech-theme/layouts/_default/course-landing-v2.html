@@ -21,7 +21,7 @@
                 <a class="{{ $button }} mt-6" href="#engine" data-course-action="hero">{{ .cta }} ↓</a>
             </div>
             {{ end }}
-            {{ partial "course/engine-cycle.html" . }}
+            {{ partial "course/engine-cycle.html" (dict "participants" .Params.participants) }}
         </div>
     </header>
     <aside class="border-b border-slate-200 bg-white" data-hero-logos>
@@ -50,7 +50,7 @@
                 </ul>
             </div>
             {{ end }}
-            {{ partial "course/verification-flow.html" . }}
+            {{ partial "course/verification-flow.html" (dict) }}
         </div>
     </section>
     {{ with .Params.outcomes }}
@@ -111,7 +111,9 @@
             </li>
             {{ end }}
         </ul>
-        {{ partial "course/engine-scorecard.html" (dict "question" .question "scorecard" $.Params.scorecard) }}
+        <div id="scorecard" class="scroll-mt-8">
+            {{ partial "course/engine-scorecard.html" (dict "question" .question "scorecard" $.Params.scorecard) }}
+        </div>
     </section>
     {{ end }}
     {{ with .Params.engine }}
@@ -150,7 +152,7 @@
             <div class="min-w-0 px-5 sm:px-8 md:px-0">
                 {{ range $i, $layer := .Params.layers }}
                 <article id="layer-{{ add $i 1 }}" class="blueprint__step" data-step>
-                    <h3 class="{{ $heading }} text-white"><span class="font-mono text-brand-400">0{{ add $i 1 }}</span> {{ .title }}</h3>
+                    <h3 class="{{ $heading }} text-white"><span class="font-mono text-brand-400">0{{ add $i 1 }}</span> {{ (index hugo.Data.scorecard.layers $i).title }}</h3>
                     <p class="max-w-md text-slate-300">{{ .text }}</p>
                 </article>
                 {{ end }}
@@ -176,7 +178,7 @@
             </div>
         </div>
     </section>
-    {{ $tour := resources.Get "js/blueprint-tour.js" | fingerprint }}
+    {{ $tour := slice (resources.Get "js/engine-motion.js") (resources.Get "js/blueprint-tour.js") | resources.Concat "js/course-tour.js" | fingerprint }}
     <script src="{{ $tour.RelPermalink }}" defer></script>
     {{ partial "course/instructor.html" (dict "Params" (dict "instructor" (merge $p.instructor (dict "intro" .Params.instructor.intro "bullets" (first 2 $p.instructor.bullets))))) }}
     {{ partial "course/blueprint-sources.html" (dict "origins" .Params.origins "sources" $p.sources) }}

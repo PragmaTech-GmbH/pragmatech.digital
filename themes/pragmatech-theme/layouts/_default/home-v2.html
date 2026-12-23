@@ -1,0 +1,287 @@
+{{ define "main" }}
+{{ $course := site.GetPage "/agentic-spring-boot-testing-course-v2" }}
+{{ $academy := (site.GetPage "/agentic-spring-boot-testing-course").Params }}
+{{ $call := $course.Params.scorecard.call }}
+{{ $wrap := "mx-auto max-w-7xl px-5 sm:px-8" }}
+{{ $label := "font-mono text-xs font-bold uppercase tracking-widest" }}
+{{ $heading := "font-heading text-3xl md:text-4xl font-bold tracking-tight text-balance" }}
+{{ $button := "inline-flex items-center justify-center rounded-lg bg-brand-400 px-5 py-3.5 text-center font-bold text-slate-950 hover:bg-brand-300" }}
+{{ $shared := (site.GetPage "/home-v2").Params }}
+{{ if .Params.variant }}
+    {{ partial "home/variation-hero.html" . }}
+{{ else }}
+{{ with .Params.hero }}
+<section class="blueprint__sheet bg-slate-950" aria-labelledby="home-title">
+    <div class="{{ $wrap }} grid items-center gap-10 py-12 md:py-20 lg:grid-cols-2 lg:gap-14 lg:py-24">
+        <div>
+            <h1 id="home-title" class="font-heading text-4xl leading-tight font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-[2.625rem] xl:text-[3.25rem]">
+                {{ .headline }} <span class="text-brand-400 sm:block">{{ .accent }}</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl">{{ .lead }}</p>
+            <a href="{{ $call.url }}" class="{{ $button }} mt-8">Book a free Quick Check ↗</a>
+            <p class="mt-3 text-sm text-slate-300">{{ .note }}</p>
+        </div>
+        <figure class="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl sm:p-8">
+            <figcaption class="{{ $label }} text-sky-300">{{ .results }}</figcaption>
+            {{ $examples := .examples }}
+            {{ range hugo.Data.landing.success.builds }}
+            <div class="mt-5 border-t border-slate-700 pt-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 font-heading font-bold text-white">
+                    <span class="text-xl">{{ .team }}</span>
+                    <span class="text-2xl tabular-nums">{{ .before }} <span class="text-slate-400">→</span> <span class="text-emerald-300">{{ .after }} min</span></span>
+                </div>
+                <div class="mt-3 space-y-1.5" aria-hidden="true">
+                    <div class="h-2 rounded-full bg-slate-600"></div>
+                    <div class="h-2 rounded-full bg-emerald-400" style="width: {{ div (mul 100.0 .after) .before }}%"></div>
+                </div>
+                <p class="mt-3 text-slate-300">{{ index $examples (lower .team) }}</p>
+            </div>
+            {{ end }}
+        </figure>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+<aside class="bg-white py-7 text-center">
+    <p class="{{ $label }} text-slate-600">{{ hugo.Data.homepage.hero.trustLabel }}</p>
+    <div class="{{ $wrap }} mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:gap-x-12">
+        {{ range hugo.Data.homepage.trustLogos }}
+        {{ if in (slice "adesso.webp" "deloitte.webp" "scout24.webp" "schaeffler.webp" "exxeta.webp") .file }}
+        {{ $file := printf "generated/images/clients/%s" .file }}
+        <img src="{{ $file | relURL }}" {{ partial "home/image-size.html" $file }} alt="{{ .name }}" class="h-9 w-24 object-contain grayscale md:w-32">
+        {{ end }}
+        {{ end }}
+    </div>
+</aside>
+{{ if .Params.variant }}
+    {{ partial "home/variation-story.html" . }}
+{{ else }}
+{{ with .Params.expertise }}
+<section class="border-y border-slate-200 bg-slate-50 text-slate-900">
+    <div class="{{ $wrap }} py-14 lg:py-20">
+        <h2 class="{{ $heading }}">{{ .title }}</h2>
+        <p class="mt-4 max-w-3xl text-lg text-slate-600">{{ .intro }}</p>
+        <ol class="mt-9 grid gap-7 md:grid-cols-3">
+            {{ range $i, $area := .areas }}
+            <li class="border-t-2 border-brand-500 pt-4">
+                <p class="{{ $label }} text-sky-700">0{{ add $i 1 }} / {{ .stage }}</p>
+                <h3 class="mt-3 text-xl font-bold">{{ .title }}</h3>
+                <p class="mt-2 leading-relaxed text-slate-600">{{ .text }}</p>
+            </li>
+            {{ end }}
+        </ol>
+        <a class="mt-8 inline-block font-semibold text-sky-800 underline underline-offset-4" href="{{ (site.GetPage "/scorecard").RelPermalink }}">Feedback Engine Assessment →</a>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+{{ with $shared.services }}
+<section class="bg-white text-slate-900">
+    <div class="{{ $wrap }} py-14 lg:py-20">
+        <h2 class="{{ $heading }}">{{ .title }}</h2>
+        {{ with .course }}
+        <div class="blueprint__sheet mt-8 grid items-center gap-6 rounded-2xl bg-slate-950 p-6 text-white md:grid-cols-3 md:p-10">
+            <div class="md:col-span-2">
+                <p class="{{ $label }} text-brand-400">On-demand training</p>
+                <h3 class="mt-3 text-2xl font-bold text-white md:text-3xl">{{ .title }}</h3>
+                <p class="mt-4 max-w-2xl text-lg text-slate-300">{{ .text }}</p>
+                <p class="mt-3 max-w-2xl text-slate-200">{{ .kit }}</p>
+                <p class="mt-3 text-slate-200">{{ .team }}</p>
+                <a href="{{ $course.RelPermalink }}" class="{{ $button }} mt-6">{{ .link }} →</a>
+            </div>
+            <svg class="mx-auto w-full max-w-60 md:max-w-72" viewBox="60 140 400 400" aria-hidden="true">
+                {{ partial "course/blueprint-engine.html" (dict "id" "homepage" "hero" true "static" true) }}
+            </svg>
+        </div>
+        {{ end }}
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+            {{ range .paths }}
+            <article class="flex flex-col items-start rounded-2xl border border-slate-200 p-6 md:p-8">
+                <p class="{{ $label }} text-sky-700">{{ .label }}</p>
+                <h3 class="mt-3 text-2xl font-bold">{{ .title }}</h3>
+                <p class="mt-3 mb-5 text-slate-600">{{ .text }}</p>
+                <a class="mt-auto font-semibold text-sky-800 underline underline-offset-4" href="{{ (site.GetPage .page).RelPermalink }}">{{ .link }} →</a>
+            </article>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ with $shared.feedback }}
+<section class="bg-sky-50 text-slate-900">
+    <div class="{{ $wrap }} py-14 lg:py-20">
+        <h2 class="{{ $heading }}">{{ .title }}</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+            {{ range $quote := .quotes }}
+            {{ range where (index hugo.Data.testimonials .source) "person" .person }}
+            <figure class="flex flex-col rounded-2xl bg-white p-6 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <p class="{{ $label }} text-sky-700">{{ $quote.label }}</p>
+                    {{ $logo := replace (path.Base .logo) (path.Ext .logo) ".webp" }}
+                    <img src="{{ printf "generated/images/clients/%s" $logo | relURL }}" alt="{{ if eq .company "Team Payments" }}Entur{{ else }}{{ .company }}{{ end }}" class="h-10 w-28 object-contain" loading="lazy">
+                </div>
+                <blockquote class="my-5 text-lg leading-relaxed">“{{ strings.TrimSpace .text }}”</blockquote>
+                <figcaption class="mt-auto flex items-center gap-4">
+                    <img src="{{ printf "generated/images/testimonials/%s" .photo | relURL }}" alt="" class="size-14 rounded-full object-cover" loading="lazy">
+                    <div><a class="font-bold hover:underline" href="{{ .linkedin }}">{{ .person }}</a><span class="block text-sm text-slate-600">{{ .position }} · {{ .company }}</span></div>
+                </figcaption>
+            </figure>
+            {{ end }}
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ $library := .Params.library | default dict }}
+{{ with $shared.academy }}
+<section id="academy" class="scroll-mt-20 bg-white text-slate-900">
+    <div class="{{ $wrap }} grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div>
+            <h2 class="{{ $heading }}">{{ $library.headline | default $course.Params.academy.headline }}</h2>
+            <p class="mt-4 text-lg leading-relaxed text-slate-600">{{ $library.intro | default .intro }}</p>
+            {{ range where $academy.testimonials.students "person" .student }}
+            <figure class="mt-7 border-l-4 border-brand-400 pl-5">
+                <blockquote class="leading-relaxed">“{{ strings.TrimSpace .text }}”</blockquote>
+                <figcaption class="mt-4 flex items-center gap-4">
+                    <img src="{{ printf "generated/images/testimonials/%s.webp" .photo | relURL }}" alt="" class="size-14 rounded-full object-cover" loading="lazy">
+                    <div><strong>{{ .person }}</strong><span class="block text-sm text-slate-600">{{ .position }}</span></div>
+                </figcaption>
+            </figure>
+            {{ end }}
+        </div>
+        <ul class="space-y-4">
+            {{ range $academy.bundle.items }}
+            <li>
+                <a href="{{ .url }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 hover:border-brand-500">
+                    <img src="{{ printf "images/courses/terminal-%s.svg" .emblem | relURL }}" width="240" height="170" loading="lazy" alt="" class="hidden h-auto w-28 sm:block">
+                    <div>
+                        <h3 class="font-bold text-sky-800 group-hover:underline">{{ .title }} ↗</h3>
+                        <p class="mt-1 text-sm text-slate-600">{{ .text }}</p>
+                    </div>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+</section>
+{{ end }}
+{{ with $library }}
+<section class="bg-white text-slate-900">
+    <div class="{{ $wrap }} pb-14 lg:pb-20">
+        <h2 class="{{ $heading }} border-t border-slate-200 pt-12 text-center">{{ .title }}</h2>
+        {{ partial "home/books.html" . }}
+        {{ with .blog }}
+        <div class="blueprint__sheet mt-14 grid items-center gap-8 rounded-2xl bg-slate-950 p-6 text-white md:p-10 lg:grid-cols-2">
+            <a href="{{ hugo.Data.authors.philip.url }}"><img src="{{ "generated/images/rieckpil-blog-preview.webp" | relURL }}" width="1200" height="700" loading="lazy" alt="Visit rieckpil.de, our Spring Boot testing blog" class="w-full rounded-xl"></a>
+            <div>
+                <p class="{{ $label }} text-brand-400">rieckpil.de · Spring Boot testing blog</p>
+                <h2 class="{{ $heading }} mt-3 text-white">{{ .title }}</h2>
+                <p class="mt-4 leading-relaxed text-slate-300">{{ .intro }}</p>
+                <a href="{{ hugo.Data.authors.philip.url }}" class="mt-5 inline-block font-bold text-sky-300 underline underline-offset-4">Browse all guides on rieckpil.de ↗</a>
+            </div>
+            <ul class="grid gap-4 lg:col-span-2 lg:grid-cols-2">
+                {{ range .guides }}
+                <li>
+                    <a href="{{ .url }}" class="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-brand-400">
+                        <strong class="block text-lg">{{ .question }}</strong>
+                        <span class="mt-2 block text-sm text-sky-300">{{ .label }} ↗</span>
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+        {{ with .newsletter }}
+        <div class="mt-6 flex flex-col items-start gap-5 rounded-2xl bg-sky-50 p-6 md:flex-row md:items-center md:justify-between md:px-10">
+            <div>
+                <h3 class="text-2xl font-bold"><i class="fa-regular fa-envelope mr-2 text-sky-700" aria-hidden="true"></i>{{ .title }}</h3>
+                <p class="mt-2 max-w-2xl text-slate-700">{{ .text }}</p>
+            </div>
+            <a class="shrink-0 rounded-lg bg-sky-800 px-5 py-3 font-bold text-white hover:bg-sky-900" href="{{ .url }}">{{ .link }} ↗</a>
+        </div>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+{{ with .Params.trainingEvents }}
+<section class="border-t border-slate-200 bg-white text-slate-900">
+    <div class="{{ $wrap }} py-14 lg:py-20">
+        <h2 class="{{ $heading }}">{{ .title }}</h2>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">{{ .intro }}</p>
+        <ol class="mt-9 grid gap-7 md:grid-cols-3">
+            {{ range .sessions }}
+            <li class="flex flex-col items-start border-t-2 border-brand-500 pt-4">
+                <img src="{{ printf "images/conferences/%s" .logo | relURL }}" alt="" loading="lazy" class="mb-5 h-10 w-40 object-contain object-left">
+                <p class="{{ $label }} text-sky-700">{{ .event }} · {{ .format }}</p>
+                <h3 class="mt-3 text-xl font-bold">{{ .title }}</h3>
+                <p class="mt-3 mb-5 leading-relaxed text-slate-600">{{ .text }}</p>
+                <a href="{{ .url }}" class="mt-auto font-semibold text-sky-800 underline underline-offset-4">View session<span class="sr-only"> at {{ .event }}</span> ↗</a>
+            </li>
+            {{ end }}
+        </ol>
+        {{ range first 1 (where (index hugo.Data.testimonials "workshop-comments") "reference" .feedback) }}
+        <figure class="mt-10 rounded-2xl bg-sky-50 p-6 md:p-8">
+            <blockquote class="max-w-4xl text-xl leading-relaxed">“{{ strings.TrimSpace .text }}”</blockquote>
+            <figcaption class="mt-4 text-sm text-slate-700"><strong>{{ .person }}</strong>, {{ .position }} at {{ .company }} · {{ .reference }}</figcaption>
+        </figure>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+{{ with $shared.community }}
+<section class="border-t border-slate-200 bg-slate-50 text-slate-900">
+    <div class="{{ $wrap }} py-14 lg:py-20">
+        <h2 class="{{ $heading }}">{{ .title }}</h2>
+        <p class="mt-4 max-w-3xl text-lg text-slate-600">{{ .intro }}</p>
+        <a href="{{ .profile }}" class="mt-3 inline-block font-semibold text-sky-800 underline underline-offset-4">Philip Riecks on Sessionize ↗</a>
+        <div class="mt-8 grid gap-8 md:grid-cols-2">
+            <article class="flex flex-col items-start">
+                <img src="{{ "generated/images/rieckpil-speaker.webp" | relURL }}" alt="{{ hugo.Data.homepage.authority.imageAlt }}" loading="lazy" class="aspect-video w-full rounded-2xl object-cover object-top">
+                <h3 class="mt-5 text-xl font-bold">International conferences</h3>
+                <p class="mt-2 mb-4 text-slate-600">{{ .conferences }}</p>
+                <a href="{{ (site.GetPage "/talks").RelPermalink }}" class="mt-auto font-semibold text-sky-800 underline underline-offset-4">{{ .talks }} →</a>
+            </article>
+            <article class="flex flex-col items-start">
+                <img src="{{ "generated/images/events/philip-jug-cern-2025.webp" | relURL }}" alt="Philip Riecks presenting to the Java User Group at CERN" loading="lazy" class="aspect-video w-full rounded-2xl object-cover">
+                <h3 class="mt-5 text-xl font-bold">Java User Groups</h3>
+                <p class="mt-2 mb-4 text-slate-600">{{ .groups }}</p>
+                <a href="{{ (site.GetPage "/events/jug-cern-2025-talk").Params.slideUrl }}" class="mt-auto font-semibold text-sky-800 underline underline-offset-4">{{ .slides }} ↗</a>
+            </article>
+        </div>
+        {{ with $.Params.speakingPhotos }}
+        <div class="mt-8 grid gap-8 md:grid-cols-2">
+            {{ range . }}
+            {{ if .image }}
+            <img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy" class="aspect-video w-full rounded-2xl object-cover">
+            {{ else }}
+            <div class="flex aspect-video items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-100 text-slate-600">
+                <span class="{{ $label }}">{{ .label }}</span>
+            </div>
+            {{ end }}
+            {{ end }}
+        </div>
+        {{ end }}
+        <ul aria-label="Conferences where Philip has spoken" class="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 border-t border-slate-200 pt-8">
+            {{ range hugo.Data.homepage.authority.conferences }}
+            {{ $logo := .file }}
+            {{ if not (hasSuffix $logo ".svg") }}{{ $logo = printf "generated/images/conferences/%s.webp" (path.BaseName $logo) }}{{ end }}
+            <li><img src="{{ $logo | relURL }}" alt="{{ .name }}" loading="lazy" class="h-14 w-32 object-contain md:w-40"></li>
+            {{ end }}
+        </ul>
+    </div>
+</section>
+{{ end }}
+{{ with $shared.closing }}
+<section class="blueprint__sheet bg-slate-950 px-5 py-16 text-center text-white lg:py-20">
+    <h2 class="{{ $heading }}">{{ .title }}</h2>
+    {{ if eq $.Params.variant "flow" }}
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Answer 12 questions about how your team develops, tests and releases software. Explore your results across six layers before deciding whether to book a call.</p>
+    <a href="{{ $.Params.hero.target }}" class="{{ $button }} mt-7">{{ $.Params.hero.link }} →</a>
+    {{ else }}
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">{{ .text }}</p>
+    <a href="{{ $call.url }}" class="{{ $button }} mt-7">Book a free {{ $call.title }} ↗</a>
+    <p class="mt-3 text-sm text-slate-300">{{ .note }}</p>
+    {{ end }}
+</section>
+{{ end }}
+{{ end }}

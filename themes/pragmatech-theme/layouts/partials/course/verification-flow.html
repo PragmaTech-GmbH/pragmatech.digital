@@ -1,6 +1,6 @@
 <figure class="blueprint__sheet rounded-2xl bg-slate-950 p-5 sm:p-7 text-white" data-cycle>
     <figcaption class="flex items-center justify-between gap-3">
-        <span class="font-heading font-bold text-lg">Is yours keeping up?</span>
+        <span class="font-heading font-bold text-lg">{{ .caption | default "Is yours keeping up?" }}</span>
         <button type="button" class="hidden text-sm text-sky-300 hover:underline" data-control>Pause</button>
     </figcaption>
     <svg class="w-full" viewBox="0 0 500 300" role="img" aria-label="Changes queue up behind a dusty Spring Boot engine. Its gauge barely moves and feedback trickles out.">

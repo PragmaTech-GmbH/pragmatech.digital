@@ -1,0 +1,184 @@
+{
+  "layers": [
+    {
+      "title": "Workspace",
+      "priority": 4,
+      "why": "Agents and developers can only work in parallel when nobody has to wait for a checkout, a port or a shared database.",
+      "questions": [
+        {
+          "label": "Parallel work",
+          "question": "Can an agent work on one change while a developer works on another?",
+          "answers": [
+            "No, they share one checkout",
+            "Yes, but ports, databases or test data collide",
+            "Yes, each of them has an isolated workspace"
+          ],
+          "step": "Give one agent its own Git worktree for a week and write down everything that collides: ports, databases, build output."
+        },
+        {
+          "label": "Clean start",
+          "question": "What does it take to get a fresh workspace to a green build?",
+          "answers": [
+            "Help from a colleague, or a shared test environment",
+            "Several manual setup steps",
+            "One command. The tests start everything they need"
+          ],
+          "step": "Take one service, move its database to Testcontainers, and delete every setup step that this makes unnecessary."
+        }
+      ]
+    },
+    {
+      "title": "Agentic Excellence",
+      "priority": 5,
+      "why": "Agents make good decisions when they know how your team works and where their limits are.",
+      "questions": [
+        {
+          "label": "Shared context",
+          "question": "How does an agent learn how your team builds software?",
+          "answers": [
+            "From whatever each developer types into the prompt",
+            "From a general instruction file in the repository",
+            "From versioned skills and instructions that the whole team maintains"
+          ],
+          "step": "Collect the last 20 review comments on agent-written code. Turn the five most frequent into written rules with a good and a bad example."
+        },
+        {
+          "label": "Clear boundaries",
+          "question": "Who decides what an agent may read, change and run?",
+          "answers": [
+            "Nobody has defined it",
+            "Each developer, or a written policy",
+            "Shared rules, enforced by permissions, hooks and CI"
+          ],
+          "step": "Pick two rules that matter most, such as no disabled tests and no deleted assertions, and let a hook or CI enforce them."
+        }
+      ]
+    },
+    {
+      "title": "Test Strategy",
+      "priority": 3,
+      "why": "Without shared rules, every agent session invents its own idea of a good test, and reviewers correct the same mistakes again.",
+      "questions": [
+        {
+          "label": "Right test type",
+          "question": "How does an agent know which type of test to write?",
+          "answers": [
+            "It decides on its own",
+            "General guidance exists, and reviewers correct the rest",
+            "It follows our written rules for unit, slice and integration tests"
+          ],
+          "step": "Write a one-page decision table: what belongs in unit, slice and integration tests, and when a full Spring context is justified."
+        },
+        {
+          "label": "Right scenarios",
+          "question": "How do you decide what a change needs tests for?",
+          "answers": [
+            "The author or the agent decides, and nobody asks",
+            "We aim for a coverage target",
+            "The author names what could go wrong for a customer and which check catches it"
+          ],
+          "step": "Add two questions to your pull request template: what could go wrong for a customer, and which check would catch it?"
+        }
+      ]
+    },
+    {
+      "title": "Build Confidence",
+      "priority": 2,
+      "why": "If nobody trusts the build, senior developers check every change by hand, and review becomes the queue.",
+      "questions": [
+        {
+          "label": "Green means safe",
+          "question": "What does a green build tell your reviewers?",
+          "answers": [
+            "That the code compiles and the tests ran",
+            "That coverage is fine, but they still trace the change by hand",
+            "Which behavior is protected and what would make the tests fail"
+          ],
+          "step": "Run mutation testing with PIT on one critical package and look at which changes your tests do not notice."
+        },
+        {
+          "label": "Red means broken",
+          "question": "What happens when the build turns red?",
+          "answers": [
+            "We rerun it until it is green",
+            "We first check whether it is one of the known flaky tests",
+            "We know it is a real problem. Flaky tests are isolated and fixed within days"
+          ],
+          "step": "Track reruns for two weeks, move the worst offenders into a separate job, and give each one an owner and a date."
+        }
+      ]
+    },
+    {
+      "title": "Feedback Speed",
+      "priority": 1,
+      "why": "Every agent iteration and every developer waits for this signal, so each minute here is paid many times a day.",
+      "questions": [
+        {
+          "label": "Check before push",
+          "question": "How does an agent or developer check a change before pushing it?",
+          "answers": [
+            "They push and wait for CI",
+            "They run the full build or pick tests by hand",
+            "One command runs the relevant tests within about a minute"
+          ],
+          "step": "Split fast tests from slow ones in Maven or Gradle, document one command for the fast group, and make it a required last step for agents."
+        },
+        {
+          "label": "CI duration",
+          "question": "How long does it take from push to a CI result?",
+          "answers": [
+            "More than 20 minutes",
+            "10 to 20 minutes",
+            "Less than 10 minutes"
+          ],
+          "step": "Count how often the Spring context starts in one build and list the ten slowest test classes. Repeated context starts are usually the cheapest time to win back."
+        }
+      ]
+    },
+    {
+      "title": "Release Decision",
+      "priority": 6,
+      "why": "Faster coding brings no business value while finished changes wait for someone to decide.",
+      "questions": [
+        {
+          "label": "Failed checks",
+          "question": "What happens when a check fails right before a release?",
+          "answers": [
+            "It depends on who is around that day",
+            "Someone investigates, and we decide case by case",
+            "We know what is at risk, who acts and whether the release waits"
+          ],
+          "step": "List the checks in your pipeline and note for each one who acts on a failure and whether it blocks the release."
+        },
+        {
+          "label": "Path to production",
+          "question": "What stands between a green build and production?",
+          "answers": [
+            "A manual test phase of several days",
+            "Fixed release windows or manual checks",
+            "Nothing routine. A green build can go live the same day"
+          ],
+          "step": "List every manual check from your last release and automate the one that takes longest."
+        }
+      ]
+    }
+  ],
+  "verdicts": {
+    "00": [
+      "Your feedback engine has gaps on both sides",
+      "Agents get too little support to work well, and your team cannot yet verify changes quickly and reliably. Rolling out more agents now would add volume to a loop that cannot absorb it. Start with your first bottleneck below."
+    ],
+    "01": [
+      "Your agents outpace your feedback",
+      "Your team is better at producing changes with agents than at verifying them. This is the riskiest position: delivery looks faster while unverified code piles up in review. Strengthen feedback before you add more agents."
+    ],
+    "10": [
+      "Your feedback is ready for more agents",
+      "Your team can verify changes quickly and reliably, which is the harder part. Agents still lack the workspace, context or testing rules to make full use of it. Close those gaps and you can hand over more work."
+    ],
+    "11": [
+      "Your feedback engine is running",
+      "Your agents are well set up and your team can verify what they produce. The remaining gains are in the weakest cells below. Close those, then bring the same setup to your other teams."
+    ]
+  }
+}

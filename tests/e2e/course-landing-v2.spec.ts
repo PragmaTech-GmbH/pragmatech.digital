@@ -6,28 +6,54 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/agentic-spring-boot-testing-course-v2/");
 });
 
-test("the optional scorecard gives a next step before offering an inspection", async ({ page }) => {
-  const dialog = page.getByRole("dialog");
-  await page.getByRole("button", { name: /Assess your team/ }).click();
-  await expect(dialog.getByRole("link")).toHaveCount(0);
-  for (const answer of [2, 1, 2, 0, 1, 2]) {
-    await dialog.getByRole("radio").nth(answer).check();
-    await dialog.locator("[data-next]").click();
+test("the LinkedIn link lands at the scorecard without opening a popup", async ({ page }) => {
+  await page.goto("/agentic-spring-boot-testing-course-v2/?source=linkedin#scorecard");
+  await expect(page.locator("#scorecard [data-start]")).toBeInViewport();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("homepage assessment shows an editable matrix and unlocks the blurred plan locally", async ({ page }) => {
+  await page.goto("/home-flow/");
+  await page.locator("main section").first().getByRole("link", { name: /Feedback Engine Assessment/ }).click();
+  for (const answer of [1, 1, 2, 1, 1, 1, 0, 1, 1, 0, 3, 1]) {
+    await page.locator("[data-answer]").nth(answer).click();
   }
-  await expect(dialog.locator("[data-score]")).toHaveText("8/12");
-  await expect(dialog.locator("[data-focus]")).toContainText("Build confidence");
-  await expect(dialog.getByRole("link", { name: /free 15-minute/ })).toHaveAttribute("href", /cal\.eu\/pragmatech\/pragmatech-discovery/);
-  await dialog.locator("[data-restart]").click();
-  await expect(dialog.locator("input:checked")).toHaveCount(0);
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
+  await expect(page).toHaveURL(/\/scorecard\/results\/$/);
+  await expect(page.locator("[data-score]")).toHaveText("10");
+  await expect(page.locator("[data-verdict]")).toHaveText("Your agents outpace your feedback");
+  const cards = page.locator("[data-layers] article");
+  await expect(page.locator("[data-segment]")).toHaveCount(12);
+  await expect(page.locator("[data-check]")).toHaveCount(12);
+  await expect(page.locator("[data-plan]")).toHaveCSS("filter", /blur/);
+  await expect(page.locator("[data-plan]")).toHaveAttribute("inert", "");
+  await page.locator("[data-check]").first().click();
+  await expect(page.locator("[data-response]")).toContainText("collide");
+  await page.locator("[data-edit]").click();
+  await page.locator("[data-choice]").nth(2).click();
+  await expect(page.locator("[data-score]")).toHaveText("11");
+  await expect(page.locator("[data-subtotal]").first()).toHaveText("3 of 4");
+  await expect(cards.first()).toContainText("Feedback Speed");
+  await expect(page.locator("[data-book]")).toHaveAttribute("href", "https://cal.com/pragmatech/feedback-engine-quick-check");
+  await page.getByLabel("Name", { exact: true }).fill("Demo");
+  await page.getByLabel("Email", { exact: true }).fill("not-an-email");
+  await page.locator("[data-unlock] button").click();
+  await expect(page.locator("[data-plan]")).toHaveAttribute("inert", "");
+  await page.getByLabel("Email", { exact: true }).fill("demo@example.org");
+  await page.locator("[data-unlock] button").click();
+  await expect(cards).toHaveCount(6);
+  await expect(page.locator("[data-plan]")).toHaveCSS("filter", "none");
+  await expect(page.locator("[data-quadrant][aria-current=true]")).toHaveText("Agents outpace feedback");
+  await expect(page.locator("[data-full]")).toBeVisible();
+  await page.locator("[data-restart]").click();
+  await expect(page.locator("[data-progress]")).toContainText("1 of 12");
+  await page.goto("/scorecard/results/");
+  await expect(page.locator("[data-empty]")).toBeVisible();
 });
 
 test("Matomo records scorecard progress once per step without answers or scores", async ({ page }) => {
   await page.addInitScript(() => Object.assign(window, { _paq: [] }));
   await page.reload();
   const start = page.locator("[data-scorecard] [data-start]");
-  const dialog = page.getByRole("dialog");
   const events = () => page.evaluate(() =>
     (window as Window & { _paq: string[][] })._paq
       .filter(([type, category]) => type === "trackEvent" && category === "CourseV2")
@@ -36,23 +62,20 @@ test("Matomo records scorecard progress once per step without answers or scores"
   await start.scrollIntoViewIfNeeded();
   await expect.poll(events).toContainEqual(["Scorecard", "view"]);
   await start.click();
-  await dialog.getByRole("radio").first().check();
-  await dialog.locator("[data-next]").click();
-  await page.keyboard.press("Escape");
-  await expect.poll(events).toContainEqual(["Scorecard", "close-question-2"]);
-  await start.click();
-  await dialog.locator("[data-back]").click();
-  for (let i = 0; i < 6; i++) {
-    await dialog.getByRole("radio").last().check();
-    await dialog.locator("[data-next]").click();
+  await page.locator("[data-answer]").first().click();
+  await page.locator("[data-back]").click();
+  for (let i = 0; i < 11; i++) {
+    await page.locator("[data-answer]").nth(2).click();
   }
-  const booking = dialog.getByRole("link");
+  expect(await events()).toEqual(["start", ...Array.from({ length: 12 }, (_, i) => `question-${i + 1}`)]
+    .map(step => ["Scorecard", step]));
+  await page.locator("[data-answer]").nth(2).click();
+  await expect(page.locator("[data-score]")).toHaveText("24");
+  const booking = page.locator("[data-book]");
   await booking.evaluate(link => link.addEventListener("click", event => event.preventDefault()));
   await booking.click();
   expect(await events()).toEqual([
-    ...["view", "start", "question-1", "question-2", "close-question-2", "reopen",
-      "question-3", "question-4", "question-5", "question-6", "results"].map(step => ["Scorecard", step]),
-    ["Click", "engine-inspection"],
+    ["Scorecard", "results"], ["Scorecard", "booking-click"],
   ]);
 });
 

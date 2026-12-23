@@ -1,13 +1,20 @@
 <figure class="blueprint__sheet rounded-2xl bg-slate-900 text-white p-4 sm:p-7 shadow-2xl shadow-brand-900/20" data-cycle>
+    {{ with .caption }}
+    <figcaption class="flex items-center justify-between gap-3">
+        <span class="font-heading font-bold text-lg">{{ . }}</span>
+        <button type="button" class="hidden text-sm text-sky-300 hover:underline" data-control>Pause</button>
+    </figcaption>
+    {{ else }}
     <figcaption class="font-heading text-lg sm:text-xl font-bold text-center text-balance border-b border-brand-400/30 pb-3">
         Agentic Development Thrives on Fast Feedback
     </figcaption>
+    {{ end }}
     <svg viewBox="0 0 560 338" class="w-full" role="img" aria-label="Agents and humans share a Fast Feedback Engine. Feedback returns to the team while verified changes move toward release.">
         <g font-size="20" font-weight="600" fill="#e0f2fe">
             <text x="4" y="37">Your team</text>
             <text x="322" y="37" text-anchor="middle">Fast Feedback Engine</text>
             <text x="504" y="104" text-anchor="middle" fill="#6ee7b7">Release</text>
-            {{ range $i, $participant := .Params.participants }}
+            {{ range $i, $participant := .participants }}
             {{ $y := add 100 (mul $i 110) }}
             <g transform="translate(0 {{ $y }})">
                 <circle cx="14" cy="-6" r="7" fill="#7dd3fc"/>
@@ -34,4 +41,5 @@
             {{ partial "course/blueprint-engine.html" (dict "id" "hero" "hero" true) }}
         </svg>
     </svg>
+    {{ if .caption }}<p class="text-center text-sm text-emerald-200">Focused tests · Fast feedback · Smaller reviews</p>{{ end }}
 </figure>

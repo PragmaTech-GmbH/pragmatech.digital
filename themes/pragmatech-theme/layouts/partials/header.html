@@ -1,5 +1,14 @@
 <!-- Navigation -->
 {{ $headerCta := .Site.Params.headerCta }}
+{{ $courseUrl := "agentic-spring-boot-testing-course" | relURL }}
+{{ if eq .Layout "home-v2" }}
+    {{ $course := site.GetPage "/agentic-spring-boot-testing-course-v2" }}
+    {{ $courseUrl = $course.RelPermalink }}
+    {{ $headerCta = dict "url" $course.Params.scorecard.call.url "label" $course.Params.scorecard.call.title }}
+    {{ if eq .Params.variant "flow" }}
+        {{ $headerCta = dict "url" .Params.hero.target "label" .Params.hero.link }}
+    {{ end }}
+{{ end }}
 <nav class="sticky top-0 z-50 w-full bg-slate-900 border-b border-slate-800" id="navbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
@@ -10,13 +19,15 @@
 
             <div class="hidden xl:block">
                 <div class="ml-4 2xl:ml-8 flex items-baseline space-x-3 2xl:space-x-5">
+                    {{ if ne .Layout "home-v2" }}
                     <a href="{{ "workshops" | relURL }}" class="flex items-center gap-2 text-slate-300 hover:text-brand-400 px-2 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                         </svg>
                         Workshops
                     </a>
-                    <a href="{{ "agentic-spring-boot-testing-course" | relURL }}" class="flex items-center gap-2 text-slate-300 hover:text-brand-400 px-2 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors">
+                    {{ end }}
+                    <a href="{{ $courseUrl }}" class="flex items-center gap-2 text-slate-300 hover:text-brand-400 px-2 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
                         </svg>
@@ -57,13 +68,15 @@
     <!-- Mobile Menu -->
     <div class="hidden xl:hidden bg-slate-900 border-b border-slate-800" id="mobile-menu">
         <div class="px-4 pt-2 pb-4 space-y-2">
+            {{ if ne .Layout "home-v2" }}
             <a href="{{ "workshops" | relURL }}" class="flex items-center gap-3 text-slate-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">
                 <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                 </svg>
                 Workshops
             </a>
-            <a href="{{ "agentic-spring-boot-testing-course" | relURL }}" class="flex items-center gap-3 text-slate-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">
+            {{ end }}
+            <a href="{{ $courseUrl }}" class="flex items-center gap-3 text-slate-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">
                 <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
                 </svg>
