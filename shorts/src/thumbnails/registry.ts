@@ -154,6 +154,61 @@ const tips: Record<`tip-${string}`, Omit<ThumbnailProps, 'day'>> = {
       { label: 'PIT mutation score', result: '✗ 50%', resultColor: '#fb2c36' },
     ],
   },
+  // Broken pipeline with the GitHub mark (illustrative, no measured run)
+  'tip-18': {
+    headline: ['Let Your Agent', 'Fix the Red', 'Pipeline'],
+    image: 'episode-18/red-pipeline.svg',
+  },
+  // Three variants for episode 19 (illustrative, no measured run)
+  'tip-19': {
+    headline: ['Let Your Agent', 'Click Through', 'Your App'],
+    image: 'episode-19/cursor-click.svg',
+  },
+  'tip-19-bug': {
+    headline: ['Let Your Agent', 'Click Through', 'Your App'],
+    image: 'episode-19/bug-found.svg',
+  },
+  'tip-19-tools': {
+    headline: ['Let Your Agent', 'Click Through', 'Your App'],
+    terminal: [
+      { label: 'browser_navigate', result: '✓ localhost:8080', resultColor: '#00c758' },
+      { label: 'browser_click', result: '✓ Save', resultColor: '#00c758' },
+      { label: 'browser_network_requests', result: '✗ failed request', resultColor: '#fb2c36' },
+    ],
+  },
+  // Faros AI numbers (checked 2026-12-20): +98% pull requests merged, +91% review time (2025 report)
+  'tip-20': {
+    headline: ['The AI', 'Productivity', 'Paradox'],
+    image: 'episode-20/paradox.svg',
+  },
+  // Real results of demos/tip-21 (Spring Boot 4.1.1, H2 vs postgres:17.2, 2026-12-21)
+  'tip-21': {
+    headline: ['Spring Boot Test', 'Mistake #3:', 'The Parity Trap'],
+    terminal: [
+      { label: 'test on H2', result: '✓ green', resultColor: '#00c758' },
+      { label: 'same test on PostgreSQL', result: '✗ red', resultColor: '#fb2c36' },
+    ],
+  },
+  // Measured build output lines (2026-12-21, talks/the-need-for-speed)
+  'tip-22': {
+    headline: ['Stop Feeding Your', 'Agent', 'Build Noise'],
+    terminal: [
+      { label: 'default build log', result: '✗ 353 lines', resultColor: '#fb2c36' },
+      { label: 'quiet + test logs to files', result: '✓ 1 line', resultColor: '#00c758' },
+    ],
+  },
+  // Recap of the five traps (ep. 4, 7 + 9, 21, 15, 17)
+  'tip-24': {
+    headline: ['And the Winner', 'Is...', 'Live Raffle'],
+    terminal: [
+      { label: 'entries drawn at random', result: '● live' },
+      { label: 'prize: Bundle Edition', result: '✓ 1 winner' },
+    ],
+  },
+  'tip-23': {
+    headline: ['All 5 Spring Boot', 'Testing Mistakes', 'On One Screen'],
+    image: 'episode-23/recap.svg',
+  },
   'tip-04': {
     headline: ['Spring Boot Test', 'Mistake #1:', 'The Golden Hammer'],
     image: 'episode-4/hammer-thumbnail.png',

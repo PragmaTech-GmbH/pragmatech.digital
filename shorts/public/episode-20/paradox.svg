@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#0b1220"/>
+<rect x="40" y="40" width="530" height="720" rx="36" fill="#0f172a" stroke="#00c758" stroke-width="6"/>
+<text x="305" y="130" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="38" fill="#94a3b8">pull requests</text>
+<text x="305" y="360" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="160" fill="#00c758">+98%</text>
+<text x="305" y="470" text-anchor="middle" font-family="Menlo, monospace" font-size="36" fill="#e2e8f0">merged per developer</text>
+<g fill="#22d0eb"><rect x="95" y="560" width="90" height="36" rx="8"/><rect x="215" y="560" width="90" height="36" rx="8"/><rect x="335" y="560" width="90" height="36" rx="8"/><rect x="455" y="560" width="70" height="36" rx="8"/><rect x="95" y="620" width="90" height="36" rx="8"/><rect x="215" y="620" width="90" height="36" rx="8"/><rect x="335" y="620" width="90" height="36" rx="8"/></g>
+<rect x="630" y="40" width="530" height="720" rx="36" fill="#0f172a" stroke="#fb2c36" stroke-width="6"/>
+<text x="895" y="130" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="38" fill="#94a3b8">time in review</text>
+<text x="895" y="360" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="160" fill="#fb2c36">+91%</text>
+<text x="895" y="470" text-anchor="middle" font-family="Menlo, monospace" font-size="36" fill="#e2e8f0">delivery: flat</text>
+<path d="M690 560 H1100 L935 650 V700 H855 V650 Z" fill="#1e293b" stroke="#fb2c36" stroke-width="5" stroke-linejoin="round"/>
+<text x="895" y="605" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="30" fill="#fb2c36">review</text>
+</svg>

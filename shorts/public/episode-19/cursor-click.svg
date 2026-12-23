@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#0b1220"/>
+<rect x="40" y="40" width="1120" height="720" rx="36" fill="#0f172a" stroke="#2b3a52" stroke-width="4"/>
+<path d="M40 76 a36 36 0 0 1 36 -36 h1048 a36 36 0 0 1 36 36 v84 h-1120z" fill="#1e293b"/>
+<circle cx="95" cy="100" r="14" fill="#fb2c36"/><circle cx="140" cy="100" r="14" fill="#edb200"/><circle cx="185" cy="100" r="14" fill="#00c758"/>
+<rect x="240" y="72" width="860" height="56" rx="28" fill="#0f172a"/>
+<text x="280" y="112" font-family="Menlo, monospace" font-size="34" fill="#e2e8f0">localhost:8080</text>
+<text x="110" y="240" font-family="Menlo, monospace" font-size="32" fill="#94a3b8">First name</text>
+<rect x="110" y="262" width="980" height="70" rx="16" fill="none" stroke="#2b3a52" stroke-width="5"/>
+<text x="110" y="394" font-family="Menlo, monospace" font-size="32" fill="#94a3b8">Last name</text>
+<rect x="110" y="416" width="980" height="70" rx="16" fill="none" stroke="#2b3a52" stroke-width="5"/>
+<rect x="110" y="540" width="360" height="96" rx="22" fill="#22d0eb"/>
+<text x="290" y="606" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="44" fill="#0b1220">Save</text>
+<circle cx="400" cy="610" r="56" transform="translate(40 0)" fill="none" stroke="#edb200" stroke-width="6" opacity="0.8"/>
+<circle cx="400" cy="610" r="86" transform="translate(40 0)" fill="none" stroke="#edb200" stroke-width="4" opacity="0.4"/>
+<path transform="translate(40 0)" d="M380 580 L380 700 L410 672 L432 722 L458 710 L436 662 L476 658 Z" fill="#ffffff" stroke="#0b1220" stroke-width="6" stroke-linejoin="round"/>
+<rect x="600" y="560" width="500" height="150" rx="26" fill="#fb2c36"/>
+<text x="650" y="620" font-family="Menlo, monospace" font-weight="700" font-size="50" fill="#0b1220">✗ request</text>
+<text x="650" y="680" font-family="Menlo, monospace" font-weight="700" font-size="50" fill="#0b1220">failed</text>
+</svg>

@@ -16,9 +16,15 @@ import { tip15 } from './tips/tip-15';
 import { tip16 } from './tips/tip-16';
 import { tip17 } from './tips/tip-17';
 import { tip18 } from './tips/tip-18';
+import { tip19 } from './tips/tip-19';
+import { tip20 } from './tips/tip-20';
+import { tip21 } from './tips/tip-21';
+import { tip22 } from './tips/tip-22';
+import { tip23 } from './tips/tip-23';
+import { tip24 } from './tips/tip-24';
 import { tip01 } from './tips/tip-01';
 import { tipTemplate } from './tips/tip-template';
 import { webinarTeaser } from './webinar/webinar-teaser';
 
 // Add each new tip here
-export const shorts: ShortDefinition[] = [webinarTeaser, tipTemplate, tip01, tip02, tip03, tip04, tip05, tip06, tip07, tip08, tip09, tip10, tip11, tip12, tip13, tip14, tip15, tip16, tip17, tip18];
+export const shorts: ShortDefinition[] = [webinarTeaser, tipTemplate, tip01, tip02, tip03, tip04, tip05, tip06, tip07, tip08, tip09, tip10, tip11, tip12, tip13, tip14, tip15, tip16, tip17, tip18, tip19, tip20, tip21, tip22, tip23, tip24];
